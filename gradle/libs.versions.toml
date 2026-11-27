@@ -1,0 +1,29 @@
+[versions]
+shadow = "9.6.1"
+paper = "1.21.11-R0.1-SNAPSHOT"
+packetevents = "2.11.2"
+netty = "4.1.118.Final"
+mylib = "1c355442f4"
+gikymessage = "51e41ff630"
+placeholderapi = "2.11.7"
+vaultapi = "1.7"
+luckperms-api = "5.4"
+bstats = "3.2.1"
+junit = "6.0.3"
+
+[libraries]
+paper-api = { module = "io.papermc.paper:paper-api", version.ref = "paper" }
+packetevents-spigot = { module = "com.github.retrooper:packetevents-spigot", version.ref = "packetevents" }
+netty-transport = { module = "io.netty:netty-transport", version.ref = "netty" }
+mylib = { module = "com.github.groundbreakingmc.MyLib:mylib-bukkit", version.ref = "mylib" }
+gikymessage = { module = "com.github.groundbreakingmc:GikyMessage", version.ref = "gikymessage" }
+placeholderapi = { module = "me.clip:placeholderapi", version.ref = "placeholderapi" }
+vaultapi = { module = "com.github.MilkBowl:VaultAPI", version.ref = "vaultapi" }
+luckperms-api = { module = "net.luckperms:api", version.ref = "luckperms-api" }
+bstats-bukkit = { module = "org.bstats:bstats-bukkit", version.ref = "bstats" }
+junit-bom = { module = "org.junit:junit-bom", version.ref = "junit" }
+junit-jupiter = { module = "org.junit.jupiter:junit-jupiter" }
+junit-platform-launcher = { module = "org.junit.platform:junit-platform-launcher" }
+
+[plugins]
+shadow = { id = "com.gradleup.shadow", version.ref = "shadow" }

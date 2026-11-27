@@ -1,0 +1,82 @@
+# The language of the files GigaChat creates, and of the settings it adds to them on an update:
+# en or ru. Changing it does not translate the files that already exist.
+language: en
+
+updates:
+  # Check for a new version at startup and tell the console.
+  check: true
+  # Also download it, to install on the next restart. If false, /gigachat update downloads it.
+  auto-download: false
+
+# Switch whole modules on or off. A switched-off module registers no listeners or commands.
+# Changes apply on /gigachat reload. Next to each module: where its settings are.
+modules:
+  chat: true              # chat.yml and the channels/ folder
+  private-messages: true  # private-messages.yml
+  ignore: true            # preferences.yml, section ignore
+  announcements: true     # announcements.yml
+  broadcast: true         # announcements.yml, section broadcast
+  formats: true           # formats.yml
+  sounds: true            # preferences.yml, section sounds
+  colors: true            # preferences.yml, section colors
+  protection: true        # filters.yml, section protection
+  emoji: true             # emojis.yml
+  chatgame: true          # chatgame.yml
+
+# Where player data is saved: ignore lists, social spy. Changes apply after a server restart.
+storage:
+  # sqlite, mysql, mariadb or postgresql.
+  type: sqlite
+  # sqlite only: the file in the plugin folder.
+  file: data.db
+  # mysql, mariadb and postgresql only. Port 0 uses the database's default.
+  host: localhost
+  port: 0
+  database: gigachat
+  username: root
+  password: ''
+  # Prepended to every table name: letters, digits and _ only.
+  table-prefix: gigachat_
+
+# Servers behind one proxy (BungeeCord, or Velocity with BungeeCord channels on).
+# Channels with range: network and broadcasts reach every server with GigaChat and the network on.
+# Each server builds the message with its own formats.yml and channel files; the sender's server
+# sends the values of {sender:...} placeholders along, so prefixes and PlaceholderAPI values are
+# the sender's, as their own server sees them. Changes apply after a server restart.
+network:
+  enable: false
+  # plugin-messaging: through the proxy. A server without players can neither send nor receive,
+  # which is fine for chat: nobody there writes or reads.
+  transport: plugin-messaging
+  # false: messages and broadcasts from other servers look the same for everyone, in the 'default'
+  # format of this server: personal formats may need values the sender's server did not send.
+  # true: everyone sees them in the format they chose; only when all servers have the same formats.
+  personal-formats: false
+
+# Minimum time between two uses of one GigaChat command by a player, such as 30s; 0 turns it off.
+# Times in GigaChat's files take a unit: 500ms, 5s, 1.5s, 2m. Each command counts on its own.
+# /msg, /reply and /broadcast have cooldowns of their own in their files, and /deletemessage has
+# none, so moderators can clean up spam quickly.
+# Bypass permission: gigachat.bypass.cooldown.commands
+command-cooldown: 30s
+
+# Write messages to logs/<date>.log in the plugin folder.
+logs:
+  chat: true
+  private-messages: true
+
+# Links in messages become clickable for players with gigachat.chat.links; their look is
+# common.link in messages.yml.
+# Players with gigachat.color.<code> may use that & code in their messages, such as
+# gigachat.color.c for &c or gigachat.color.l for &l; gigachat.color.hex allows &#RRGGBB.
+links:
+  enable: true
+
+placeholders:
+  # How prefixes and suffixes from Vault or LuckPerms are written:
+  # false: with & codes, &#RRGGBB for hex colors; true: in MiniMessage, <red>, <#ff5555>.
+  # Formats themselves always use GikyMessage; this only changes prefix and suffix values.
+  minimessage-prefixes: false
+
+# Do not change.
+config-version: 1.0

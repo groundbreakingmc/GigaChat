@@ -1,0 +1,67 @@
+# How a player sees messages. Each player chooses a format with /chatformat; it sets how they see
+# chat, private messages and broadcasts at once. A format other than 'default' needs the permission
+# gigachat.format.<format name>; without it, or if the format is removed, the player sees 'default'.
+# The console always sees 'default'.
+#
+# A format takes every message it does not set from the format named in 'extends' ('default' when
+# not set), so it lists only what it changes. A message is one line or a list of lines.
+# Messages use the GikyMessage format: https://github.com/groundbreakingmc/GikyMessage
+#
+# Placeholders of a player: name, display_name, prefix, suffix, or any PlaceholderAPI placeholder
+# without the percent signs, such as vault_group. They always say whose they are:
+#   {sender:name}   the player who wrote the message; empty for the console
+#   {viewer:name}   chat only: the player who sees the message
+#   {target:name}   private messages only: the recipient
+#   {rel:...}       chat only: a relational PlaceholderAPI placeholder between viewer and sender
+# A chat message with viewer: or rel: is built for every recipient; others once for everyone.
+# Placeholders of the message:
+#   {message}       the message, as plain text, so players cannot use formatting in it
+#   {channel}       chat only: the channel's prefix from its file in channels/
+#   {color}         the sender's message style from /chatcolor, for [{message}](style:{color});
+#                   empty keeps the format's own color
+#   {del}           chat and broadcasts only: the delete button for players with gigachat.delete,
+#                   empty for everyone else. A message without it has no button.
+# [](head:{sender:name}) shows the player's head before the name. It needs a 1.21.9+ server and
+# client: on an older server a format with a head does not load.
+#
+# Messages: chat, chat-spy, private-sent (shown to the sender), private-received (shown to the recipient),
+# social-spy, private-console, broadcast. Optional: chat-network and broadcast-network for messages
+# from other servers; without them, chat and broadcast are used. A channel may name its own
+# messages, such as 'chat-staff', in its file; formats without them use 'chat'.
+# 'description' is shown in the /chatformat list and is not inherited.
+# 'delete-button' is how {del} looks; clicking it deletes the message. Inherited like messages.
+# Lets a player choose how they see messages. The first name is the command, the rest are aliases.
+# Permission: gigachat.command.chatformat; with .others, /chatformat <format> <player> gives a format
+# to another player: they need no permission for it and keep it until they choose another one.
+command: [ chatformat, chatstyle ]
+
+formats:
+  default:
+    description: '&7The standard look'
+    delete-button: '[&c✕ ](show:&cDelete this message)'
+    chat: '{del}{channel} [{sender:prefix}&f{sender:display_name}{sender:suffix}](show:"&c● &fAbout {sender:display_name}\n&#FF8C00 • &fName: &#FF8C00&o{sender:name}\n&#FF8C00 • &fRank: {sender:prefix}\n\n&7Click to write a private message", suggest:/msg {sender:name} )&7: &#C0C0C0[{message}](style:{color})'
+    # Shown to players who spy on a channel (/chatspy) and did not receive the message.
+    chat-spy: '&8[Spy] {channel} &7{sender:name}&8: &7{message}'
+    private-sent: '&d[PM] &7me &8→ {target:prefix}[&f{target:name}](show:&7Click to write again, suggest:/msg {target:name} ){target:suffix}&8: &f[{message}](style:{color})'
+    private-received: '&d[PM] {sender:prefix}[&f{sender:name}](show:&7Click to reply, suggest:/msg {sender:name} ){sender:suffix} &8→ &7me&8: &f[{message}](style:{color})'
+    social-spy: '&8[Spy] &7{sender:name} &8→ &7{target:name}&8: &7{message}'
+    private-console: '[PM] {sender:name} -> {target:name}: {message}'
+    broadcast:
+      - ''
+      - '{del}&6&l[!] &e[{message}](style:{color})'
+      - '&7— {sender:prefix}&f{sender:name}'
+      - ''
+
+  # An example of a format that changes only some messages. Permission: gigachat.format.vip
+  vip:
+    description: '&6Gold names, white text'
+    chat: '{del}{channel} [{sender:prefix}&6{sender:display_name}{sender:suffix}](show:"&c● &fAbout {sender:display_name}\n&#FF8C00 • &fName: &#FF8C00&o{sender:name}\n&#FF8C00 • &fRank: {sender:prefix}\n\n&7Click to write a private message", suggest:/msg {sender:name} )&7: &f[{message}](style:{color})'
+    private-received: '&d[PM] {sender:prefix}[&6{sender:name}](show:&7Click to reply, suggest:/msg {sender:name} ){sender:suffix} &8→ &7me&8: &f[{message}](style:{color})'
+
+  # Like the standard look, but clicking a message copies it. Permission: gigachat.format.clean
+  clean:
+    description: '&7Clean: [channel] name: message; click a message to copy it'
+    chat: '{del}{channel} [{sender:prefix}&f{sender:display_name}{sender:suffix}](show:"&c● &fAbout {sender:display_name}\n&#FF8C00 • &fName: &#FF8C00&o{sender:name}\n&#FF8C00 • &fRank: {sender:prefix}\n\n&7Click to write a private message", suggest:/msg {sender:name} )&7: &#C0C0C0[{message}](style:{color}, copy, show:&7Click to copy)'
+
+# Do not change.
+config-version: 1.0

@@ -1,0 +1,56 @@
+# Commands: the first name is the command, the rest are aliases.
+# They replace commands of the same name, such as vanilla /msg and /tell.
+commands:
+  # Permission: gigachat.command.message. The console may write too: it is named like in
+  # broadcasts, and its messages skip the checks below, ignore lists and /pmtoggle.
+  # You can also add these, to take them over:
+  #   EssentialsX: t, emsg, epm, etell, ewhisper
+  #   ChatControl, DeluxeChat: t, message
+  #   Carbon, ChatChat, VentureChat: message
+  #   ChatManager: message, privatemessage
+  message: [ msg, m, w, tell, whisper, pm ]
+  # Permission: gigachat.command.reply. A player the console wrote to may reply to it;
+  # players cannot write to the console first.
+  # You can also add these, to take them over:
+  #   EssentialsX: er, ereply
+  #   VentureChat: vreply
+  reply: [ reply, r ]
+  # Permission: gigachat.command.socialspy. Players with gigachat.socialspy.hide-sent or
+  # gigachat.socialspy.hide-received keep the messages they send or receive out of social spy.
+  # You can also add these, to take them over:
+  #   EssentialsX: esocialspy
+  #   HuskChat: ss
+  #   ChatChat: sspy, pmspy
+  #   DeluxeChat: deluxesocialspy
+  socialspy: [ socialspy ]
+  # Stops or resumes accepting private messages. Permission: gigachat.command.pmtoggle;
+  # players with gigachat.bypass.pmtoggle can still write to those who turned them off.
+  # You can also add these, to take them over:
+  #   EssentialsX: emsgtoggle
+  #   Carbon: togglemsg, togglepm
+  #   ChatChat: togglemsg, toggledms, togglepms
+  #   ChatManager: togglepm
+  #   VentureChat: messagetoggle, mtoggle
+  #   DeluxeChat: mtoggle
+  toggle: [ pmtoggle, msgtoggle ]
+
+# Minimum time between two private messages of one player: 500ms, 1s, 1m. 0 turns it off.
+# Bypass permission: gigachat.bypass.cooldown.private-messages
+cooldown: 2s
+
+# Played to the recipient: key;volume;pitch. Leave empty for no sound.
+sound: 'block.note_block.pling;1.0;1.2'
+
+# Filters from filters.yml, checked in this order after the cooldown.
+filters: [ chars, caps, spam, words, ads ]
+# Replace emoji codes from emojis.yml, such as :heart:, after the filters.
+emoji: true
+
+# Write every private message between players to the console, in the private-console message of
+# formats.yml.
+console-log: true
+# Show social spies the private messages from and to the console.
+socialspy-console: true
+
+# Do not change.
+config-version: 1.0

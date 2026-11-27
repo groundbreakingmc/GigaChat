@@ -1,0 +1,45 @@
+# Announcements sent to everyone at the interval below.
+# Messages use the GikyMessage format: https://github.com/groundbreakingmc/GikyMessage
+# Placeholders refer to the player who receives the announcement: {viewer:name},
+# {viewer:prefix}, PlaceholderAPI such as {viewer:vault_group}. \n starts a new line.
+#
+# Each announcement:
+#   text        the message
+#   sound       played to each recipient: key;volume;pitch; optional
+#   permission  only players with this permission receive it; optional
+# Time between two announcements: 30s, 5m.
+interval: 5m
+# true: go through the list in a random order; false: in the written order.
+random: true
+# Lets a player stop or resume announcements. The first name is the command, the rest are aliases.
+# Permission: gigachat.command.announcements
+toggle-command: [ announcements, automessages ]
+
+# /broadcast <message>: a message to everyone, sent by hand.
+broadcast:
+  # The first name is the command, the rest are aliases. Permission: gigachat.command.broadcast
+  # From a sender that is not a player, such as the console, {sender:name} and {sender:display_name}
+  # are its name with & and § colors; its other placeholders are empty.
+  # You can also add these, to take them over:
+  #   EssentialsX: bcast, ebc, ebcast, ebroadcast
+  #   VentureChat: vbroadcast
+  #   HuskChat: alert
+  command: [ broadcast, bc ]
+  # Minimum time between two broadcasts of one player: 500ms, 5s, 1m. 0 turns it off.
+  # Bypass permission: gigachat.bypass.cooldown.broadcast
+  cooldown: 2m
+  # Filters from filters.yml, checked in this order after the cooldown. Not applied to the console.
+  filters: [ chars, spam, words, ads ]
+  # Played to everyone: key;volume;pitch. Leave empty for no sound.
+  sound: 'ui.button.click;1.0;1.0'
+  # With the network on, send broadcasts to every server and show theirs here.
+  network: true
+
+announcements:
+  - text: '&8[&6Tip&8] &7Hi, &f{viewer:name}&7! Write &f!message&7 to talk to the whole server.'
+  - text: '&8[&6Tip&8] &7Use [&f/ignore chat <player>](suggest:/ignore chat , show:&7Click to type the command)&7 to stop seeing someone.'
+  - text: '&8[&6Tip&8] &7Do not want these tips? [&f/announcements](run:/announcements, show:&7Click to turn them off)'
+    sound: 'block.note_block.pling;0.5;1.0'
+
+# Do not change.
+config-version: 1.0

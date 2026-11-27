@@ -1,13 +1,14 @@
-# User-specific stuff
-/.idea/
+# IntelliJ
+.idea/
+
+# Gradle
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.properties
 
 *.iml
 *.ipr
 *.iws
-
-# IntelliJ
-out/
-target/
 
 # Compiled class file
 *.class
@@ -96,6 +97,8 @@ $RECYCLE.BIN/
 # Windows shortcuts
 *.lnk
 
+target/
+
 pom.xml.tag
 pom.xml.releaseBackup
 pom.xml.versionsBackup
@@ -110,3 +113,10 @@ buildNumber.properties
 
 # Common working directory
 run/
+
+# Kept locally, not published: the development plan and notes
+PLAN.md
+TODO.md
+
+# The Gradle wrapper must stay, despite *.jar above
+!gradle/wrapper/gradle-wrapper.jar

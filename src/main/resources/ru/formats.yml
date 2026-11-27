@@ -1,0 +1,67 @@
+# Как игрок видит сообщения. Каждый игрок выбирает формат через /chatformat; формат сразу задаёт вид
+# чата, личных сообщений и объявлений. Для формата, кроме 'default', нужно право
+# gigachat.format.<название формата>; без права, или если формат удалён, игрок видит 'default'.
+# Консоль всегда видит 'default'.
+#
+# Все сообщения, которые формат не задаёт, он берёт из формата, указанного в 'extends' (если не задан —
+# из 'default'), поэтому в нём перечисляется только то, что меняется. Сообщение — одна строка или список строк.
+# Сообщения в формате GikyMessage: https://github.com/groundbreakingmc/GikyMessage
+#
+# Плейсхолдеры игрока: name, display_name, prefix, suffix или любой плейсхолдер PlaceholderAPI
+# без знаков процента, например vault_group. В них всегда указано, чей это плейсхолдер:
+#   {sender:name}   игрок, написавший сообщение; пусто для консоли
+#   {viewer:name}   только в чате: игрок, который видит сообщение
+#   {target:name}   только в личных сообщениях: получатель
+#   {rel:...}       только в чате: относительный плейсхолдер PlaceholderAPI между зрителем и отправителем
+# Сообщение чата с viewer: или rel: собирается для каждого получателя; остальные — один раз для всех.
+# Плейсхолдеры сообщения:
+#   {message}       сообщение простым текстом, чтобы игроки не могли использовать в нём оформление
+#   {channel}       только в чате: префикс канала из его файла в channels/
+#   {color}         стиль сообщений отправителя из /chatcolor, для [{message}](style:{color});
+#                   пусто — остаётся цвет самого формата
+#   {del}           только в чате и объявлениях: кнопка удаления для игроков с gigachat.delete,
+#                   для остальных пусто. У сообщения без него кнопки нет.
+# Голову игрока перед ником показывает [](head:{sender:name}). Нужен сервер и клиент 1.21.9+: на более
+# старом сервере формат с головой не загрузится.
+#
+# Сообщения: chat, chat-spy, private-sent (видит отправитель), private-received (видит получатель),
+# social-spy, private-console, broadcast. Необязательные: chat-network и broadcast-network для сообщений
+# с других серверов; без них используются chat и broadcast. Канал может указать в своём файле свои
+# сообщения, например 'chat-staff'; форматы без них используют 'chat'.
+# 'description' показывается в списке /chatformat и не наследуется.
+# 'delete-button' — как выглядит {del}; нажатие удаляет сообщение. Наследуется, как сообщения.
+# Позволяет игроку выбрать, как он видит сообщения. Первое имя — команда, остальные — её псевдонимы.
+# Право: gigachat.command.chatformat; с .others команда /chatformat <формат> <игрок> выдаёт формат
+# другому игроку: право на формат ему не нужно, формат остаётся, пока игрок не выберет другой.
+command: [ chatformat, chatstyle ]
+
+formats:
+  default:
+    description: '&7Обычный вид'
+    delete-button: '[&c✕ ](show:&cУдалить это сообщение)'
+    chat: '{del}{channel} [{sender:prefix}&f{sender:display_name}{sender:suffix}](show:"&c● &fИнформация об игроке {sender:display_name}\n&#FF8C00 • &fНик: &#FF8C00&o{sender:name}\n&#FF8C00 • &fПривилегия: {sender:prefix}\n\n&7Нажмите, чтобы написать в ЛС", suggest:/msg {sender:name} )&7: &#C0C0C0[{message}](style:{color})'
+    # Видят игроки, которые следят за каналом (/chatspy) и не получили сообщение сами.
+    chat-spy: '&8[Слежка] {channel} &7{sender:name}&8: &7{message}'
+    private-sent: '&d[ЛС] &7я &8→ {target:prefix}[&f{target:name}](show:"&7Нажмите, чтобы написать ещё", suggest:/msg {target:name} ){target:suffix}&8: &f[{message}](style:{color})'
+    private-received: '&d[ЛС] {sender:prefix}[&f{sender:name}](show:"&7Нажмите, чтобы ответить", suggest:/msg {sender:name} ){sender:suffix} &8→ &7мне&8: &f[{message}](style:{color})'
+    social-spy: '&8[Слежка] &7{sender:name} &8→ &7{target:name}&8: &7{message}'
+    private-console: '[ЛС] {sender:name} -> {target:name}: {message}'
+    broadcast:
+      - ''
+      - '{del}&6&l[!] &e[{message}](style:{color})'
+      - '&7— {sender:prefix}&f{sender:name}'
+      - ''
+
+  # Пример формата, который меняет только часть сообщений. Право: gigachat.format.vip
+  vip:
+    description: '&6Золотые ники, белый текст'
+    chat: '{del}{channel} [{sender:prefix}&6{sender:display_name}{sender:suffix}](show:"&c● &fИнформация об игроке {sender:display_name}\n&#FF8C00 • &fНик: &#FF8C00&o{sender:name}\n&#FF8C00 • &fПривилегия: {sender:prefix}\n\n&7Нажмите, чтобы написать в ЛС", suggest:/msg {sender:name} )&7: &f[{message}](style:{color})'
+    private-received: '&d[ЛС] {sender:prefix}[&6{sender:name}](show:"&7Нажмите, чтобы ответить", suggest:/msg {sender:name} ){sender:suffix} &8→ &7мне&8: &f[{message}](style:{color})'
+
+  # Как обычный вид, но нажатие на сообщение копирует его. Право: gigachat.format.clean
+  clean:
+    description: '&7Чистый: [канал] ник: сообщение; нажмите на сообщение, чтобы скопировать'
+    chat: '{del}{channel} [{sender:prefix}&f{sender:display_name}{sender:suffix}](show:"&c● &fИнформация об игроке {sender:display_name}\n&#FF8C00 • &fНик: &#FF8C00&o{sender:name}\n&#FF8C00 • &fПривилегия: {sender:prefix}\n\n&7Нажмите, чтобы написать в ЛС", suggest:/msg {sender:name} )&7: &#C0C0C0[{message}](style:{color}, copy, show:"&7Нажмите, чтобы скопировать")'
+
+# Не меняйте.
+config-version: 1.0

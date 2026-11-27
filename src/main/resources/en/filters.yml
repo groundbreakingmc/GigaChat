@@ -1,0 +1,113 @@
+# Filters check messages before they are sent. A channel lists the filters it uses under
+# 'filters' in its file, private messages in private-messages.yml and broadcasts in announcements.yml.
+# Messages use the GikyMessage format: https://github.com/groundbreakingmc/GikyMessage
+#
+# Settings every filter has:
+#   message      shown to the sender when the filter finds something; empty for none
+#   sound        played to the sender then: key;volume;pitch, empty for none
+#   punishments  console commands by number of violations; {name} is the sender's name
+# Bypass permission: gigachat.bypass.filter.<filter name>
+
+# How text is read before words and ads are matched. Each character stands for exactly one other,
+# so a match is censored in the original text at the same place.
+normalization:
+  # Treat Cyrillic and Latin letters that look alike as one, such as а and a, р and p, у and y.
+  lookalikes: true
+  # More characters to read as another: 'written': 'read as'. One character each; '.' cannot be used.
+  # Digits are read this way for words only: ads need them as digits to find IP addresses.
+  characters:
+    '0': 'o'
+    '@': 'a'
+    '$': 's'
+    '3': 'з'
+    '6': 'б'
+
+violations:
+  # How long a violation counts toward punishments: 30s, 10m, 60m.
+  count-for: 60m
+
+# Messages written mostly in capital letters.
+caps:
+  # The largest share of capitals among the letters, in percent.
+  max-percent: 70
+  # Messages with fewer letters are not checked, so "OK" or "GG" pass.
+  min-letters: 6
+  # lowercase: send the message in lowercase; block: do not send it.
+  action: lowercase
+  message: '&7Your message was sent in lowercase: please do not write in capitals.'
+  sound: ''
+  punishments: { }
+
+# Characters outside the allowed set, such as symbols that break the chat.
+chars:
+  allowed: 'AaBbCcDdEeFfGgHhIiJjKkLlMmNnOoPpQqRrSsTtUuVvWwXxYyZzАаБбВвГгДдЕеЁёЖжЗзИиЙйКкЛлМмНнОоПпРрСсТтУуФфХхЦцЧчШшЩщЪъЫыЬьЭэЮюЯя0123456789.,!?:;-_+=()[]{}<>/\|@#$%^&*~`''"'
+  # censor: replace each other character with 'censor'; block: do not send the message.
+  action: censor
+  censor: '*'
+  message: ''
+  sound: ''
+  punishments: { }
+
+# A message nearly the same as several recent messages of the sender.
+spam:
+  # How many recent messages of each player are compared.
+  history: 5
+  # From what similarity two messages count as the same, in percent.
+  similarity-percent: 85
+  # How many similar recent messages are allowed; the next one is blocked.
+  max-similar: 2
+  # How long a message counts as recent: 30s, 2m.
+  forget-after: 2m
+  message: '&cPlease do not repeat yourself.'
+  sound: 'entity.villager.no'
+  punishments:
+    5: [ 'mute {name} 10m Spam' ]
+    10: [ 'mute {name} 1h Spam' ]
+
+# Forbidden words, in any case.
+words:
+  blocked: [ ]
+  # true: match whole words only, so a blocked word inside a longer word is not censored.
+  whole-words: true
+  # true: also match stretched letters ("heeello") and letters split by up to two symbols or
+  # spaces ("h.e.l.l.o", "h e l l o").
+  stretched: true
+  # censor: replace each letter of the word with 'censor'; block: do not send the message.
+  action: censor
+  censor: '*'
+  message: ''
+  sound: ''
+  punishments: { }
+
+# IP addresses and domains, also written with spaces around the dots; in domains a comma counts as
+# a dot too, as in "play. example , com".
+ads:
+  # The endings that make a word a domain. Endings that are also common words, such as gg, top or
+  # me, block sentences like "easy, gg" when listed.
+  top-level-domains: [ com, net, org, ru, su, ua, kz, io, xyz, рф ]
+  # Domains that may be posted, such as the server's own; their subdomains too.
+  whitelist: [ ]
+  # censor: replace the address with 'censor'; block: do not send the message.
+  action: block
+  censor: '*'
+  message: '&cAdvertising is not allowed.'
+  sound: 'entity.villager.no'
+  punishments:
+    3: [ 'mute {name} 1h Advertising' ]
+
+# Keeps bots and brand-new players out of chat and private messages.
+# Bypass permission: gigachat.bypass.protection
+protection:
+  # A player must walk at least a block after joining before writing. Turning the head does not count.
+  move-before-chat: true
+  # How long a player must have played in total before writing, such as 30m; 0 turns it off.
+  # Bypass permission for this limit alone: gigachat.bypass.newbie
+  newbie-time: 0
+  # Commands restricted players may not use either, without the slash; '*' blocks every command
+  # except allowed-commands. Leave empty to restrict only chat.
+  blocked-commands: [ msg, m, w, tell, whisper, pm, r, reply, me, say, teammsg, tm ]
+  # Commands always allowed, such as login commands, when blocked-commands has '*'.
+  allowed-commands: [ login, l, register, reg ]
+
+# Do not change.
+config-version: 1.0

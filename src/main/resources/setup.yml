@@ -1,0 +1,10 @@
+# GigaChat is running with its English default settings, and no other files are created yet.
+# GigaChat работает со стандартными английскими настройками, другие файлы пока не созданы.
+#
+# Choose the language of GigaChat's files, then run /gigachat reload or restart the server.
+# The files are then created in that language, and this file is deleted.
+# Выберите язык файлов GigaChat, затем выполните /gigachat reload или перезапустите сервер.
+# Тогда файлы будут созданы на этом языке, а этот файл удалится.
+#
+# en: English, ru: Русский
+language: en

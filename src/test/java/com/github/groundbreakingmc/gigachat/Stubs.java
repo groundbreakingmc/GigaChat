@@ -1,0 +1,77 @@
+package com.github.groundbreakingmc.gigachat;
+
+import com.github.groundbreakingmc.gigachat.common.text.Integrations;
+import org.bukkit.entity.Player;
+import org.bukkit.plugin.Plugin;
+
+import java.io.File;
+import java.lang.reflect.Constructor;
+import java.lang.reflect.Proxy;
+import java.util.Set;
+import java.util.UUID;
+import java.util.logging.Logger;
+
+/**
+ * Stand-ins for server objects, so the logic can be tested without a server. Only the methods
+ * the tested code calls answer; every other method returns a zero value.
+ */
+public final class Stubs {
+
+    private Stubs() {
+    }
+
+    /** A player with a name and the given permissions. */
+    public static Player player(String name, String... permissions) {
+        final UUID id = UUID.nameUUIDFromBytes(name.getBytes());
+        final Set<String> granted = Set.of(permissions);
+        return (Player) Proxy.newProxyInstance(Stubs.class.getClassLoader(), new Class<?>[]{Player.class},
+                (proxy, method, args) -> switch (method.getName()) {
+                    case "getName" -> name;
+                    case "getUniqueId" -> id;
+                    case "isOnline" -> true;
+                    case "hasPermission" -> args[0] instanceof String permission && granted.contains(permission);
+                    case "equals" -> proxy == args[0];
+                    case "hashCode" -> System.identityHashCode(proxy);
+                    case "toString" -> "Player[" + name + "]";
+                    default -> zero(method.getReturnType());
+                });
+    }
+
+    /** A plugin whose folder is the given one and whose jar resources come from the main resources. */
+    public static Plugin plugin(File dataFolder) {
+        final Logger logger = Logger.getLogger("GigaChat-test");
+        return (Plugin) Proxy.newProxyInstance(Stubs.class.getClassLoader(), new Class<?>[]{Plugin.class},
+                (proxy, method, args) -> switch (method.getName()) {
+                    case "getDataFolder" -> dataFolder;
+                    case "getResource" -> Stubs.class.getClassLoader().getResourceAsStream((String) args[0]);
+                    case "getLogger" -> logger;
+                    case "getName" -> "GigaChat";
+                    case "equals" -> proxy == args[0];
+                    case "hashCode" -> System.identityHashCode(proxy);
+                    case "toString" -> "Plugin[GigaChat]";
+                    default -> zero(method.getReturnType());
+                });
+    }
+
+    /** Integrations without Vault or PlaceholderAPI, as on a bare server. */
+    public static Integrations noIntegrations() {
+        try {
+            final Constructor<Integrations> constructor = Integrations.class.getDeclaredConstructor(
+                    net.milkbowl.vault.chat.Chat.class, boolean.class, boolean.class);
+            constructor.setAccessible(true);
+            return constructor.newInstance(null, false, false);
+        } catch (ReflectiveOperationException e) {
+            throw new IllegalStateException(e);
+        }
+    }
+
+    private static Object zero(Class<?> type) {
+        if (!type.isPrimitive() || type == void.class) return null;
+        if (type == boolean.class) return false;
+        if (type == char.class) return '\0';
+        if (type == long.class) return 0L;
+        if (type == float.class) return 0f;
+        if (type == double.class) return 0d;
+        return 0;
+    }
+}

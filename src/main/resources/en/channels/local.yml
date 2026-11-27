@@ -1,0 +1,54 @@
+# A channel. The file name (here "local") is the channel id used in permissions.
+# Messages use the GikyMessage format: https://github.com/groundbreakingmc/GikyMessage
+
+# The channel's name in messages, such as the /channel list.
+display-name: '&#A8B878Local'
+# Shown in formats.yml as {channel}; without it, display-name is shown.
+prefix: '[&#A8B878◉](show:&#A8B878Local chat)'
+
+# A message that starts with this character goes to this channel; the character is removed.
+# Leave empty for the default channel, which takes every message without a symbol.
+# Only one channel may be the default.
+symbol: ''
+
+# true: only players with gigachat.channel.<channel id> may write to and read this channel, such
+# as a staff chat. Others do not receive its messages and are told why when they try to write.
+restricted: false
+
+# Who receives a message: a radius in blocks around the sender, 'world', 'server', or 'network'
+# for every server of the network (needs network.enable in config.yml, or the channel does not load).
+# A network channel needs a file with the same name on every server.
+range: 100
+
+# Minimum time between two messages of one player in this channel: 500ms, 3s, 1m. 0 turns it off.
+# Bypass permission: gigachat.bypass.cooldown.<channel id>
+cooldown: 2s
+
+# Filters from filters.yml, checked in this order after the cooldown.
+filters: [ chars, caps, spam, words, ads ]
+
+# Replace emoji codes from emojis.yml, such as :heart:, after the filters.
+emoji: true
+
+# The look of {color} by permission in this channel, as colors.group-styles of preferences.yml: the
+# first entry that applies wins, and each part a player did not set with /chatcolor comes from it.
+# Without this list, colors.group-styles of preferences.yml is used.
+# group-styles:
+#   - permission: group.vip
+#     color: 'gold'
+#     style: 'italic'
+#     shadow: '$#000000:80'
+
+# Which messages of formats.yml this channel uses; each player sees them in the format they chose.
+# A format without the named message uses the one in brackets instead.
+format: chat               # (chat)
+spy-format: chat-spy       # (chat-spy): for players who spy on the channel
+network-format: chat-network  # (format above, then chat): for messages from other servers
+
+# Tell the sender when no other player received the message.
+no-one-heard:
+  enable: true
+  # Do not count players the sender cannot see, in spectator mode, or vanished.
+  ignore-hidden: true
+  ignore-spectators: true
+  ignore-vanished: true

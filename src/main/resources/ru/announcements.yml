@@ -1,0 +1,45 @@
+# Объявления, которые отправляются всем с интервалом ниже.
+# Сообщения в формате GikyMessage: https://github.com/groundbreakingmc/GikyMessage
+# Плейсхолдеры относятся к игроку, который получает объявление: {viewer:name},
+# {viewer:prefix}, PlaceholderAPI, например {viewer:vault_group}. \n начинает новую строку.
+#
+# Каждое объявление:
+#   text        сообщение
+#   sound       звук для каждого получателя: ключ;громкость;высота; необязательно
+#   permission  получают только игроки с этим правом; необязательно
+# Время между двумя объявлениями: 30s, 5m.
+interval: 5m
+# true: идти по списку в случайном порядке; false: в порядке, как записано.
+random: true
+# Позволяет игроку выключить или снова включить объявления. Первое имя — команда, остальные — её псевдонимы.
+# Право: gigachat.command.announcements
+toggle-command: [ announcements, automessages ]
+
+# /broadcast <сообщение>: сообщение всем, отправленное вручную.
+broadcast:
+  # Первое имя — команда, остальные — её псевдонимы. Право: gigachat.command.broadcast
+  # Если отправитель не игрок, например консоль, {sender:name} и {sender:display_name} —
+  # его имя с цветами & и §; остальные его плейсхолдеры пусты.
+  # Можно также дописать, чтобы перехватить:
+  #   EssentialsX: bcast, ebc, ebcast, ebroadcast
+  #   VentureChat: vbroadcast
+  #   HuskChat: alert
+  command: [ broadcast, bc ]
+  # Минимальное время между двумя /broadcast одного игрока: 500ms, 5s, 1m. 0 — выключено.
+  # Право на обход: gigachat.bypass.cooldown.broadcast
+  cooldown: 2m
+  # Фильтры из filters.yml, проверяются в этом порядке после кулдауна. К консоли не применяются.
+  filters: [ chars, spam, words, ads ]
+  # Звук для всех: ключ;громкость;высота. Оставьте пустым, чтобы звука не было.
+  sound: 'ui.button.click;1.0;1.0'
+  # При включённой сети отправлять /broadcast на все серверы и показывать здесь их /broadcast.
+  network: false
+
+announcements:
+  - text: '&8[&6Совет&8] &7Привет, &f{viewer:name}&7! Напишите &f!сообщение&7, чтобы обратиться ко всему серверу.'
+  - text: '&8[&6Совет&8] &7Используйте [&f/ignore chat <игрок>](suggest:/ignore chat , show:"&7Нажмите, чтобы набрать команду")&7, чтобы не видеть кого-то.'
+  - text: '&8[&6Совет&8] &7Не хотите видеть советы? [&f/announcements](run:/announcements, show:"&7Нажмите, чтобы выключить их")'
+    sound: 'block.note_block.pling;0.5;1.0'
+
+# Не меняйте.
+config-version: 1.0

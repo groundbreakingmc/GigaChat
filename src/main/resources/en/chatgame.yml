@@ -1,0 +1,41 @@
+# A question in chat every few minutes. The first player to write a correct answer wins.
+# The game's messages are in messages.yml under chatgame.
+
+# Time between two questions: 30s, 10m.
+interval: 10m
+# Time players have to answer, such as 60s or 1m; must be shorter than the interval.
+time-limit: 1m
+# The shortest time between a question and an announcement or broadcast: a question that falls
+# closer waits, or comes after the next announcement.
+announcement-gap: 30s
+# No question is asked with fewer players online.
+min-players: 2
+
+# Played to everyone: key;volume;pitch. Leave empty for no sound.
+sounds:
+  question: 'entity.experience_orb.pickup;1.0;1.0'
+  won: 'entity.player.levelup;1.0;1.0'
+  expired: 'block.chain.break;1.0;1.0'
+
+# Asked in a random order, never the same one twice in a row. The question may use colors and
+# GikyMessage formatting. An answer counts regardless of case, extra spaces, and ё written as е.
+# The first answer is the one shown as {answer}.
+questions:
+  - question: 'How many blocks are in a full stack?'
+    answers: [ '64', 'sixty-four', 'sixty four' ]
+  - question: 'Which mob explodes next to players?'
+    answers: [ creeper ]
+  - question: 'What do you need to light a nether portal?'
+    answers: [ flint and steel, a flint and steel, fire charge ]
+  - question: 'What is 7 * 8?'
+    answers: [ '56' ]
+
+# The winner gets one of these at random; a larger weight makes it more likely. {name} is the
+# winner's name; the commands run from the console.
+rewards:
+  - weight: 1
+    commands:
+      - 'give {name} diamond 1'
+
+# Do not change.
+config-version: 1.0

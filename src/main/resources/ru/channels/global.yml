@@ -1,0 +1,20 @@
+# Канал. Имя файла (здесь «global») — id канала, который используется в правах.
+# Описание каждой настройки — в local.yml.
+
+display-name: '&#E58B80Глобальный'
+prefix: '[&#E58B80◉](show:"&#E58B80Глобальный чат: пишите с !")'
+symbol: '!'
+range: server
+cooldown: 3s
+
+restricted: false
+filters: [ chars, caps, spam, words, ads ]
+emoji: true
+
+format: chat
+
+no-one-heard:
+  enable: true
+  ignore-hidden: true
+  ignore-spectators: true
+  ignore-vanished: true

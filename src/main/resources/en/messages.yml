@@ -1,0 +1,172 @@
+# Messages use the GikyMessage format: https://github.com/groundbreakingmc/GikyMessage
+
+common:
+  no-permission: '&cYou do not have permission to do this.'
+  player-only: '&cOnly players can use this command.'
+  # {seconds}: time left before the player may do it again.
+  cooldown: '&cWait &f{seconds} s&c before doing this again.'
+  # {name}: the name as typed.
+  player-not-found: '&cPlayer &f{name}&c is not online.'
+  # A message that would show nothing, such as a color code alone.
+  empty-message: '&cThe message is empty.'
+  # A clickable link in a message. {link}: as written; {url}: the address a click opens.
+  link: '[&9&n{link}](url:{url}, show:&7Open &f{url})'
+
+chat:
+  no-one-heard: '&7No one heard you.'
+  hidden: '&7You no longer see the chat. Use the command again to see it.'
+  shown: '&aYou see the chat again.'
+  mentions-hidden: '&7You no longer get a sound or a notice when mentioned.'
+  mentions-shown: '&aYou get a sound and a notice when mentioned again.'
+  locked-reason: '&cThe chat is closed for now.'
+  # {name}: who closed or opened it.
+  locked: '&c&lThe chat was closed by &f{name}&c.'
+  unlocked: '&a&lThe chat was opened by &f{name}&a.'
+  # Shown above the hotbar of the mentioned player; empty for nothing. {name}: who mentioned them.
+  mention-action-bar: '&e{name} &7mentioned you in chat'
+  # Hover of a deleted message for players with gigachat.delete.see. {name}: who deleted it.
+  deleted-hover: '&7Deleted by &f{name}'
+  # {command}: the command as typed.
+  delete-usage: '&7Usage: &f/{command} <message number>&7, or click the delete button of a message'
+  # {players}: how many players' chat was redrawn.
+  deleted: '&7Message deleted from the chat of &f{players}&7 players.'
+  delete-not-found: '&cNobody online has this message in their chat any more.'
+  deletion-disabled: '&cDeleting messages is turned off on this server.'
+  # {channel}: the channel's display-name.
+  no-channel-access: '&cYou do not have access to {channel}&c.'
+  # /channel. {id}: the channel id; {channel}: its display-name; {symbol}: its symbol, empty for none.
+  channel-list-header: '&7Channels &8(a message without a symbol goes to the current one):'
+  channel-entry-current: '&a● {channel} &8({id}) &a(current)'
+  channel-entry-available: '[&7○ {channel} &8({id})](show:&7Click to write here by default, run:/channel {id})'
+  channel-entry-locked: '[&8○ {id} — locked](show:&cYou do not have access to this channel)'
+  channel-chosen: '&aYour messages now go to {channel}&a.'
+  channel-locked: '&cYou do not have access to {channel}&c.'
+  channel-unknown: '&cThere is no channel &f{id}&c.'
+  # {command}: the command as typed.
+  channel-usage: '&7Usage: &f/{command} [channel]'
+  # /chatspy. {id}: the channel id; {channel}: its display-name; {name}: the player.
+  spy-list-header: '&7Channels you can spy on:'
+  spy-entry-on: '[&a● {channel} &8({id})](show:&7Click to stop spying, run:/chatspy {id})'
+  spy-entry-off: '[&7○ {channel} &8({id})](show:&7Click to spy, run:/chatspy {id})'
+  spy-on: '&a{name} now spies on {channel}&a.'
+  spy-off: '&7{name} no longer spies on {channel}&7.'
+  spy-chat-hidden: '&c{name} has the chat hidden: turn it on with /chattoggle first.'
+  spy-unknown-channel: '&cThere is no channel &f{id}&c.'
+  # {command}: the command as typed.
+  spy-usage: '&7Usage: &f/{command} [channel] [player]'
+  # /clearchat. {name}: who cleared it.
+  cleared: '&7The chat was cleared by &f{name}&7.'
+  # Shown to the console. {players}: how many players' chat was cleared.
+  clear-done: '&7Cleared the chat of &f{players}&7 players.'
+
+private-messages:
+  # {command}: the command as typed.
+  message-usage: '&7Usage: &f/{command} <player> <message>'
+  reply-usage: '&7Usage: &f/{command} <message>'
+  self: '&cYou cannot send a message to yourself.'
+  no-reply-target: '&cYou have nobody to reply to.'
+  reply-target-offline: '&cThe player you would reply to has left.'
+  ignored-by-target: '&cThis player does not accept your messages.'
+  # {name}: the player the sender ignores.
+  ignoring-target: '&cYou ignore &f{name}&c. Stop ignoring them first: &f/ignore private {name}'
+  target-disabled: '&cThis player turned private messages off.'
+  turned-off: '&7You no longer accept private messages.'
+  turned-on: '&aYou accept private messages again.'
+  socialspy-on: '&aSocial spy on: you see other players'' private messages.'
+  socialspy-off: '&7Social spy off.'
+
+ignore:
+  # {command}: the command as typed.
+  usage: '&7Usage: &f/{command} chat <player>&7, &f/{command} private <player>&7 or &f/{command} list'
+  self: '&cYou cannot ignore yourself.'
+  private-unavailable: '&cPrivate messages are turned off on this server.'
+  # {name}: the player.
+  ignored-chat: '&7You no longer see &f{name}&7 in chat.'
+  ignored-private: '&7You no longer accept private messages from &f{name}&7.'
+  unignored-chat: '&7You see &f{name}&7 in chat again.'
+  unignored-private: '&7You accept private messages from &f{name}&7 again.'
+  # {names}: the ignored players, comma-separated.
+  list-chat: '&7Ignored in chat: &f{names}'
+  list-private: '&7Ignored in private messages: &f{names}'
+  list-empty: '&7You ignore nobody.'
+
+announcements:
+  turned-on: '&aAnnouncements on.'
+  turned-off: '&7Announcements off. Use the command again to turn them back on.'
+
+broadcast:
+  # {command}: the command as typed. The look of a broadcast is in formats.yml.
+  usage: '&7Usage: &f/{command} <message>'
+
+protection:
+  must-move: '&cWalk a few steps first: then you can write.'
+  # {minutes}: how many more minutes the player must play.
+  newbie: '&cNew players can write after &f{minutes}&c more minutes of play.'
+
+sounds:
+  list-header: '&7Your sounds &8(reset: the server''s sound):'
+  # {kind}: pm, mention or broadcast; {value}: the sound, off or reset; {name}: the player.
+  list-entry: '&7{kind}: &f{value}'
+  set: '&a{name}''s {kind} sound is now &f{value}&a.'
+  muted: '&7{name}''s {kind} sound is off.'
+  reset: '&7{name}''s {kind} sound is the server''s again.'
+  unknown-kind: '&cThere is no sound &f{kind}&c: use pm, mention or broadcast.'
+  invalid-sound: '&f{value}&c is not a sound: use a key such as block.note_block.pling, optionally ;volume;pitch.'
+  # {command}: the command as typed.
+  usage: '&7Usage: &f/{command} <pm|mention|broadcast> <sound|off|reset> [player]'
+
+colors:
+  # {name}: the player; {look}: the look their messages get, for style:{look}; {value}: the player's
+  # own parts, or the value of {part}; {part}: color, style or shadow, or what reset cleared.
+  current: '&7{name}''s messages look like [this](style:{look})&7:'
+  none: '&7{name}''s messages have no look.'
+  part: '&7  {part}: &f{value}'
+  part-group: '&7  {part}: &f{value} &8(group)'
+  part-unset: '&7  {part}: &8not set'
+  set: '&a{name}''s messages now look like [this](style:{look})&a: &f{value}'
+  part-reset: '&7Cleared {name}''s own &f{part}&7: [this](style:{look})&7.'
+  reset: '&7{name}''s own look is cleared.'
+  # {value}: what was typed.
+  invalid: '&f{value}&c is not a color, style or shadow: use gold, #ff8800 or #ff5555-#5555ff, bold or &l, $#000000 or $#000000:80.'
+  not-resettable: '&f{value}&c cannot be reset: use color, style, shadow or a decoration such as bold.'
+  repeated: '&f{value}&c: a look has one color and one shadow; join colors with - for a gradient.'
+  too-long: '&f{value}&c is too long.'
+  # {values}: what is not allowed, as the permissions after gigachat.chatcolor., such as gradient, style.bold.
+  denied: '&cYou may not use &f{values}&c.'
+  # {command}: the command as typed.
+  usage: '&7Usage: &f/{command} [tokens] [player]&7, &f/{command} reset [color|style|shadow|bold...] [player]'
+
+formats:
+  list-header: '&7Choose how you see chat:'
+  # {name}: the format; {description}: its description from formats.yml.
+  entry-current: '&a● &f{name} &8— {description} &a(current)'
+  entry-available: '[&7○ &f{name} &8— {description}](show:&7Click to choose, run:/chatformat {name})'
+  entry-locked: '[&8○ {name} — locked](show:&cYou do not have access to this format)'
+  # {name}: the format.
+  chosen: '&aYou now see messages in the &f{name}&a format.'
+  locked: '&cYou do not have access to the &f{name}&c format.'
+  unknown: '&cThere is no format &f{name}&c.'
+  # Giving a format to another player. {name}: the format; {player}: the player.
+  chosen-other: '&f{player}&a now sees messages in the &f{name}&a format.'
+  # {command}: the command as typed.
+  usage: '&7Usage: &f/{command} [format] [player]'
+
+chatgame:
+  # {question}: the question from chatgame.yml; {answer}: its first answer; {name}: the winner.
+  question: '&6&l[Game] &7{question} &8(answer in chat)'
+  won: '&6&l[Game] &f{name} &7won! The answer was &f{answer}&7.'
+  expired: '&6&l[Game] &7Nobody made it. The answer was &f{answer}&7.'
+
+admin:
+  reloaded: '&aGigaChat reloaded.'
+  # {failed}: what could not be loaded; those parts keep their old settings.
+  reload-failed: '&cCould not reload: &f{failed}&c. These keep their old settings; see the console.'
+  usage: '&7Usage: &f/gigachat <reload|update>'
+  update-checking: '&7Checking for updates...'
+  update-none: '&aGigaChat is up to date.'
+  update-downloaded: '&aThe update is downloaded. Restart the server to install it.'
+  update-busy: '&eAn update check or download is already running. Try again shortly.'
+  update-failed: '&cThe update could not be checked or downloaded; see the console.'
+
+# Do not change.
+config-version: 1.0

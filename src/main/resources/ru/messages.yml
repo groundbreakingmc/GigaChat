@@ -1,0 +1,172 @@
+# Сообщения в формате GikyMessage: https://github.com/groundbreakingmc/GikyMessage
+
+common:
+  no-permission: '&cУ вас нет прав на это.'
+  player-only: '&cЭту команду могут использовать только игроки.'
+  # {seconds}: сколько секунд осталось.
+  cooldown: '&cПодождите &f{seconds} с&c, прежде чем сделать это снова.'
+  # {name}: ник, как его ввели.
+  player-not-found: '&cИгрок &f{name}&c не в сети.'
+  # Сообщение, которое ничего не покажет, например один код цвета.
+  empty-message: '&cСообщение пустое.'
+  # Кликабельная ссылка в сообщении. {link}: как написано; {url}: адрес, который откроется.
+  link: '[&9&n{link}](url:{url}, show:&7Открыть &f{url})'
+
+chat:
+  no-one-heard: '&7Вас никто не услышал.'
+  hidden: '&7Вы больше не видите чат. Введите команду ещё раз, чтобы снова его видеть.'
+  shown: '&aВы снова видите чат.'
+  mentions-hidden: '&7Упоминания больше не сопровождаются звуком и подсказкой.'
+  mentions-shown: '&aУпоминания снова сопровождаются звуком и подсказкой.'
+  locked-reason: '&cЧат сейчас закрыт.'
+  # {name}: кто закрыл или открыл чат.
+  locked: '&c&lЧат закрыл &f{name}&c.'
+  unlocked: '&a&lЧат открыл &f{name}&a.'
+  # Над хотбаром упомянутого игрока; пусто — ничего. {name}: кто упомянул.
+  mention-action-bar: '&e{name} &7упомянул вас в чате'
+  # Подсказка удалённого сообщения у игроков с gigachat.delete.see. {name}: кто удалил.
+  deleted-hover: '&7Удалил &f{name}'
+  # {command}: команда, как её ввели.
+  delete-usage: '&7Использование: &f/{command} <номер сообщения>&7, или нажмите на кнопку удаления у сообщения'
+  # {players}: у скольких игроков перерисован чат.
+  deleted: '&7Сообщение удалено из чата &f{players}&7 игроков.'
+  delete-not-found: '&cЭтого сообщения больше нет в чате ни у кого из игроков онлайн.'
+  deletion-disabled: '&cУдаление сообщений на сервере выключено.'
+  # {channel}: название канала.
+  no-channel-access: '&cУ вас нет доступа к каналу {channel}&c.'
+  # /channel. {id}: id канала; {channel}: его название; {symbol}: его символ, пусто если нет.
+  channel-list-header: '&7Каналы &8(сообщение без символа уходит в текущий):'
+  channel-entry-current: '&a● {channel} &8({id}) &a(текущий)'
+  channel-entry-available: '[&7○ {channel} &8({id})](show:"&7Нажмите, чтобы писать сюда по умолчанию", run:/channel {id})'
+  channel-entry-locked: '[&8○ {id} — закрыт](show:&cУ вас нет доступа к этому каналу)'
+  channel-chosen: '&aТеперь ваши сообщения уходят в {channel}&a.'
+  channel-locked: '&cУ вас нет доступа к каналу {channel}&c.'
+  channel-unknown: '&cКанала &f{id}&c нет.'
+  # {command}: команда, как её ввели.
+  channel-usage: '&7Использование: &f/{command} [канал]'
+  # /chatspy. {id}: id канала; {channel}: его название; {name}: игрок.
+  spy-list-header: '&7Каналы, за которыми можно следить:'
+  spy-entry-on: '[&a● {channel} &8({id})](show:"&7Нажмите, чтобы перестать следить", run:/chatspy {id})'
+  spy-entry-off: '[&7○ {channel} &8({id})](show:"&7Нажмите, чтобы следить", run:/chatspy {id})'
+  spy-on: '&a{name} теперь следит за {channel}&a.'
+  spy-off: '&7{name} больше не следит за {channel}&7.'
+  spy-chat-hidden: '&cУ {name} скрыт чат: сначала включите его через /chattoggle.'
+  spy-unknown-channel: '&cКанала &f{id}&c нет.'
+  # {command}: команда, как её ввели.
+  spy-usage: '&7Использование: &f/{command} [канал] [игрок]'
+  # /clearchat. {name}: кто очистил.
+  cleared: '&7Чат очистил &f{name}&7.'
+  # Для консоли. {players}: у скольких игроков очищен чат.
+  clear-done: '&7Чат очищен у &f{players}&7 игроков.'
+
+private-messages:
+  # {command}: команда, как её ввели.
+  message-usage: '&7Использование: &f/{command} <игрок> <сообщение>'
+  reply-usage: '&7Использование: &f/{command} <сообщение>'
+  self: '&cНельзя отправить сообщение самому себе.'
+  no-reply-target: '&cВам некому ответить.'
+  reply-target-offline: '&cИгрок, которому вы отвечаете, вышел.'
+  ignored-by-target: '&cЭтот игрок не принимает ваши сообщения.'
+  # {name}: игрок, которого игнорирует отправитель.
+  ignoring-target: '&cВы игнорируете &f{name}&c. Сначала уберите его из игнора: &f/ignore private {name}'
+  target-disabled: '&cЭтот игрок отключил личные сообщения.'
+  turned-off: '&7Вы больше не принимаете личные сообщения.'
+  turned-on: '&aВы снова принимаете личные сообщения.'
+  socialspy-on: '&aСлежка за ЛС включена: вы видите чужие личные сообщения.'
+  socialspy-off: '&7Слежка за ЛС выключена.'
+
+ignore:
+  # {command}: команда, как её ввели.
+  usage: '&7Использование: &f/{command} chat <игрок>&7, &f/{command} private <игрок>&7 или &f/{command} list'
+  self: '&cНельзя игнорировать самого себя.'
+  private-unavailable: '&cЛичные сообщения на сервере выключены.'
+  # {name}: игрок.
+  ignored-chat: '&7Вы больше не видите &f{name}&7 в чате.'
+  ignored-private: '&7Вы больше не принимаете личные сообщения от &f{name}&7.'
+  unignored-chat: '&7Вы снова видите &f{name}&7 в чате.'
+  unignored-private: '&7Вы снова принимаете личные сообщения от &f{name}&7.'
+  # {names}: игнорируемые игроки через запятую.
+  list-chat: '&7Игнорируете в чате: &f{names}'
+  list-private: '&7Игнорируете в личных сообщениях: &f{names}'
+  list-empty: '&7Вы никого не игнорируете.'
+
+announcements:
+  turned-on: '&aОбъявления включены.'
+  turned-off: '&7Объявления выключены. Введите команду ещё раз, чтобы снова их включить.'
+
+broadcast:
+  # {command}: команда, как её ввели. Как выглядит объявление — в formats.yml.
+  usage: '&7Использование: &f/{command} <сообщение>'
+
+protection:
+  must-move: '&cСначала пройдите пару шагов — потом можно будет писать.'
+  # {minutes}: сколько ещё минут нужно отыграть.
+  newbie: '&cНовые игроки могут писать после ещё &f{minutes}&c минут игры.'
+
+sounds:
+  list-header: '&7Ваши звуки &8(reset — звук сервера):'
+  # {kind}: pm, mention или broadcast; {value}: звук, off или reset; {name}: игрок.
+  list-entry: '&7{kind}: &f{value}'
+  set: '&aЗвук {kind} игрока {name} теперь &f{value}&a.'
+  muted: '&7Звук {kind} игрока {name} выключен.'
+  reset: '&7Звук {kind} игрока {name} снова как на сервере.'
+  unknown-kind: '&cЗвука &f{kind}&c нет: используйте pm, mention или broadcast.'
+  invalid-sound: '&f{value}&c — не звук: укажите ключ вроде block.note_block.pling, можно с ;громкость;высота.'
+  # {command}: команда, как её ввели.
+  usage: '&7Использование: &f/{command} <pm|mention|broadcast> <звук|off|reset> [игрок]'
+
+colors:
+  # {name}: игрок; {look}: вид его сообщений, для style:{look}; {value}: свои части игрока
+  # или значение {part}; {part}: color, style или shadow либо то, что сбросил reset.
+  current: '&7Сообщения {name} выглядят [так](style:{look})&7:'
+  none: '&7У сообщений {name} нет оформления.'
+  part: '&7  {part}: &f{value}'
+  part-group: '&7  {part}: &f{value} &8(группа)'
+  part-unset: '&7  {part}: &8не задано'
+  set: '&aТеперь сообщения {name} выглядят [так](style:{look})&a: &f{value}'
+  part-reset: '&7У {name} сброшено: &f{part}&7. Теперь [так](style:{look})&7.'
+  reset: '&7Своё оформление сообщений {name} сброшено.'
+  # {value}: что ввели.
+  invalid: '&f{value}&c — не цвет, стиль или тень: используйте gold, #ff8800 или #ff5555-#5555ff, bold или &l, $#000000 или $#000000:80.'
+  not-resettable: '&f{value}&c нельзя сбросить: используйте color, style, shadow или оформление, например bold.'
+  repeated: '&f{value}&c: у оформления один цвет и одна тень; для градиента соедините цвета через -.'
+  too-long: '&f{value}&c — слишком длинно.'
+  # {values}: что не разрешено, как права после gigachat.chatcolor., например gradient, style.bold.
+  denied: '&cВам нельзя использовать &f{values}&c.'
+  # {command}: команда, как её ввели.
+  usage: '&7Использование: &f/{command} [значения] [игрок]&7, &f/{command} reset [color|style|shadow|bold...] [игрок]'
+
+formats:
+  list-header: '&7Выберите, как видеть чат:'
+  # {name}: формат; {description}: его описание из formats.yml.
+  entry-current: '&a● &f{name} &8— {description} &a(текущий)'
+  entry-available: '[&7○ &f{name} &8— {description}](show:"&7Нажмите, чтобы выбрать", run:/chatformat {name})'
+  entry-locked: '[&8○ {name} — закрыт](show:&cУ вас нет доступа к этому формату)'
+  # {name}: формат.
+  chosen: '&aТеперь вы видите сообщения в формате &f{name}&a.'
+  locked: '&cУ вас нет доступа к формату &f{name}&c.'
+  unknown: '&cФормата &f{name}&c нет.'
+  # Выдача формата другому игроку. {name}: формат; {player}: игрок.
+  chosen-other: '&f{player}&a теперь видит сообщения в формате &f{name}&a.'
+  # {command}: команда, как её ввели.
+  usage: '&7Использование: &f/{command} [формат] [игрок]'
+
+chatgame:
+  # {question}: вопрос из chatgame.yml; {answer}: его первый ответ; {name}: победитель.
+  question: '&6&l[Игра] &7{question} &8(ответ пишите в чат)'
+  won: '&6&l[Игра] &f{name} &7победил! Ответ: &f{answer}&7.'
+  expired: '&6&l[Игра] &7Никто не успел. Ответ: &f{answer}&7.'
+
+admin:
+  reloaded: '&aGigaChat перезагружен.'
+  # {failed}: что не загрузилось; у этого остались прежние настройки.
+  reload-failed: '&cНе удалось перезагрузить: &f{failed}&c. У них остались прежние настройки; подробности в консоли.'
+  usage: '&7Использование: &f/gigachat <reload|update>'
+  update-checking: '&7Проверяю обновления...'
+  update-none: '&aУ вас последняя версия GigaChat.'
+  update-downloaded: '&aОбновление скачано. Перезапустите сервер, чтобы установить его.'
+  update-busy: '&eПроверка или загрузка обновления уже идёт. Попробуйте чуть позже.'
+  update-failed: '&cНе удалось проверить или скачать обновление; подробности в консоли.'
+
+# Не меняйте.
+config-version: 1.0

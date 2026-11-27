@@ -1,0 +1,82 @@
+# Язык файлов, которые создаёт GigaChat, и настроек, которые он добавляет в них при обновлении:
+# en или ru. Смена языка не переводит уже существующие файлы.
+language: ru
+
+updates:
+  # Проверять наличие новой версии при запуске и сообщать о ней в консоль.
+  check: true
+  # Также скачивать её, чтобы установить при следующем перезапуске. Если false, скачать можно через /gigachat update.
+  auto-download: false
+
+# Включение и выключение модулей целиком. Выключенный модуль не регистрирует слушатели и команды.
+# Изменения применяются по /gigachat reload. Рядом с каждым модулем — где лежат его настройки.
+modules:
+  chat: true              # chat.yml и папка channels/
+  private-messages: true  # private-messages.yml
+  ignore: true            # preferences.yml, раздел ignore
+  announcements: true     # announcements.yml
+  broadcast: true         # announcements.yml, раздел broadcast
+  formats: true           # formats.yml
+  sounds: true            # preferences.yml, раздел sounds
+  colors: true            # preferences.yml, раздел colors
+  protection: true        # filters.yml, раздел protection
+  emoji: true             # emojis.yml
+  chatgame: true          # chatgame.yml
+
+# Где хранятся данные игроков: списки игнора, слежка за ЛС. Изменения применяются после перезапуска сервера.
+storage:
+  # sqlite, mysql, mariadb или postgresql.
+  type: sqlite
+  # Только для sqlite: файл в папке плагина.
+  file: data.db
+  # Только для mysql, mariadb и postgresql. Порт 0 — стандартный порт базы данных.
+  host: localhost
+  port: 0
+  database: gigachat
+  username: root
+  password: ''
+  # Добавляется в начало имени каждой таблицы: только буквы, цифры и _.
+  table-prefix: gigachat_
+
+# Серверы за одним прокси (BungeeCord или Velocity с включёнными каналами BungeeCord).
+# Каналы с range: network и объявления доходят до всех серверов, где стоит GigaChat и включена сеть.
+# Каждый сервер собирает сообщение по своим formats.yml и файлам каналов; сервер отправителя
+# передаёт значения плейсхолдеров {sender:...}, поэтому префиксы и значения PlaceholderAPI —
+# те, что у отправителя на его сервере. Изменения применяются после перезапуска сервера.
+network:
+  enable: false
+  # plugin-messaging: через прокси. Сервер без игроков не может ни отправлять, ни получать,
+  # но для чата это не важно: там никто не пишет и не читает.
+  transport: plugin-messaging
+  # false: сообщения и объявления с других серверов выглядят для всех одинаково, в формате 'default'
+  # этого сервера: личным форматам могут понадобиться значения, которые сервер отправителя не передал.
+  # true: каждый видит их в выбранном им формате; только если форматы на всех серверах одинаковые.
+  personal-formats: false
+
+# Минимальное время между двумя использованиями одной команды GigaChat игроком, например 30s;
+# 0 отключает. Время в файлах GigaChat указывается с единицей: 500ms, 5s, 1.5s, 2m. Каждая команда
+# считается отдельно. У /msg, /reply и /broadcast своя задержка в их файлах, а у /deletemessage её
+# нет, чтобы модераторы могли быстро чистить спам.
+# Право обхода: gigachat.bypass.cooldown.commands
+command-cooldown: 30s
+
+# Записывать сообщения в logs/<дата>.log в папке плагина.
+logs:
+  chat: true
+  private-messages: true
+
+# Ссылки в сообщениях становятся кликабельными для игроков с gigachat.chat.links; их вид —
+# common.link в messages.yml.
+# Игроки с gigachat.color.<код> могут использовать этот &-код в сообщениях, например
+# gigachat.color.c для &c или gigachat.color.l для &l; gigachat.color.hex разрешает &#RRGGBB.
+links:
+  enable: true
+
+placeholders:
+  # Как записаны префиксы и суффиксы из Vault или LuckPerms:
+  # false: &-кодами, &#RRGGBB для hex-цветов; true: в MiniMessage, <red>, <#ff5555>.
+  # Сами форматы всегда используют GikyMessage; это влияет только на значения префиксов и суффиксов.
+  minimessage-prefixes: false
+
+# Не меняйте.
+config-version: 1.0

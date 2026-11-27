@@ -1,0 +1,44 @@
+# Codes players write in chat and private messages, and what they become. The chat box suggests
+# the codes a player may use. A code is any text; a value is the text it becomes, or a section with
+# 'text' and 'permission' for an emoji only some players may use. Characters of a resource pack
+# work too: write the character the pack draws.
+# Codes cannot contain '.', which the config reads as a path.
+emojis:
+  ':heart:': '❤'
+  '<3': '❤'
+  ':star:': '★'
+  ':check:': '✔'
+  ':cross:': '✖'
+  ':arrow:': '➜'
+  ':music:': '♫'
+  ':shrug:': '¯\_(ツ)_/¯'
+  ':star2:': '☆'
+  ':smile:': '☺'
+  ':sad:': '☹'
+  ':sun:': '☀'
+  ':cloud:': '☁'
+  ':umbrella:': '☂'
+  ':snowman:': '☃'
+  ':snow:': '❄'
+  ':flower:': '✿'
+  ':skull:': '☠'
+  ':peace:': '✌'
+  ':sword:': '⚔'
+  ':lightning:': '⚡'
+  ':note:': '♪'
+  ':spade:': '♠'
+  ':club:': '♣'
+  ':diamond:': '♦'
+  ':yinyang:': '☯'
+  ':mail:': '✉'
+  ':pencil:': '✎'
+  ':hourglass:': '⌛'
+  ':infinity:': '∞'
+  ':tableflip:': '(╯°□°)╯︵ ┻━┻'
+  ':lenny:': '( ͡° ͜ʖ ͡°)'
+  ':crown:':
+    text: '♛'
+    permission: 'gigachat.emoji.crown'
+
+# Do not change.
+config-version: 1.0

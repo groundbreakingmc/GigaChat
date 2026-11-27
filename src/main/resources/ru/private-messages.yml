@@ -1,0 +1,56 @@
+# Команды: первое имя — сама команда, остальные — её алиасы.
+# Они заменяют одноимённые команды, например ванильные /msg и /tell.
+commands:
+  # Право: gigachat.command.message. Писать может и консоль: она называется так же, как в
+  # объявлениях, а её сообщения не проходят проверки ниже, списки игнора и /pmtoggle.
+  # Можно также дописать, чтобы перехватить:
+  #   EssentialsX: t, emsg, epm, etell, ewhisper
+  #   ChatControl, DeluxeChat: t, message
+  #   Carbon, ChatChat, VentureChat: message
+  #   ChatManager: message, privatemessage
+  message: [ msg, m, w, tell, whisper, pm ]
+  # Право: gigachat.command.reply. Игрок, которому написала консоль, может ей ответить;
+  # первыми писать в консоль игроки не могут.
+  # Можно также дописать, чтобы перехватить:
+  #   EssentialsX: er, ereply
+  #   VentureChat: vreply
+  reply: [ reply, r ]
+  # Право: gigachat.command.socialspy. Игроки с gigachat.socialspy.hide-sent или
+  # gigachat.socialspy.hide-received скрывают от слежки за ЛС сообщения, которые они отправляют или получают.
+  # Можно также дописать, чтобы перехватить:
+  #   EssentialsX: esocialspy
+  #   HuskChat: ss
+  #   ChatChat: sspy, pmspy
+  #   DeluxeChat: deluxesocialspy
+  socialspy: [ socialspy ]
+  # Выключает или снова включает приём личных сообщений. Право: gigachat.command.pmtoggle;
+  # игроки с gigachat.bypass.pmtoggle по-прежнему могут писать тем, кто их выключил.
+  # Можно также дописать, чтобы перехватить:
+  #   EssentialsX: emsgtoggle
+  #   Carbon: togglemsg, togglepm
+  #   ChatChat: togglemsg, toggledms, togglepms
+  #   ChatManager: togglepm
+  #   VentureChat: messagetoggle, mtoggle
+  #   DeluxeChat: mtoggle
+  toggle: [ pmtoggle, msgtoggle ]
+
+# Минимальное время между двумя личными сообщениями одного игрока: 500ms, 1s, 1m. 0 отключает.
+# Право обхода: gigachat.bypass.cooldown.private-messages
+cooldown: 2s
+
+# Звук для получателя: ключ;громкость;высота. Оставьте пустым, чтобы звука не было.
+sound: 'block.note_block.pling;1.0;1.2'
+
+# Фильтры из filters.yml, проверяются в этом порядке после задержки.
+filters: [ chars, caps, spam, words, ads ]
+# Заменять коды эмодзи из emojis.yml, например :heart:, после фильтров.
+emoji: true
+
+# Выводить в консоль каждое личное сообщение между игроками, в формате private-console из
+# formats.yml.
+console-log: true
+# Показывать следящим за ЛС личные сообщения от консоли и к ней.
+socialspy-console: true
+
+# Не меняйте.
+config-version: 1.0

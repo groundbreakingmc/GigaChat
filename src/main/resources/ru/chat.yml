@@ -1,0 +1,84 @@
+# Когда GigaChat проверяет сообщение относительно других плагинов чата:
+# LOWEST, LOW, NORMAL, HIGH или HIGHEST.
+# Плагины, которые отменяют сообщения (муты, антиспам), обычно работают раньше, поэтому HIGH их учитывает.
+# GigaChat всегда отправляет сообщение последним (MONITOR), так что более поздняя отмена всё равно его остановит.
+listener-priority: HIGH
+
+# Если установлен PacketEvents, каждое сообщение чата кодируется один раз для всех, кто видит один и тот же
+# формат, а не отдельно для каждого игрока. Форматы с плейсхолдерами viewer: или rel: по-прежнему
+# собираются для каждого игрока. Выключите, если какому-то плагину нужно видеть или изменять пакеты чата.
+use-packetevents: true
+
+# Удаление сообщений. Модератор с gigachat.delete видит кнопку удаления там, где формат чата или объявления
+# в formats.yml содержит {del}, в виде, заданном его delete-button; нажатие на неё или
+# /deletemessage <id> убирает сообщение из чата у всех, кто его видел.
+# Игроки просто перестают его видеть; игроки с gigachat.delete.see продолжают его видеть, окрашенным в
+# deleted-color, а при наведении видно, кто его удалил.
+# На сервере в offline-режиме клиент не может удалять сообщения, поэтому GigaChat перерисовывает чат:
+# он запоминает последние 100 строк каждого игрока и отправляет их заново без удалённого сообщения.
+# С PacketEvents и use-packetevents запоминаются и перерисовываются также строки других плагинов;
+# без них возвращаются только сообщения чата GigaChat.
+deletion:
+  enable: true
+  # Можно также дописать, чтобы перехватить:
+  #   VentureChat: removemessage
+  command: [ deletemessage ]
+  deleted-color: '#a87b7b'
+
+# /channel [канал]: выбрать, куда идут сообщения без символа канала; без аргумента —
+# список каналов. Право: gigachat.command.channel
+# Можно также дописать, чтобы перехватить:
+#   HuskChat: c
+#   VentureChat: join, vchannel
+#   Carbon: join
+channel-command: [ channel, ch ]
+
+# /chattoggle: игрок перестаёт или снова начинает видеть общий чат. Право: gigachat.command.chattoggle
+# Можно также дописать, чтобы перехватить:
+#   DeluxeChat: gtoggle, globaltoggle
+toggle-command: [ chattoggle, togglechat ]
+# /chatlock: закрывает общий чат, личные сообщения и /broadcast для всех игроков до повторного
+# использования или перезапуска сервера. Консоль по-прежнему может делать объявления.
+# Право: gigachat.command.chatlock; игроки с gigachat.bypass.chatlock по-прежнему могут писать.
+# Можно также дописать, чтобы перехватить:
+#   CMI: mutechat, silence
+#   ChatManager: mutechat
+lock-command: [ chatlock, disablechat ]
+
+# /chatspy <канал> [игрок]: слежка за каналом — получать сообщения канала, которые иначе не дошли бы,
+# например из далёкого локального чата. Права: gigachat.command.chatspy и .others, чтобы переключать её другому игроку.
+spy:
+  # Можно также дописать, чтобы перехватить:
+  #   ChatControl, Carbon: spy
+  #   VentureChat: spy, vspy
+  #   HuskChat: localspy
+  command: [ chatspy ]
+
+# /clearchat: сдвигает чат всех игроков пустыми строками и сообщает, кто его очистил.
+# Право: gigachat.command.clearchat; у игроков с gigachat.bypass.clearchat чат сохраняется.
+clear:
+  # Можно также дописать, чтобы перехватить:
+  #   Carbon: chatclear
+  #   VentureChat: vclearchat
+  command: [ clearchat, cc ]
+
+# @ник в сообщении — упоминание: игрок подсвечивается и получает уведомление.
+mentions:
+  enable: true
+  # false: упоминанием считается и просто ник игрока, как в «привет Steve». Подсветка показывает @
+  # перед ником только там, где его написали.
+  require-at: true
+  # Вид @ника: токены в том виде, как их принимает /chatcolor, через пробел, например yellow,
+  # gold bold, &e или yellow $#000000:80 с тенью.
+  color: 'yellow'
+  # Звук для упомянутого игрока: ключ;громкость;высота. Оставьте пустым, чтобы звука не было.
+  sound: 'entity.experience_orb.pickup;1.0;1.0'
+  # /mentiontoggle: игрок выключает или включает звук и сообщение над хотбаром при упоминаниях.
+  # Право: gigachat.command.mentiontoggle
+  # Можно также дописать, чтобы перехватить:
+  #   ChatManager: togglementions
+  #   ChatChat: togglemention, toggleping
+  toggle-command: [ mentiontoggle ]
+
+# Не меняйте.
+config-version: 1.0

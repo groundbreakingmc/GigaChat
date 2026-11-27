@@ -1,0 +1,29 @@
+# Ответы на сообщения в чате. Ответы проверяются сверху вниз; отвечает первый, который подходит и
+# не на кулдауне.
+# Сообщения в формате GikyMessage: https://github.com/groundbreakingmc/GikyMessage
+#
+# Каждый ответ:
+#   match         регулярное выражение, без учёта регистра; (?:...|...) перечисляет варианты
+#   to            sender: ответ видит только автор; everyone: все, кто получил сообщение
+#   hide-message  true: сообщение не отправляется, на него только отвечают — для вопросов, которые ответ закрывает
+#   cooldown      время до повторного ответа, например 30s или 2m: для каждого автора при 'to: sender', для
+#                 всех при 'to: everyone'
+#   reply         ответ; плейсхолдеры автора: {sender:name}, {sender:prefix}, ...
+
+# false: ни на одно сообщение не отвечать.
+enable: true
+
+replies:
+  - match: '\b(?:ip|address|айпи|адрес)\b'
+    to: sender
+    hide-message: false
+    cooldown: 30s
+    reply: '&8[&6Инфо&8] &7Адрес сервера: &fplay.example.com'
+  - match: '\b(?:discord|дискорд)\b'
+    to: everyone
+    hide-message: false
+    cooldown: 2m
+    reply: '&8[&6Инфо&8] &7Наш Discord: [&9discord.gg/example](url:https://discord.gg/example, show:"&7Нажмите, чтобы открыть")'
+
+# Не меняйте.
+config-version: 1.0

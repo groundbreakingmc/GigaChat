@@ -1,0 +1,259 @@
+name: "GigaChat"
+main: "com.github.groundbreakingmc.gigachat.GigaChat"
+loader: "com.github.groundbreakingmc.gigachat.GigaChatLoader"
+version: "${version}"
+api-version: "1.20"
+folia-supported: true
+
+author: "GroundbreakingMC"
+website: "https://github.com/groundbreakingmc/GigaChat"
+
+# Every dependency is optional and loads first. join-classpath lets GigaChat use their classes,
+# which a Paper plugin's own class loader would otherwise keep apart.
+dependencies:
+  server:
+    packetevents:
+      load: BEFORE
+      required: false
+      join-classpath: true
+    PlaceholderAPI:
+      load: BEFORE
+      required: false
+      join-classpath: true
+    Vault:
+      load: BEFORE
+      required: false
+      join-classpath: true
+    LuckPerms:
+      load: BEFORE
+      required: false
+      join-classpath: true
+    SuperVanish:
+      load: BEFORE
+      required: false
+      join-classpath: true
+    UltimateVanish:
+      load: BEFORE
+      required: false
+      join-classpath: true
+
+permissions:
+  gigachat.admin:
+    description: "Allows /gigachat reload"
+    default: op
+  gigachat.command.message:
+    description: "Allows sending private messages"
+    default: true
+  gigachat.command.reply:
+    description: "Allows replying to private messages"
+    default: true
+  gigachat.command.ignore.chat:
+    description: "Allows ignoring players in chat"
+    default: true
+  gigachat.command.ignore.private:
+    description: "Allows ignoring players' private messages"
+    default: true
+  gigachat.command.ignore.list:
+    description: "Allows seeing one's ignore lists"
+    default: true
+  gigachat.command.socialspy:
+    description: "Allows reading other players' private messages"
+    default: op
+  gigachat.socialspy.hide-sent:
+    description: "Private messages one sends are not shown to social spy"
+    default: false
+  gigachat.socialspy.hide-received:
+    description: "Private messages one receives are not shown to social spy"
+    default: false
+  gigachat.command.announcements:
+    description: "Allows turning announcements off and on"
+    default: true
+  gigachat.command.chatformat:
+    description: "Allows choosing how one sees messages"
+    default: true
+  gigachat.command.chatformat.others:
+    description: "Allows choosing the format of other players"
+    default: op
+  gigachat.command.channel:
+    description: "Allows choosing one's default channel"
+    default: true
+  gigachat.bypass.protection:
+    description: "Skips the move-before-chat and new-player restrictions"
+    default: op
+  gigachat.bypass.newbie:
+    description: "Skips the new-player restriction; the player still has to move after joining"
+    default: op
+  gigachat.command.chattoggle:
+    description: "Allows hiding the public chat for oneself"
+    default: true
+  gigachat.command.mentiontoggle:
+    description: "Allows turning off the sound and action bar of one's mentions"
+    default: true
+  gigachat.command.chatlock:
+    description: "Allows closing the public chat, private messages and broadcasts for everyone"
+    default: op
+  gigachat.bypass.cooldown.commands:
+    description: "No cooldown between uses of GigaChat commands"
+    default: op
+  gigachat.bypass.chatlock:
+    description: "Allows writing in chat, private messages and broadcasts while the chat is closed"
+    default: op
+  gigachat.command.pmtoggle:
+    description: "Allows turning one's private messages off"
+    default: true
+  gigachat.bypass.pmtoggle:
+    description: "Private messages reach players who turned them off"
+    default: op
+  gigachat.chat.links:
+    description: "Links in one's messages are clickable"
+    default: true
+  gigachat.command.chatcolor:
+    description: "Allows choosing the look of one's messages with the values one has permissions for"
+    default: true
+  gigachat.command.chatcolor.others:
+    description: "Allows setting other players' message look, with any values"
+    default: op
+  gigachat.chatcolor.*:
+    description: "Allows every value of /chatcolor for one's own messages"
+    default: op
+    children:
+      gigachat.chatcolor.color.*: true
+      gigachat.chatcolor.hex: true
+      gigachat.chatcolor.gradient: true
+      gigachat.chatcolor.style.*: true
+      gigachat.chatcolor.shadow: true
+      gigachat.chatcolor.shadow-gradient: true
+  gigachat.chatcolor.color.*:
+    description: "Allows every named color in /chatcolor"
+    default: op
+    children:
+      gigachat.chatcolor.color.black: true
+      gigachat.chatcolor.color.dark_blue: true
+      gigachat.chatcolor.color.dark_green: true
+      gigachat.chatcolor.color.dark_aqua: true
+      gigachat.chatcolor.color.dark_red: true
+      gigachat.chatcolor.color.dark_purple: true
+      gigachat.chatcolor.color.gold: true
+      gigachat.chatcolor.color.gray: true
+      gigachat.chatcolor.color.dark_gray: true
+      gigachat.chatcolor.color.blue: true
+      gigachat.chatcolor.color.green: true
+      gigachat.chatcolor.color.aqua: true
+      gigachat.chatcolor.color.red: true
+      gigachat.chatcolor.color.light_purple: true
+      gigachat.chatcolor.color.yellow: true
+      gigachat.chatcolor.color.white: true
+  gigachat.chatcolor.color.black:
+    description: "Allows the color black (&0) in /chatcolor"
+    default: op
+  gigachat.chatcolor.color.dark_blue:
+    description: "Allows the color dark_blue (&1) in /chatcolor"
+    default: op
+  gigachat.chatcolor.color.dark_green:
+    description: "Allows the color dark_green (&2) in /chatcolor"
+    default: op
+  gigachat.chatcolor.color.dark_aqua:
+    description: "Allows the color dark_aqua (&3) in /chatcolor"
+    default: op
+  gigachat.chatcolor.color.dark_red:
+    description: "Allows the color dark_red (&4) in /chatcolor"
+    default: op
+  gigachat.chatcolor.color.dark_purple:
+    description: "Allows the color dark_purple (&5) in /chatcolor"
+    default: op
+  gigachat.chatcolor.color.gold:
+    description: "Allows the color gold (&6) in /chatcolor"
+    default: op
+  gigachat.chatcolor.color.gray:
+    description: "Allows the color gray (&7) in /chatcolor"
+    default: op
+  gigachat.chatcolor.color.dark_gray:
+    description: "Allows the color dark_gray (&8) in /chatcolor"
+    default: op
+  gigachat.chatcolor.color.blue:
+    description: "Allows the color blue (&9) in /chatcolor"
+    default: op
+  gigachat.chatcolor.color.green:
+    description: "Allows the color green (&a) in /chatcolor"
+    default: op
+  gigachat.chatcolor.color.aqua:
+    description: "Allows the color aqua (&b) in /chatcolor"
+    default: op
+  gigachat.chatcolor.color.red:
+    description: "Allows the color red (&c) in /chatcolor"
+    default: op
+  gigachat.chatcolor.color.light_purple:
+    description: "Allows the color light_purple (&d) in /chatcolor"
+    default: op
+  gigachat.chatcolor.color.yellow:
+    description: "Allows the color yellow (&e) in /chatcolor"
+    default: op
+  gigachat.chatcolor.color.white:
+    description: "Allows the color white (&f) in /chatcolor"
+    default: op
+  gigachat.chatcolor.hex:
+    description: "Allows hex colors (#RRGGBB) in /chatcolor"
+    default: op
+  gigachat.chatcolor.gradient:
+    description: "Allows color gradients of any colors in /chatcolor"
+    default: op
+  gigachat.chatcolor.style.*:
+    description: "Allows every decoration in /chatcolor"
+    default: op
+    children:
+      gigachat.chatcolor.style.bold: true
+      gigachat.chatcolor.style.italic: true
+      gigachat.chatcolor.style.underlined: true
+      gigachat.chatcolor.style.strikethrough: true
+      gigachat.chatcolor.style.obfuscated: true
+  gigachat.chatcolor.style.bold:
+    description: "Allows the decoration bold in /chatcolor"
+    default: op
+  gigachat.chatcolor.style.italic:
+    description: "Allows the decoration italic in /chatcolor"
+    default: op
+  gigachat.chatcolor.style.underlined:
+    description: "Allows the decoration underlined in /chatcolor"
+    default: op
+  gigachat.chatcolor.style.strikethrough:
+    description: "Allows the decoration strikethrough in /chatcolor"
+    default: op
+  gigachat.chatcolor.style.obfuscated:
+    description: "Allows the decoration obfuscated in /chatcolor"
+    default: op
+  gigachat.chatcolor.shadow:
+    description: "Allows a text shadow in /chatcolor (shown on 1.21.4 and newer)"
+    default: op
+  gigachat.chatcolor.shadow-gradient:
+    description: "Allows shadow gradients in /chatcolor"
+    default: op
+  gigachat.command.chatsound:
+    description: "Allows choosing one's notification sounds"
+    default: true
+  gigachat.command.chatsound.others:
+    description: "Allows changing other players' notification sounds"
+    default: op
+  gigachat.command.chatspy:
+    description: "Allows spying on chat channels"
+    default: op
+  gigachat.command.chatspy.others:
+    description: "Allows switching channel spying for other players"
+    default: op
+  gigachat.command.clearchat:
+    description: "Allows clearing everyone's chat"
+    default: op
+  gigachat.bypass.clearchat:
+    description: "Keeps one's chat when it is cleared"
+    default: op
+  gigachat.command.broadcast:
+    description: "Allows broadcasting a message to everyone"
+    default: op
+  gigachat.delete:
+    description: "Shows a delete button in front of chat messages and broadcasts and allows /deletemessage"
+    default: op
+  gigachat.delete.see:
+    description: "Keeps showing deleted messages, recolored, with who deleted them"
+    default: op
+  gigachat.bypass.ignore:
+    description: "Private messages reach players who ignore the sender"
+    default: op

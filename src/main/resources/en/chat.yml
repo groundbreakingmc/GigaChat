@@ -1,0 +1,84 @@
+# When GigaChat checks a message, relative to other chat plugins:
+# LOWEST, LOW, NORMAL, HIGH or HIGHEST.
+# Plugins that cancel a message (mutes, anti-spam) usually run earlier, so HIGH respects them.
+# GigaChat always sends the message last (MONITOR), so a later cancel still stops it.
+listener-priority: HIGH
+
+# With PacketEvents installed, encode each chat message once for everyone who sees the same
+# format, instead of once per player. Formats with viewer: or rel: placeholders are still
+# built per player. Turn off if a plugin must see or rewrite chat packets.
+use-packetevents: true
+
+# Deleting messages. A moderator with gigachat.delete gets a button where a chat or broadcast
+# format of formats.yml writes {del}, in the look of its delete-button; clicking it, or
+# /deletemessage <id>, removes the message from the chat of everyone who saw it.
+# Players simply stop seeing it; players with gigachat.delete.see keep it, painted in
+# deleted-color, with who deleted it on hover.
+# The client cannot delete messages of an offline-mode server, so GigaChat redraws the chat:
+# it remembers the last 100 lines of each player and sends them again without the message.
+# With PacketEvents and use-packetevents, lines of other plugins are remembered and redrawn too;
+# without, only GigaChat's chat messages come back.
+deletion:
+  enable: true
+  # You can also add these, to take them over:
+  #   VentureChat: removemessage
+  command: [ deletemessage ]
+  deleted-color: '#a87b7b'
+
+# /channel [channel]: choose where messages without a channel symbol go; without an argument,
+# list the channels. Permission: gigachat.command.channel
+# You can also add these, to take them over:
+#   HuskChat: c
+#   VentureChat: join, vchannel
+#   Carbon: join
+channel-command: [ channel, ch ]
+
+# /chattoggle: a player stops or resumes seeing the public chat. Permission: gigachat.command.chattoggle
+# You can also add these, to take them over:
+#   DeluxeChat: gtoggle, globaltoggle
+toggle-command: [ chattoggle, togglechat ]
+# /chatlock: closes the public chat, private messages and /broadcast for every player until used
+# again or the server restarts. The console can still broadcast.
+# Permission: gigachat.command.chatlock; players with gigachat.bypass.chatlock can still write.
+# You can also add these, to take them over:
+#   CMI: mutechat, silence
+#   ChatManager: mutechat
+lock-command: [ chatlock, disablechat ]
+
+# /chatspy <channel> [player]: get a channel's messages one would not receive, such as a local
+# chat far away. Permissions: gigachat.command.chatspy, and .others to switch it for another player.
+spy:
+  # You can also add these, to take them over:
+  #   ChatControl, Carbon: spy
+  #   VentureChat: spy, vspy
+  #   HuskChat: localspy
+  command: [ chatspy ]
+
+# /clearchat: pushes everyone's chat away with blank lines and says who cleared it.
+# Permission: gigachat.command.clearchat; players with gigachat.bypass.clearchat keep their chat.
+clear:
+  # You can also add these, to take them over:
+  #   Carbon: chatclear
+  #   VentureChat: vclearchat
+  command: [ clearchat, cc ]
+
+# @name in a message highlights the player and notifies them.
+mentions:
+  enable: true
+  # false: a player's name alone mentions them too, as in "hi Steve". The highlight shows @ in
+  # front only where it was written.
+  require-at: true
+  # The look of @name: tokens as /chatcolor takes them, separated by spaces, such as yellow,
+  # gold bold, &e or yellow $#000000:80 with a shadow.
+  color: 'yellow'
+  # Played to the mentioned player: key;volume;pitch. Leave empty for no sound.
+  sound: 'entity.experience_orb.pickup;1.0;1.0'
+  # /mentiontoggle: a player turns the sound and the action bar of their mentions off or on.
+  # Permission: gigachat.command.mentiontoggle
+  # You can also add these, to take them over:
+  #   ChatManager: togglementions
+  #   ChatChat: togglemention, toggleping
+  toggle-command: [ mentiontoggle ]
+
+# Do not change.
+config-version: 1.0
