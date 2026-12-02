@@ -17,4 +17,3 @@ no-one-heard:
   enable: true
   ignore-hidden: true
   ignore-spectators: true
-  ignore-vanished: true

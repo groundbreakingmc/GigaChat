@@ -39,7 +39,6 @@ import com.github.groundbreakingmc.gigachat.common.text.Integrations;
 import com.github.groundbreakingmc.gigachat.common.text.Placeholders;
 import com.github.groundbreakingmc.gikymessage.Text;
 import com.github.groundbreakingmc.mylib.config.Config;
-import com.github.groundbreakingmc.mylib.vanish.VisibleCheckerFactory;
 import net.kyori.adventure.text.format.TextColor;
 import org.bukkit.event.EventPriority;
 import org.bukkit.plugin.Plugin;
@@ -219,7 +218,7 @@ final class ChatSettingsLoader {
                     messages.noOneHeard(),
                     config.boolOr("no-one-heard.ignore-hidden", true),
                     config.boolOr("no-one-heard.ignore-spectators", true),
-                    config.boolOr("no-one-heard.ignore-vanished", true) ? VisibleCheckerFactory.create() : null
+                    this.visibility
             ));
         }
 

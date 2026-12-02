@@ -1,7 +1,6 @@
 package com.github.groundbreakingmc.gigachat.common.player;
 
 import com.github.groundbreakingmc.mylib.vanish.VisibleChecker;
-import com.github.groundbreakingmc.mylib.vanish.VisibleCheckerFactory;
 import com.github.groundbreakingmc.mylib.command.CommandUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
@@ -13,29 +12,20 @@ import org.jetbrains.annotations.Nullable;
 import java.util.List;
 
 /**
- * Which online players a player may see: not hidden with {@link Player#hidePlayer} and not
- * vanished through a vanish plugin. Commands use it so that a vanished player cannot be found by
- * name.
+ * Which online players a player may see: not hidden in the world or in the tab list, which is how
+ * vanish plugins hide players. Commands use it so that a vanished player cannot be found by name.
  */
 public final class Visibility {
-
-    private final @Nullable VisibleChecker vanish = VisibleCheckerFactory.create();
-    /**
-     * The players a name argument may name: everyone but the viewer, unless vanished for them.
-     * {@link CommandUtils} checks {@link Player#canSee} itself.
-     */
-    private final VisibleChecker others = (viewer, target) ->
-            viewer != target && (this.vanish == null || this.vanish.canSee(viewer, target));
 
     /**
      * Tells whether a player may see another.
      *
      * @param viewer the player looking
      * @param target the player looked at
-     * @return {@code true} if the target is neither hidden from nor vanished for the viewer
+     * @return {@code true} if the target is not hidden from the viewer
      */
     public boolean canSee(@NotNull Player viewer, @NotNull Player target) {
-        return viewer.canSee(target) && (this.vanish == null || this.vanish.canSee(viewer, target));
+        return VisibleChecker.canSee(viewer, target);
     }
 
     /**
@@ -73,6 +63,8 @@ public final class Visibility {
      * @return the matching names
      */
     public @NotNull List<String> complete(@NotNull CommandSender sender, @NotNull String @NotNull [] args) {
-        return CommandUtils.smartTabCompletePlayerNames(sender, args, this.others);
+        return CommandUtils.smartTabCompletePlayerNames(sender, args).stream()
+                .filter(name -> !name.equals(sender.getName()))
+                .toList();
     }
 }

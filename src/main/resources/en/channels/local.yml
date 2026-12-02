@@ -48,7 +48,6 @@ network-format: chat-network  # (format above, then chat): for messages from oth
 # Tell the sender when no other player received the message.
 no-one-heard:
   enable: true
-  # Do not count players the sender cannot see, in spectator mode, or vanished.
+  # Do not count players the sender cannot see, such as vanished ones, and spectators.
   ignore-hidden: true
   ignore-spectators: true
-  ignore-vanished: true

@@ -28,14 +28,6 @@ dependencies:
       load: BEFORE
       required: false
       join-classpath: true
-    SuperVanish:
-      load: BEFORE
-      required: false
-      join-classpath: true
-    UltimateVanish:
-      load: BEFORE
-      required: false
-      join-classpath: true
 
 permissions:
   gigachat.admin:
