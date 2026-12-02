@@ -7,6 +7,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
+import java.util.HexFormat;
 import java.util.List;
 import java.util.Locale;
 import java.util.Set;
@@ -264,7 +265,7 @@ public final class StyleTokens {
     /** The text if it is only hex digits, else {@code null}. */
     private static @Nullable String hex(String digits) {
         for (int i = 0; i < digits.length(); i++) {
-            if (Character.digit(digits.charAt(i), 16) < 0) return null;
+            if (!HexFormat.isHexDigit(digits.charAt(i))) return null;
         }
         return digits;
     }

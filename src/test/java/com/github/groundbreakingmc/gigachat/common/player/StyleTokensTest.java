@@ -53,6 +53,7 @@ class StyleTokensTest {
         assertEquals(StyleTokens.Problem.UNKNOWN, problem(null, "#ff880"));
         assertEquals(StyleTokens.Problem.UNKNOWN, problem(null, "#ff88001"));
         assertEquals(StyleTokens.Problem.UNKNOWN, problem(null, "rainbow"));
+        assertEquals(StyleTokens.Problem.UNKNOWN, problem(null, "#\uFF11\uFF12\uFF13\uFF14\uFF15\uFF16"));
     }
 
     @Test
