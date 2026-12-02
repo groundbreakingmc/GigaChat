@@ -6,11 +6,14 @@ import com.github.groundbreakingmc.gigachat.common.check.CheckResult;
 import com.github.groundbreakingmc.gigachat.common.check.MessageCheck;
 import com.github.groundbreakingmc.gigachat.common.config.SharedConfigs;
 import com.github.groundbreakingmc.gigachat.common.config.Sounds;
+import com.github.groundbreakingmc.gigachat.common.config.Texts;
 import com.github.groundbreakingmc.gigachat.common.config.YamlFiles;
 import com.github.groundbreakingmc.gigachat.common.filter.FilterLoader;
 import com.github.groundbreakingmc.gigachat.common.player.MessageStyles;
 import com.github.groundbreakingmc.gigachat.common.text.Placeholders;
 import com.github.groundbreakingmc.mylib.config.Config;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.bukkit.plugin.Plugin;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -141,6 +144,19 @@ class DefaultFilesTest {
         }
         for (final String section : List.of("ignore", "sounds", "colors")) {
             assertFalse(preferences.strListOr(section + ".command", List.of()).isEmpty(), section);
+        }
+    }
+
+    /** The codes are examples to read: as real codes they vanish, and a shadow stops older servers from loading. */
+    @ParameterizedTest
+    @ValueSource(strings = {"en", "ru"})
+    void theChatColorHintShowsItsExamples(String language) {
+        final Plugin plugin = this.installed(language);
+        final SharedConfigs configs = SharedConfigs.load(plugin, new FilterLoader(plugin, null));
+        final Component hint = configs.messageTexts().text("colors.invalid", Texts.single("value")).render("purpleish");
+        final String shown = PlainTextComponentSerializer.plainText().serialize(hint);
+        for (final String example : List.of("#ff8800", "#ff5555-#5555ff", "&l", "$#000000", "$#000000:80")) {
+            assertTrue(shown.contains(example), shown);
         }
     }
 

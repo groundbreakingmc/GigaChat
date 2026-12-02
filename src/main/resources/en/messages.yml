@@ -127,7 +127,7 @@ colors:
   part-reset: '&7Cleared {name}''s own &f{part}&7: [this](style:{look})&7.'
   reset: '&7{name}''s own look is cleared.'
   # {value}: what was typed.
-  invalid: '&f{value}&c is not a color, style or shadow: use gold, #ff8800 or #ff5555-#5555ff, bold or &l, $#000000 or $#000000:80.'
+  invalid: '&f{value}&c is not a color, style or shadow: use gold, \#ff8800 or \#ff5555-\#5555ff, bold or \&l, \$\#000000 or \$\#000000:80.'
   not-resettable: '&f{value}&c cannot be reset: use color, style, shadow or a decoration such as bold.'
   repeated: '&f{value}&c: a look has one color and one shadow; join colors with - for a gradient.'
   too-long: '&f{value}&c is too long.'
