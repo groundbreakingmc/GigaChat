@@ -92,7 +92,7 @@ Every command name can be changed; the first name is the command, the rest are a
 | Command | What it does | Permission | Default |
 |---|---|---|---|
 | `/channel [channel]` | Choose where messages without a symbol go; list channels | `gigachat.command.channel` | everyone |
-| `/chatformat [format] [player]` | Choose how you see messages, or how another player does; list formats. The player still needs `gigachat.format.<format>` | `gigachat.command.chatformat`, `.others` | everyone, op |
+| `/chatformat [format] [player]` | Choose how you see messages, or how another player does, who then needs no permission for that format; list formats | `gigachat.command.chatformat`, `.others` | everyone, op |
 | `/msg <player> <message>` | Send a private message | `gigachat.command.message` | everyone |
 | `/reply <message>` | Answer the last private message | `gigachat.command.reply` | everyone |
 | `/pmtoggle` | Stop or resume accepting private messages | `gigachat.command.pmtoggle` | everyone |
