@@ -57,6 +57,28 @@ class MessageBodyTest {
     }
 
     @Test
+    void leavesMalformedLinksAsText() {
+        for (final String text : List.of("https://|", "https://[x", "https://a.com/%zz", "https://a.com/a#b#c")) {
+            assertNull(this.body.render(text, code -> true, true, List.of()), text);
+        }
+    }
+
+    @Test
+    void endsALinkBeforeACharacterAddressesCannotHave() {
+        final Component rendered = this.body.render("\"https://example.com\"", code -> true, true, List.of());
+        assertNotNull(rendered);
+        assertEquals(ClickEvent.openUrl("https://example.com"), rendered.children().get(1).clickEvent());
+        assertEquals("\"https://example.com\"", plain(rendered));
+    }
+
+    @Test
+    void makesLinksToCyrillicDomainsClickable() {
+        final Component rendered = this.body.render("https://пример.рф/путь", code -> true, true, List.of());
+        assertNotNull(rendered);
+        assertEquals(ClickEvent.openUrl("https://пример.рф/путь"), rendered.children().get(0).clickEvent());
+    }
+
+    @Test
     void findsLinksRightAfterAColorCode() {
         for (final String text : List.of("&bhttps://site.com", "&#ff8800https://site.com")) {
             final Component rendered = this.body.render(text, code -> true, true, List.of());

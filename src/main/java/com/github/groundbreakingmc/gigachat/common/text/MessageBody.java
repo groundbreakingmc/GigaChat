@@ -12,6 +12,8 @@ import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
+import java.net.URI;
+import java.net.URISyntaxException;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -42,7 +44,7 @@ public final class MessageBody {
     private static final String LINK_PERMISSION = "gigachat.chat.links";
     /** A link starts after a character that is no letter or digit, or right after a color code. */
     private static final Pattern URL = Pattern.compile("(?i)(?:^|(?<=[^\\p{L}\\p{N}])|(?<=[&§][0-9a-fk-or])"
-            + "|(?<=&#\\p{XDigit}{6}))(?:https?://|www\\.)[^\\s]+");
+            + "|(?<=&#\\p{XDigit}{6}))(?:https?://|www\\.)[^\\s\"<>\\\\^`{|}]+");
     private static final NamedTextColor[] COLORS = {
             NamedTextColor.BLACK, NamedTextColor.DARK_BLUE, NamedTextColor.DARK_GREEN, NamedTextColor.DARK_AQUA,
             NamedTextColor.DARK_RED, NamedTextColor.DARK_PURPLE, NamedTextColor.GOLD, NamedTextColor.GRAY,
@@ -195,7 +197,18 @@ public final class MessageBody {
             if (overlaps) continue;
             final String address = matcher.group();
             final String url = address.regionMatches(true, 0, "http", 0, 4) ? address : "https://" + address;
+            if (!isValid(url)) continue;
             pieces.add(new Span(start, end, this.link.render(new Link(address, url))));
+        }
+    }
+
+    /** Clients from 1.21.5 on disconnect when a message they get links to a malformed address. */
+    private static boolean isValid(String url) {
+        try {
+            new URI(url);
+            return true;
+        } catch (URISyntaxException e) {
+            return false;
         }
     }
 
