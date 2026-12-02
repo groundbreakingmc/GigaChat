@@ -46,7 +46,7 @@ dependencies {
     implementation(libs.bstats.bukkit)
 
     // Tests run without a server: the API is on the classpath, players and plugins are stand-ins.
-    testImplementation(libs.paper.api)
+    testImplementation(libs.paper.api.tests)
     testImplementation(libs.placeholderapi)
     testImplementation(libs.vaultapi) {
         isTransitive = false

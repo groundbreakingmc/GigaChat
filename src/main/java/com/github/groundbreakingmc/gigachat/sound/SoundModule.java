@@ -17,6 +17,7 @@ import com.github.groundbreakingmc.gikymessage.Text;
 import com.github.groundbreakingmc.mylib.config.Config;
 import net.kyori.adventure.sound.Sound;
 import net.kyori.adventure.text.Component;
+import org.bukkit.Keyed;
 import org.bukkit.Registry;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
@@ -196,7 +197,7 @@ public final class SoundModule implements GigaModule, TabExecutor {
         if (keys == null) {
             final List<String> found = new ArrayList<>();
             try {
-                for (final org.bukkit.Sound sound : Registry.SOUNDS) {
+                for (final Keyed sound : Registry.SOUNDS) {
                     found.add(sound.getKey().getKey());
                 }
             } catch (LinkageError e) {

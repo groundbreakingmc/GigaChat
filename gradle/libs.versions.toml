@@ -1,6 +1,9 @@
 [versions]
 shadow = "9.6.1"
-paper = "1.21.11-R0.1-SNAPSHOT"
+# The oldest Paper the plugin runs on: the compiler then rejects API that appeared later.
+paper = "1.20.1-R0.1-SNAPSHOT"
+# Tests cover what only newer servers have, such as text shadows.
+paper-tests = "1.21.11-R0.1-SNAPSHOT"
 packetevents = "2.11.2"
 netty = "4.1.118.Final"
 mylib = "3bb352e011"
@@ -13,6 +16,7 @@ junit = "6.0.3"
 
 [libraries]
 paper-api = { module = "io.papermc.paper:paper-api", version.ref = "paper" }
+paper-api-tests = { module = "io.papermc.paper:paper-api", version.ref = "paper-tests" }
 packetevents-spigot = { module = "com.github.retrooper:packetevents-spigot", version.ref = "packetevents" }
 netty-transport = { module = "io.netty:netty-transport", version.ref = "netty" }
 mylib = { module = "com.github.groundbreakingmc.MyLib:mylib-bukkit", version.ref = "mylib" }
