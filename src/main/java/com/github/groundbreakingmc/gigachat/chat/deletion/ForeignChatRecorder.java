@@ -5,6 +5,7 @@ import com.github.retrooper.packetevents.event.PacketListenerAbstract;
 import com.github.retrooper.packetevents.event.PacketListenerCommon;
 import com.github.retrooper.packetevents.event.PacketListenerPriority;
 import com.github.retrooper.packetevents.event.PacketSendEvent;
+import com.github.retrooper.packetevents.event.UserDisconnectEvent;
 import com.github.retrooper.packetevents.protocol.chat.ChatType;
 import com.github.retrooper.packetevents.protocol.chat.message.ChatMessage_v1_19_3;
 import com.github.retrooper.packetevents.protocol.packettype.PacketType;
@@ -94,6 +95,13 @@ public final class ForeignChatRecorder extends PacketListenerAbstract {
                     : packet.getMessage().getChatContent();
             this.deletion.recordForeign(playerId, line);
         }
+    }
+
+    /** Drops lines recorded before the player joined or after they left. */
+    @Override
+    public void onUserDisconnect(@NotNull UserDisconnectEvent event) {
+        final UUID playerId = event.getUser().getUUID();
+        if (playerId != null) this.deletion.forget(playerId);
     }
 
     private @Nullable Component fromWrapper(PacketSendEvent event) {
