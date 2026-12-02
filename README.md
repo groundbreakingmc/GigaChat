@@ -189,5 +189,7 @@ The plugin is in `build/libs`. Building needs Java 21; Gradle downloads everythi
 
 ## Statistics
 
-GigaChat sends anonymous usage statistics to [bStats](https://bstats.org/plugin/bukkit/GigaChat/23871).
-Turn them off for all plugins in `plugins/bStats/config.yml`.
+GigaChat sends anonymous usage statistics to [bStats](https://bstats.org/plugin/bukkit/GigaChat/23871):
+bStats' usual data, such as the server version, plus which modules are on, the database type, whether
+the network is on and whether PacketEvents is installed. Turn them off for all plugins in
+`plugins/bStats/config.yml`.

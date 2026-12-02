@@ -89,6 +89,15 @@ public final class ModuleManager {
     }
 
     /**
+     * Returns the running modules that {@code config.yml} can switch off, for the statistics.
+     *
+     * @return the ids of the modules
+     */
+    public synchronized @NotNull List<String> runningIds() {
+        return this.running.stream().filter(GigaModule::canBeDisabled).map(GigaModule::id).toList();
+    }
+
+    /**
      * Stops every running module, in reverse start order.
      */
     public synchronized void disableAll() {

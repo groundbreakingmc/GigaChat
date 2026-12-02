@@ -24,6 +24,7 @@ import com.github.groundbreakingmc.gigachat.emoji.EmojiModule;
 import com.github.groundbreakingmc.gigachat.common.player.PlayerDataStore;
 import com.github.groundbreakingmc.gigachat.common.player.PlayerStorage;
 import com.github.groundbreakingmc.gigachat.common.player.Visibility;
+import com.github.groundbreakingmc.gigachat.common.stats.SetupCharts;
 import com.github.groundbreakingmc.gigachat.common.storage.SqlPlayerStorage;
 import com.github.groundbreakingmc.gigachat.common.text.Integrations;
 import com.github.groundbreakingmc.gigachat.ignore.IgnoreModule;
@@ -138,6 +139,7 @@ public final class GigaChat extends JavaPlugin {
             return;
         }
         this.metrics = new Metrics(this, BSTATS_ID);
+        SetupCharts.add(this.metrics, configs, this.modules, this.network);
         if (configs.config().boolOr("updates.check", true)) this.updates.check(autoDownload);
     }
 
