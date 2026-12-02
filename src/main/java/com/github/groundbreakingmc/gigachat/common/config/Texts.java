@@ -6,6 +6,7 @@ import com.github.groundbreakingmc.gikymessage.ResolverFactory;
 import com.github.groundbreakingmc.gikymessage.Text;
 import com.github.groundbreakingmc.gikymessage.TextFormatException;
 import com.github.groundbreakingmc.mylib.config.Config;
+import com.github.groundbreakingmc.mylib.config.exception.ConfigException;
 import net.kyori.adventure.text.Component;
 import org.jetbrains.annotations.NotNull;
 
@@ -16,17 +17,14 @@ import java.util.logging.Logger;
  */
 public final class Texts {
 
-    private final String fileName;
     private final Config config;
 
     /**
-     * Creates a compiler for one file.
+     * Creates a compiler for one file or a section of it.
      *
-     * @param fileName the file name shown in errors
-     * @param config   the loaded file
+     * @param config the loaded file or section
      */
-    public Texts(@NotNull String fileName, @NotNull Config config) {
-        this.fileName = fileName;
+    public Texts(@NotNull Config config) {
         this.config = config;
     }
 
@@ -53,7 +51,7 @@ public final class Texts {
         final Text<C> text = this.compile(path, resolvers);
         for (final String key : text.keys()) {
             if (resolvers.resolve(key) == null) {
-                throw new ConfigException(this.fileName, path, "unknown placeholder {" + key + "}");
+                throw this.config.error(path, "unknown placeholder {" + key + "}");
             }
         }
         return text;
@@ -73,11 +71,12 @@ public final class Texts {
      */
     public <C> @NotNull Template<C> template(@NotNull String path, @NotNull Placeholders<C> placeholders,
                                              @NotNull Logger logger) {
-        final String raw = this.raw(path);
+        final String raw = this.config.findStr(path);
         try {
-            return placeholders.compile(raw, warning -> logger.warning(this.fileName + ", '" + path + "': " + warning));
+            return placeholders.compile(raw, warning -> logger.warning(
+                    this.config.fileName() + ", '" + this.config.fullPath(path) + "': " + warning));
         } catch (TextFormatException e) {
-            throw new ConfigException(this.fileName, path, e.getMessage());
+            throw this.config.error(path, e.getMessage());
         }
     }
 
@@ -92,18 +91,12 @@ public final class Texts {
         return this.text(path, key -> null).render();
     }
 
-    private String raw(String path) {
-        final String raw = this.config.strOr(path, null);
-        if (raw == null) throw new ConfigException(this.fileName, path, "is missing");
-        return raw;
-    }
-
     private <C> Text<C> compile(String path, ResolverFactory<C> resolvers) {
-        final String raw = this.raw(path);
+        final String raw = this.config.findStr(path);
         try {
             return Text.of(raw, resolvers);
         } catch (TextFormatException e) {
-            throw new ConfigException(this.fileName, path, e.getMessage());
+            throw this.config.error(path, e.getMessage());
         }
     }
 }

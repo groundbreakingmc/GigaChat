@@ -39,7 +39,7 @@ public interface GigaModule {
      *
      * @param configs the freshly loaded shared files
      * @return applies the settings: starts the module if it is not running, or switches it to them
-     * @throws com.github.groundbreakingmc.gigachat.common.config.ConfigException if a setting cannot be used
+     * @throws com.github.groundbreakingmc.mylib.config.exception.ConfigException if a setting cannot be used
      */
     @NotNull Runnable load(@NotNull SharedConfigs configs);
 

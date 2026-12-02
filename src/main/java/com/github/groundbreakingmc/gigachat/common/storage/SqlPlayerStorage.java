@@ -110,7 +110,7 @@ public final class SqlPlayerStorage implements PlayerStorage {
      * @param config     {@code config.yml}
      * @param dataFolder the plugin folder, for the SQLite file
      * @return the storage
-     * @throws com.github.groundbreakingmc.gigachat.common.config.ConfigException if a setting cannot be used
+     * @throws com.github.groundbreakingmc.mylib.config.exception.ConfigException if a setting cannot be used
      * @throws SQLException                                                       if the database cannot be reached
      */
     public static @NotNull SqlPlayerStorage connect(@NotNull Logger logger, @NotNull Config config,

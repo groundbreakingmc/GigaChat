@@ -1,17 +1,13 @@
 package com.github.groundbreakingmc.gigachat.common.player;
 
 import com.github.groundbreakingmc.gigachat.Stubs;
-import com.github.groundbreakingmc.gigachat.common.config.ConfigException;
-import com.github.groundbreakingmc.gigachat.common.config.YamlFiles;
+import com.github.groundbreakingmc.mylib.config.Config;
+import com.github.groundbreakingmc.mylib.config.exception.ConfigException;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.io.TempDir;
 
-import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -34,9 +30,6 @@ class MessageStylesTest {
 
     private final PlayerDataStore players = new PlayerDataStore(Logger.getLogger("test"), new NoStorage());
     private final MessageStyles styles = new MessageStyles(this.players);
-
-    @TempDir
-    Path folder;
 
     @Test
     void takesEachUnsetPartFromTheFirstGroup() {
@@ -95,9 +88,8 @@ class MessageStylesTest {
     }
 
     @Test
-    void loadsGroupStylesWithAnyOfTheParts() throws IOException {
-        final Path file = this.folder.resolve("colors.yml");
-        Files.writeString(file, """
+    void loadsGroupStylesWithAnyOfTheParts() {
+        final Config config = Stubs.config("""
                 group-styles:
                   - permission: group.admin
                     color: '&C'
@@ -106,20 +98,17 @@ class MessageStylesTest {
                   - permission: group.vip
                     color: 'gold-yellow'
                 """);
-        final var groups = Objects.requireNonNull(MessageStyles.loadGroups(YamlFiles.load(file.toFile()), "colors.yml",
-                "group-styles"));
+        final var groups = Objects.requireNonNull(MessageStyles.loadGroups(config, "group-styles"));
         assertEquals(new Look("red", "bold italic", "$#000000:80"), groups.get(0).look());
         assertEquals("red bold italic $#000000:80", groups.get(0).style());
         assertEquals(new Look("#ffaa00-#ffff55", null, null), groups.get(1).look());
     }
 
     @Test
-    void refusesGroupStylesThatCannotBeUsed() throws IOException {
+    void refusesGroupStylesThatCannotBeUsed() {
         for (final String entry : List.of("color: 'bold'", "style: 'gold'", "shadow: '#000000'", "color: ''")) {
-            final Path file = this.folder.resolve("colors.yml");
-            Files.writeString(file, "group-styles:\n  - permission: group.vip\n    " + entry + "\n");
-            assertThrows(ConfigException.class, () -> MessageStyles.loadGroups(YamlFiles.load(file.toFile()),
-                    "colors.yml", "group-styles"), entry);
+            final Config config = Stubs.config("group-styles:\n  - permission: group.vip\n    " + entry + "\n");
+            assertThrows(ConfigException.class, () -> MessageStyles.loadGroups(config, "group-styles"), entry);
         }
     }
 

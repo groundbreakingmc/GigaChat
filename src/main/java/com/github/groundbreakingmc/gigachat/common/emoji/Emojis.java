@@ -2,11 +2,10 @@ package com.github.groundbreakingmc.gigachat.common.emoji;
 
 import com.github.groundbreakingmc.gigachat.common.check.CheckResult;
 import com.github.groundbreakingmc.gigachat.common.check.MessageCheck;
-import com.github.groundbreakingmc.gigachat.common.config.ConfigException;
 import com.github.groundbreakingmc.gigachat.common.config.YamlFiles;
 import com.github.groundbreakingmc.mylib.config.Config;
+import com.github.groundbreakingmc.mylib.config.exception.ConfigException;
 import org.bukkit.entity.Player;
-import org.bukkit.plugin.Plugin;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -60,7 +59,7 @@ public final class Emojis {
         for (final String code : section.keys(false)) {
             final Config entry = section.sectionOr(code, null);
             final String text = entry != null ? entry.strOr("text", "") : section.strOr(code, "");
-            if (text.isEmpty()) throw new ConfigException(FILE, "emojis." + code, "has no text");
+            if (text.isEmpty()) throw section.error(code, "has no text");
             final String permission = entry != null ? entry.strOr("permission", "") : "";
             byCode.put(code, new Emoji(text, permission.isEmpty() ? null : permission));
         }

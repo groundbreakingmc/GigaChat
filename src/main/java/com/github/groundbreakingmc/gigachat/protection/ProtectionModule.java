@@ -1,7 +1,6 @@
 package com.github.groundbreakingmc.gigachat.protection;
 
 import com.github.groundbreakingmc.gigachat.GigaChat;
-import com.github.groundbreakingmc.gigachat.common.config.Durations;
 import com.github.groundbreakingmc.gigachat.common.check.Protection;
 import com.github.groundbreakingmc.gigachat.common.config.SharedConfigs;
 import com.github.groundbreakingmc.gigachat.common.config.Texts;
@@ -21,6 +20,7 @@ import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.plugin.Plugin;
 import org.jetbrains.annotations.NotNull;
 
+import java.time.Duration;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
@@ -59,7 +59,7 @@ public final class ProtectionModule implements GigaModule, Listener {
     @Override
     public @NotNull Runnable load(@NotNull SharedConfigs configs) {
         final Config config = configs.files().get(FILE, VERSION);
-        final long newbieTime = Durations.millis(config, FILE, SECTION + ".newbie-time", "0");
+        final long newbieTime = config.durationOr(SECTION + ".newbie-time", Duration.ZERO).toMillis();
         final Texts texts = configs.messageTexts();
         final Protection.Settings loaded = new Protection.Settings(
                 config.boolOr(SECTION + ".move-before-chat", true),

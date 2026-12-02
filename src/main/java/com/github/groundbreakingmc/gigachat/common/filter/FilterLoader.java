@@ -1,8 +1,6 @@
 package com.github.groundbreakingmc.gigachat.common.filter;
 
-import com.github.groundbreakingmc.gigachat.common.config.Durations;
 import com.github.groundbreakingmc.gigachat.common.check.CheckMemory;
-import com.github.groundbreakingmc.gigachat.common.config.ConfigException;
 import com.github.groundbreakingmc.gigachat.common.config.Sounds;
 import com.github.groundbreakingmc.gigachat.common.config.Texts;
 import com.github.groundbreakingmc.gigachat.common.filter.impl.CapsFilter;
@@ -12,15 +10,16 @@ import com.github.groundbreakingmc.gigachat.common.filter.impl.PatternFilter;
 import com.github.groundbreakingmc.gigachat.common.filter.impl.SpamFilter;
 import com.github.groundbreakingmc.gigachat.common.config.YamlFiles;
 import com.github.groundbreakingmc.mylib.config.Config;
+import com.github.groundbreakingmc.mylib.config.exception.ConfigException;
 import com.github.groundbreakingmc.mylib.scheduler.PluginScheduler;
 import net.kyori.adventure.text.Component;
 import org.bukkit.plugin.Plugin;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
+import java.time.Duration;
 import java.util.HashMap;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
 
@@ -84,14 +83,14 @@ public final class FilterLoader {
      */
     public @NotNull Filters load(@NotNull YamlFiles files) {
         final Config config = files.get(FILE, VERSION);
-        final Texts texts = new Texts(FILE, config);
-        final long window = Durations.millis(config, FILE, "violations.count-for", "60m");
+        final Texts texts = new Texts(config);
+        final long window = config.durationOr("violations.count-for", Duration.ofMinutes(60)).toMillis();
 
         final Map<String, FilterCheck> checks = new HashMap<>();
         this.add(checks, config, texts, window, "caps", new CapsFilter(
                 config.intOr("caps.max-percent", 70),
                 config.intOr("caps.min-letters", 6),
-                this.action(config, "caps.action", "lowercase", "block").equals("lowercase")));
+                config.choiceOr("caps.action", "lowercase", List.of("lowercase", "block")).equals("lowercase")));
         this.add(checks, config, texts, window, "chars", new CharsFilter(
                 config.strOr("chars.allowed", ""),
                 this.censorOrBlock(config, "chars")));
@@ -99,7 +98,7 @@ public final class FilterLoader {
                 config.intOr("spam.history", 5),
                 config.intOr("spam.similarity-percent", 85),
                 config.intOr("spam.max-similar", 2),
-                Durations.millis(config, FILE, "spam.forget-after", "2m"),
+                config.durationOr("spam.forget-after", Duration.ofMinutes(2)).toMillis(),
                 this.memory, System::currentTimeMillis));
         final boolean lookalikes = config.boolOr("normalization.lookalikes", true);
         final Map<Character, Character> characters = this.characters(config);
@@ -126,7 +125,7 @@ public final class FilterLoader {
         final String message = config.strOr(id + ".message", "");
         final Component notice = message.isEmpty() ? null : texts.component(id + ".message");
         checks.put(id, new FilterCheck(id, filter, notice,
-                Sounds.parse(FILE, id + ".sound", config.strOr(id + ".sound", null)),
+                Sounds.read(config, id + ".sound"),
                 this.punishments(config, id), this.violations, window, this.scheduler));
     }
 
@@ -138,8 +137,7 @@ public final class FilterLoader {
         for (final String from : section.keys(false)) {
             final String to = section.strOr(from, "");
             if (from.length() != 1 || to.length() != 1) {
-                throw new ConfigException(FILE, "normalization.characters." + from,
-                        "must map one character to one character, such as '0': 'o'");
+                throw section.error(from, "must map one character to one character, such as '0': 'o'");
             }
             characters.put(from.charAt(0), to.charAt(0));
         }
@@ -155,7 +153,7 @@ public final class FilterLoader {
             try {
                 count = Integer.parseInt(key);
             } catch (NumberFormatException e) {
-                throw new ConfigException(FILE, id + ".punishments." + key, "must be a violation count, such as 3");
+                throw section.error(key, "must be a violation count, such as 3");
             }
             punishments.put(count, section.strListOr(key, List.of()));
         }
@@ -164,17 +162,9 @@ public final class FilterLoader {
 
     /** {@code censor} gives the censor character; {@code block} gives {@code null}. */
     private @Nullable String censorOrBlock(Config config, String id) {
-        if (this.action(config, id + ".action", "censor", "block").equals("block")) return null;
+        if (config.choiceOr(id + ".action", "censor", List.of("censor", "block")).equals("block")) return null;
         final String censor = config.strOr(id + ".censor", "*");
-        if (censor.isEmpty()) throw new ConfigException(FILE, id + ".censor", "must not be empty");
+        if (censor.isEmpty()) throw config.error(id + ".censor", "must not be empty");
         return censor;
-    }
-
-    private String action(Config config, String path, String first, String second) {
-        final String action = config.strOr(path, first).toLowerCase(Locale.ROOT);
-        if (!action.equals(first) && !action.equals(second)) {
-            throw new ConfigException(FILE, path, "must be " + first + " or " + second + ", got '" + action + "'");
-        }
-        return action;
     }
 }

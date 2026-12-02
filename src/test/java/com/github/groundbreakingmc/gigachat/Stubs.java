@@ -1,10 +1,16 @@
 package com.github.groundbreakingmc.gigachat;
 
 import com.github.groundbreakingmc.gigachat.common.text.Integrations;
+import com.github.groundbreakingmc.mylib.config.Config;
+import com.github.groundbreakingmc.mylib.config.SerializerRegistry;
+import com.github.groundbreakingmc.mylib.config.source.bukkit.BukkitYamlSource;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.Plugin;
 
 import java.io.File;
+import java.io.IOException;
+import java.io.StringReader;
+import java.io.UncheckedIOException;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Proxy;
 import java.util.Set;
@@ -51,6 +57,15 @@ public final class Stubs {
                     case "toString" -> "Plugin[GigaChat]";
                     default -> zero(method.getReturnType());
                 });
+    }
+
+    /** A config with the given YAML. */
+    public static Config config(String yaml) {
+        try {
+            return new Config(BukkitYamlSource.load(new StringReader(yaml)), new SerializerRegistry());
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
     }
 
     /** Integrations without Vault or PlaceholderAPI, as on a bare server. */

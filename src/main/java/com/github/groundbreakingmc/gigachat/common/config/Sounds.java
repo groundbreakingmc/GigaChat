@@ -1,5 +1,7 @@
 package com.github.groundbreakingmc.gigachat.common.config;
 
+import com.github.groundbreakingmc.mylib.config.Config;
+import com.github.groundbreakingmc.mylib.config.exception.ConfigException;
 import net.kyori.adventure.key.InvalidKeyException;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.sound.Sound;
@@ -19,20 +21,19 @@ public final class Sounds {
     }
 
     /**
-     * Parses a sound.
+     * Reads a sound.
      *
-     * @param fileName the file, for errors
-     * @param path     the path, for errors
-     * @param raw      the value, or {@code null} when the path is absent
-     * @return the sound, or {@code null} when it is off
+     * @param config the file or section
+     * @param path   where the sound is
+     * @return the sound, or {@code null} when it is off or missing
      * @throws ConfigException if the value is malformed
      */
-    public static @Nullable Sound parse(@NotNull String fileName, @NotNull String path, @Nullable String raw) {
-        if (raw == null || raw.isBlank()) return null;
+    public static @Nullable Sound read(@NotNull Config config, @NotNull String path) {
+        final String raw = config.strOr(path, "");
+        if (raw.isBlank()) return null;
         final Sound sound = parseOrNull(raw);
         if (sound == null) {
-            throw new ConfigException(fileName, path,
-                    "must be key;volume;pitch such as block.note_block.pling;1.0;1.0, got '" + raw + "'");
+            throw config.error(path, "must be key;volume;pitch such as block.note_block.pling;1.0;1.0, got '" + raw + "'");
         }
         return sound;
     }

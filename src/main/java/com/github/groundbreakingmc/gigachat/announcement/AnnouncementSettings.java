@@ -1,8 +1,6 @@
 package com.github.groundbreakingmc.gigachat.announcement;
 
-import com.github.groundbreakingmc.gigachat.common.config.Durations;
 import com.github.groundbreakingmc.gigachat.common.config.CommonMessages;
-import com.github.groundbreakingmc.gigachat.common.config.ConfigException;
 import com.github.groundbreakingmc.gigachat.common.config.SharedConfigs;
 import com.github.groundbreakingmc.gigachat.common.config.Sounds;
 import com.github.groundbreakingmc.gigachat.common.config.Texts;
@@ -14,6 +12,7 @@ import net.kyori.adventure.text.Component;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.Plugin;
 
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -36,26 +35,21 @@ record AnnouncementSettings(long intervalMillis, boolean random, List<String> to
     static AnnouncementSettings load(Plugin plugin, SharedConfigs configs, Integrations integrations) {
         final Config config = configs.config();
         final Config file = configs.files().get(FILE, VERSION);
-        final long interval = Durations.millis(file, FILE, "interval", "5m");
-        if (interval <= 0) throw new ConfigException(FILE, "interval", "must be longer than 0");
+        final long interval = file.durationOr("interval", Duration.ofMinutes(5)).toMillis();
+        if (interval <= 0) throw file.error("interval", "must be longer than 0");
 
         // The player of an announcement is the one who receives it.
         final Placeholders<Player> placeholders = Placeholders.<Player>builder(integrations,
                 config.boolOr("placeholders.minimessage-prefixes", false)).viewer(player -> player).build();
-        final Texts texts = new Texts(FILE, file);
 
         final List<Announcement> announcements = new ArrayList<>();
-        final List<Config> entries = file.sectionListOr("announcements", List.of());
-        for (int i = 0; i < entries.size(); i++) {
-            final Config entry = entries.get(i);
-            final String path = "announcements[" + i + "]";
-            final Texts entryTexts = new Texts(FILE + ", " + path, entry);
-            final Text<Player> text = entryTexts.template("text", placeholders, plugin.getLogger()).text();
+        for (final Config entry : file.sectionListOr("announcements", List.of())) {
+            final Text<Player> text = new Texts(entry).template("text", placeholders, plugin.getLogger()).text();
             final String permission = entry.strOr("permission", "");
             announcements.add(new Announcement(
                     text,
                     text.keys().isEmpty() ? text.render() : null,
-                    Sounds.parse(FILE, path + ".sound", entry.strOr("sound", null)),
+                    Sounds.read(entry, "sound"),
                     permission.isEmpty() ? null : permission
             ));
         }

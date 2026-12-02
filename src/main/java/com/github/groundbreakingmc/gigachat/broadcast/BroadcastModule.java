@@ -2,7 +2,6 @@ package com.github.groundbreakingmc.gigachat.broadcast;
 
 import com.github.groundbreakingmc.gigachat.common.schedule.AnnouncementTimes;
 import com.github.groundbreakingmc.gigachat.GigaChat;
-import com.github.groundbreakingmc.gigachat.common.config.Durations;
 import com.github.groundbreakingmc.gigachat.chat.deletion.MessageDeletion;
 import com.github.groundbreakingmc.gigachat.common.check.ChatLock;
 import com.github.groundbreakingmc.gigachat.common.check.CheckChain;
@@ -43,6 +42,7 @@ import org.bukkit.plugin.Plugin;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -271,11 +271,11 @@ public final class BroadcastModule implements GigaModule, Listener, TabExecutor 
 
             final List<MessageCheck> checks = new ArrayList<>();
             checks.add(lock.check());
-            final long cooldown = Durations.millis(config, FILE, SECTION + ".cooldown", "0");
+            final long cooldown = config.durationOr(SECTION + ".cooldown", Duration.ZERO).toMillis();
             if (cooldown > 0) {
                 checks.add(new CooldownCheck(cooldown, "gigachat.bypass.cooldown." + SECTION, configs.common().cooldown(), configs.memory()));
             }
-            checks.addAll(configs.filters().select(config.strListOr(SECTION + ".filters", List.of()), FILE, SECTION + ".filters"));
+            checks.addAll(configs.filters().select(config, SECTION + ".filters"));
 
             return new Settings(
                     config.strListOr(SECTION + ".command", List.of("broadcast")),
@@ -285,7 +285,7 @@ public final class BroadcastModule implements GigaModule, Listener, TabExecutor 
                     configs.body(),
                     placeholders,
                     config.boolOr(SECTION + ".network", true),
-                    Sounds.parse(FILE, SECTION + ".sound", config.strOr(SECTION + ".sound", null)),
+                    Sounds.read(config, SECTION + ".sound"),
                     new CheckChain(checks),
                     texts.text(SECTION + ".usage", Texts.single("command")),
                     configs.common()

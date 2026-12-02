@@ -9,8 +9,11 @@ import com.github.groundbreakingmc.gigachat.common.format.FormatBook;
 import com.github.groundbreakingmc.gigachat.common.text.MessageBody;
 import com.github.groundbreakingmc.gigachat.common.filter.Filters;
 import com.github.groundbreakingmc.mylib.config.Config;
+import com.github.groundbreakingmc.mylib.config.exception.ConfigException;
 import org.bukkit.plugin.Plugin;
 import org.jetbrains.annotations.NotNull;
+
+import java.time.Duration;
 
 /**
  * The files every module reads: {@code config.yml}, {@code messages.yml}, {@code formats.yml} and
@@ -52,9 +55,9 @@ public record SharedConfigs(@NotNull Config config, @NotNull Config messages, @N
         final YamlFiles files = YamlFiles.open(plugin);
         final Config config = files.get("config.yml", CONFIG_VERSION);
         final Config messages = files.get("messages.yml", MESSAGES_VERSION);
-        final Texts texts = new Texts("messages.yml", messages);
+        final Texts texts = new Texts(messages);
         final CommonMessages common = CommonMessages.load(texts);
-        final long commandCooldown = Durations.millis(config, "config.yml", "command-cooldown", "0");
+        final long commandCooldown = config.durationOr("command-cooldown", Duration.ZERO).toMillis();
         return new SharedConfigs(config, messages, common,
                 FormatBook.load(files), filters.load(files),
                 config.boolOr("modules.emoji", true) ? Emojis.load(files) : Emojis.NONE,
@@ -70,6 +73,6 @@ public record SharedConfigs(@NotNull Config config, @NotNull Config messages, @N
      * @return templates are looked up by their full path, such as {@code chat.cooldown}
      */
     public @NotNull Texts messageTexts() {
-        return new Texts("messages.yml", this.messages);
+        return new Texts(this.messages);
     }
 }

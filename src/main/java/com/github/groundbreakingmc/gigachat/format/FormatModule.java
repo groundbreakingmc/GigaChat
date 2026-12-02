@@ -2,9 +2,9 @@ package com.github.groundbreakingmc.gigachat.format;
 
 import com.github.groundbreakingmc.gigachat.GigaChat;
 import com.github.groundbreakingmc.mylib.command.CommandUtils;
+import com.github.groundbreakingmc.mylib.config.exception.ConfigException;
 import com.github.groundbreakingmc.gigachat.common.command.CommandBinding;
 import com.github.groundbreakingmc.gigachat.common.config.CommonMessages;
-import com.github.groundbreakingmc.gigachat.common.config.ConfigException;
 import com.github.groundbreakingmc.gigachat.common.config.SharedConfigs;
 import com.github.groundbreakingmc.gigachat.common.config.Texts;
 import com.github.groundbreakingmc.gigachat.common.format.FormatBook;

@@ -1,9 +1,9 @@
 package com.github.groundbreakingmc.gigachat.common.format;
 
 import com.github.groundbreakingmc.gigachat.Stubs;
-import com.github.groundbreakingmc.gigachat.common.config.ConfigException;
 import com.github.groundbreakingmc.gigachat.common.config.YamlFiles;
 import com.github.groundbreakingmc.gigachat.common.text.Placeholders;
+import com.github.groundbreakingmc.mylib.config.exception.ConfigException;
 import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;

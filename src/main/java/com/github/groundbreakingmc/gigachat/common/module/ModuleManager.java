@@ -1,7 +1,7 @@
 package com.github.groundbreakingmc.gigachat.common.module;
 
-import com.github.groundbreakingmc.gigachat.common.config.ConfigException;
 import com.github.groundbreakingmc.gigachat.common.config.SharedConfigs;
+import com.github.groundbreakingmc.mylib.config.exception.ConfigException;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;

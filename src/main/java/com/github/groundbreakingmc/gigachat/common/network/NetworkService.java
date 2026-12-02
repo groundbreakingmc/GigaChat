@@ -1,14 +1,13 @@
 package com.github.groundbreakingmc.gigachat.common.network;
 
-import com.github.groundbreakingmc.gigachat.common.config.ConfigException;
 import com.github.groundbreakingmc.mylib.config.Config;
+import com.github.groundbreakingmc.mylib.config.exception.ConfigException;
 import org.bukkit.plugin.Plugin;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.io.IOException;
 import java.util.List;
-import java.util.Locale;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -52,12 +51,9 @@ public final class NetworkService {
     public static @NotNull NetworkService start(@NotNull Plugin plugin, @NotNull Config config) {
         if (!config.boolOr("network.enable", false)) return new NetworkService(plugin.getLogger(), null);
 
-        final String name = config.strOr("network.transport", "plugin-messaging").toLowerCase(Locale.ROOT);
-        final NetworkTransport transport = switch (name) {
-            case "plugin-messaging" -> new PluginMessagingTransport(plugin);
-            default -> throw new ConfigException("config.yml", "network.transport",
-                    "must be plugin-messaging, got '" + name + "'");
-        };
+        // Plugin messaging is the only transport so far, so the value is only checked.
+        config.choiceOr("network.transport", "plugin-messaging", List.of("plugin-messaging"));
+        final NetworkTransport transport = new PluginMessagingTransport(plugin);
         final NetworkService service = new NetworkService(plugin.getLogger(), transport);
         transport.start(service::receive);
         return service;

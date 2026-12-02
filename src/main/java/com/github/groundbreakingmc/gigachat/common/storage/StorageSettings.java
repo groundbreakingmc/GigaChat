@@ -1,13 +1,12 @@
 package com.github.groundbreakingmc.gigachat.common.storage;
 
-import com.github.groundbreakingmc.gigachat.common.config.ConfigException;
 import com.github.groundbreakingmc.mylib.config.Config;
 import com.github.groundbreakingmc.mylib.database.sql.Database;
 import com.github.groundbreakingmc.mylib.database.sql.DatabaseType;
 import org.jetbrains.annotations.NotNull;
 
 import java.io.File;
-import java.util.Locale;
+import java.util.List;
 import java.util.regex.Pattern;
 
 /**
@@ -26,24 +25,21 @@ import java.util.regex.Pattern;
 record StorageSettings(DatabaseType type, File file, String host, int port, String database,
                        String username, String password, String tablePrefix) {
 
-    private static final String FILE = "config.yml";
+    private static final List<String> TYPES = List.of("sqlite", "mysql", "mariadb", "postgresql");
     private static final Pattern TABLE_PREFIX = Pattern.compile("[A-Za-z0-9_]*");
 
     static StorageSettings load(Config config, File dataFolder) {
-        final String rawType = config.strOr("storage.type", "sqlite");
-        final DatabaseType type = switch (rawType.toLowerCase(Locale.ROOT)) {
-            case "sqlite" -> DatabaseType.SQLITE;
+        final DatabaseType type = switch (config.choiceOr("storage.type", "sqlite", TYPES)) {
             case "mysql" -> DatabaseType.MYSQL;
             case "mariadb" -> DatabaseType.MARIADB;
             case "postgresql" -> DatabaseType.POSTGRESQL;
-            default -> throw new ConfigException(FILE, "storage.type",
-                    "must be sqlite, mysql, mariadb or postgresql, got '" + rawType + "'");
+            default -> DatabaseType.SQLITE;
         };
 
         final String tablePrefix = config.strOr("storage.table-prefix", "gigachat_");
         // Table names cannot be passed as SQL parameters, so the prefix goes into the queries as text.
         if (!TABLE_PREFIX.matcher(tablePrefix).matches()) {
-            throw new ConfigException(FILE, "storage.table-prefix", "may contain only letters, digits and _");
+            throw config.error("storage.table-prefix", "may contain only letters, digits and _");
         }
 
         return new StorageSettings(

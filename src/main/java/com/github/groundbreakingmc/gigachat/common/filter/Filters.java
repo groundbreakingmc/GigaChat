@@ -1,7 +1,8 @@
 package com.github.groundbreakingmc.gigachat.common.filter;
 
 import com.github.groundbreakingmc.gigachat.common.check.MessageCheck;
-import com.github.groundbreakingmc.gigachat.common.config.ConfigException;
+import com.github.groundbreakingmc.mylib.config.Config;
+import com.github.groundbreakingmc.mylib.config.exception.ConfigException;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
@@ -26,18 +27,18 @@ public final class Filters {
     /**
      * Returns the checks a config lists.
      *
-     * @param ids      the filter names, in the order they run
-     * @param fileName the file that lists them, for errors
-     * @param path     the path of the list, for errors
-     * @return the checks
+     * @param config the file that lists them
+     * @param path   where the list of filter names is, in the order they run
+     * @return the checks, none if the list is missing
      * @throws ConfigException if a name is not in {@code filters.yml}
      */
-    public @NotNull List<MessageCheck> select(@NotNull List<String> ids, @NotNull String fileName, @NotNull String path) {
+    public @NotNull List<MessageCheck> select(@NotNull Config config, @NotNull String path) {
+        final List<String> ids = config.strListOr(path, List.of());
         final List<MessageCheck> selected = new ArrayList<>(ids.size());
         for (final String id : ids) {
             final FilterCheck check = this.checks.get(id);
             if (check == null) {
-                throw new ConfigException(fileName, path, "unknown filter '" + id + "'; filters.yml has "
+                throw config.error(path, "unknown filter '" + id + "'; filters.yml has "
                         + String.join(", ", new TreeSet<>(this.checks.keySet())));
             }
             selected.add(check);

@@ -1,12 +1,12 @@
 package com.github.groundbreakingmc.gigachat.common.format;
 
-import com.github.groundbreakingmc.gigachat.common.config.ConfigException;
 import com.github.groundbreakingmc.gigachat.common.text.Placeholders;
 import com.github.groundbreakingmc.gigachat.common.text.Template;
 import com.github.groundbreakingmc.gikymessage.Text;
 import com.github.groundbreakingmc.gikymessage.TextFormatException;
 import com.github.groundbreakingmc.gigachat.common.config.YamlFiles;
 import com.github.groundbreakingmc.mylib.config.Config;
+import com.github.groundbreakingmc.mylib.config.exception.ConfigException;
 import net.kyori.adventure.text.Component;
 import org.jetbrains.annotations.NotNull;
 
@@ -108,13 +108,13 @@ public final class FormatBook {
         final Config config = files.get(FILE, VERSION);
         final Config section = config.sectionOr("formats", null);
         if (section == null || section.sectionOr(DEFAULT, null) == null) {
-            throw new ConfigException(FILE, "formats." + DEFAULT, "is missing");
+            throw config.error("formats." + DEFAULT, "is missing");
         }
 
         final Map<String, Config> raw = new LinkedHashMap<>();
         for (final String name : section.keys(false)) {
             final Config format = section.sectionOr(name, null);
-            if (format == null) throw new ConfigException(FILE, "formats." + name, "must be a section of messages");
+            if (format == null) throw section.error(name, "must be a section of messages");
             raw.put(name, format);
         }
 
@@ -129,7 +129,7 @@ public final class FormatBook {
             try {
                 deleteButtons.put(format.getKey(), Text.of(button).render());
             } catch (TextFormatException e) {
-                throw new ConfigException(FILE, "formats." + format.getKey() + '.' + DELETE_BUTTON, e.getMessage());
+                throw format.getValue().error(DELETE_BUTTON, e.getMessage());
             }
         }
         return new FormatBook(resolved, Map.copyOf(descriptions), Map.copyOf(deleteButtons),
@@ -137,17 +137,15 @@ public final class FormatBook {
     }
 
     private static Map<String, String> resolve(String name, Map<String, Config> raw, Set<String> visiting) {
+        final Config format = raw.get(name);
         if (!visiting.add(name)) {
-            throw new ConfigException(FILE, "formats." + name + ".extends", "formats extend each other in a circle: "
+            throw format.error("extends", "formats extend each other in a circle: "
                     + String.join(" -> ", visiting) + " -> " + name);
         }
-        final Config format = raw.get(name);
         final Map<String, String> messages = new HashMap<>();
         if (!name.equals(DEFAULT)) {
             final String parent = format.strOr("extends", DEFAULT);
-            if (!raw.containsKey(parent)) {
-                throw new ConfigException(FILE, "formats." + name + ".extends", "no format is named '" + parent + "'");
-            }
+            if (!raw.containsKey(parent)) throw format.error("extends", "no format is named '" + parent + "'");
             messages.putAll(resolve(parent, raw, visiting));
         }
         for (final String key : format.keys(false)) {

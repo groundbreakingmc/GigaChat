@@ -1,22 +1,21 @@
 package com.github.groundbreakingmc.gigachat.chat.autoreply;
 
-import com.github.groundbreakingmc.gigachat.common.config.Durations;
-import com.github.groundbreakingmc.gigachat.common.config.ConfigException;
 import com.github.groundbreakingmc.gigachat.common.config.Texts;
 import com.github.groundbreakingmc.gigachat.common.text.Integrations;
 import com.github.groundbreakingmc.gigachat.common.text.Placeholders;
 import com.github.groundbreakingmc.gikymessage.Text;
 import com.github.groundbreakingmc.gigachat.common.config.YamlFiles;
 import com.github.groundbreakingmc.mylib.config.Config;
+import com.github.groundbreakingmc.mylib.config.exception.ConfigException;
 import net.kyori.adventure.text.Component;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
+import java.time.Duration;
 import java.util.logging.Logger;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
@@ -73,10 +72,7 @@ public final class AutoReplies {
                 .build();
 
         final List<Entry> entries = new ArrayList<>();
-        final List<Config> raw = config.sectionListOr("replies", List.of());
-        for (int i = 0; i < raw.size(); i++) {
-            final Config entry = raw.get(i);
-            final String path = "replies[" + i + "]";
+        for (final Config entry : config.sectionListOr("replies", List.of())) {
             final Pattern pattern;
             try {
                 // UNICODE_CHARACTER_CLASS: without it \\b and \\w treat only Latin letters as letters,
@@ -84,18 +80,14 @@ public final class AutoReplies {
                 pattern = Pattern.compile(entry.strOr("match", ""),
                         Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE | Pattern.UNICODE_CHARACTER_CLASS);
             } catch (PatternSyntaxException e) {
-                throw new ConfigException(FILE, path + ".match", "is not a valid pattern: " + e.getDescription());
-            }
-            final String to = entry.strOr("to", "sender").toLowerCase(Locale.ROOT);
-            if (!to.equals("sender") && !to.equals("everyone")) {
-                throw new ConfigException(FILE, path + ".to", "must be sender or everyone, got '" + to + "'");
+                throw entry.error("match", "is not a valid pattern: " + e.getDescription());
             }
             entries.add(new Entry(
                     pattern,
-                    to.equals("everyone"),
+                    entry.choiceOr("to", "sender", List.of("sender", "everyone")).equals("everyone"),
                     entry.boolOr("hide-message", false),
-                    Durations.millis(entry, FILE + ", " + path, "cooldown", "0"),
-                    new Texts(FILE + ", " + path, entry).template("reply", placeholders, logger).text()
+                    entry.durationOr("cooldown", Duration.ZERO).toMillis(),
+                    new Texts(entry).template("reply", placeholders, logger).text()
             ));
         }
         return new AutoReplies(entries);

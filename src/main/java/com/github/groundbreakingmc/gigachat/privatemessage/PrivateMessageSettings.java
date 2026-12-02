@@ -1,6 +1,5 @@
 package com.github.groundbreakingmc.gigachat.privatemessage;
 
-import com.github.groundbreakingmc.gigachat.common.config.Durations;
 import com.github.groundbreakingmc.gigachat.common.check.ChatLock;
 import com.github.groundbreakingmc.gigachat.common.check.CheckChain;
 import com.github.groundbreakingmc.gigachat.common.command.FlagToggleCommand;
@@ -22,6 +21,7 @@ import net.kyori.adventure.text.Component;
 import org.bukkit.plugin.Plugin;
 import org.jetbrains.annotations.Nullable;
 
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.logging.Logger;
@@ -61,11 +61,11 @@ record PrivateMessageSettings(List<String> messageCommand,
         final List<MessageCheck> checks = new ArrayList<>();
         checks.add(lock.check());
         checks.add(protection.check());
-        final long cooldown = Durations.millis(config, FILE, "cooldown", "0");
+        final long cooldown = config.durationOr("cooldown", Duration.ZERO).toMillis();
         if (cooldown > 0) {
             checks.add(new CooldownCheck(cooldown, "gigachat.bypass.cooldown." + SECTION, configs.common().cooldown(), configs.memory()));
         }
-        checks.addAll(configs.filters().select(config.strListOr("filters", List.of()), FILE, "filters"));
+        checks.addAll(configs.filters().select(config, "filters"));
         if (config.boolOr("emoji", true)) checks.add(configs.emojis().check());
 
         return new PrivateMessageSettings(
@@ -76,7 +76,7 @@ record PrivateMessageSettings(List<String> messageCommand,
                 new FlagToggleCommand.Messages(texts.component(SECTION + ".turned-off"),
                         texts.component(SECTION + ".turned-on"), configs.common()),
                 new CheckChain(checks),
-                Sounds.parse(FILE, "sound", config.strOr("sound", null)),
+                Sounds.read(config, "sound"),
                 config.boolOr("console-log", true),
                 config.boolOr("socialspy-console", true),
                 configs.config().boolOr("logs.private-messages", true),

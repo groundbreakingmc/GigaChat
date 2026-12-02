@@ -2,12 +2,9 @@ package com.github.groundbreakingmc.gigachat.chatgame;
 
 import com.github.groundbreakingmc.gigachat.common.schedule.AnnouncementTimes;
 import com.github.groundbreakingmc.gigachat.GigaChat;
-import com.github.groundbreakingmc.gigachat.common.config.Durations;
-import com.github.groundbreakingmc.gigachat.common.config.ConfigException;
 import com.github.groundbreakingmc.gigachat.common.config.SharedConfigs;
 import com.github.groundbreakingmc.gigachat.common.config.Sounds;
 import com.github.groundbreakingmc.gigachat.common.config.Texts;
-import com.github.groundbreakingmc.gigachat.common.config.YamlFiles;
 import com.github.groundbreakingmc.gigachat.common.module.GigaModule;
 import com.github.groundbreakingmc.gikymessage.ResolverFactory;
 import com.github.groundbreakingmc.gikymessage.Text;
@@ -27,6 +24,7 @@ import org.bukkit.plugin.Plugin;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -261,21 +259,22 @@ public final class ChatGameModule implements GigaModule, Listener {
 
         static Settings load(SharedConfigs configs) {
             final Config config = configs.files().get(FILE, VERSION);
-            final long interval = Durations.millis(config, FILE, "interval", "10m");
-            final long timeLimit = Durations.millis(config, FILE, "time-limit", "1m");
-            if (interval <= 0) throw new ConfigException(FILE, "interval", "must be longer than 0");
+            final long interval = config.durationOr("interval", Duration.ofMinutes(10)).toMillis();
+            final long timeLimit = config.durationOr("time-limit", Duration.ofMinutes(1)).toMillis();
+            if (interval <= 0) throw config.error("interval", "must be longer than 0");
             if (timeLimit <= 0 || timeLimit >= interval) {
-                throw new ConfigException(FILE, "time-limit", "must be longer than 0 and shorter than interval");
+                throw config.error("time-limit", "must be longer than 0 and shorter than interval");
             }
 
             final List<Reward> rewards = rewards(config);
             final Texts texts = configs.messageTexts();
-            return new Settings(interval, timeLimit, Durations.millis(config, FILE, "announcement-gap", "30s"),
+            return new Settings(interval, timeLimit,
+                    config.durationOr("announcement-gap", Duration.ofSeconds(30)).toMillis(),
                     config.intOr("min-players", 2),
                     questions(config), rewards, rewards.stream().mapToInt(Reward::weight).sum(),
-                    Sounds.parse(FILE, "sounds.question", config.strOr("sounds.question", null)),
-                    Sounds.parse(FILE, "sounds.won", config.strOr("sounds.won", null)),
-                    Sounds.parse(FILE, "sounds.expired", config.strOr("sounds.expired", null)),
+                    Sounds.read(config, "sounds.question"),
+                    Sounds.read(config, "sounds.won"),
+                    Sounds.read(config, "sounds.expired"),
                     texts.text("chatgame.question", Round.PLACEHOLDERS),
                     texts.text("chatgame.won", Round.PLACEHOLDERS),
                     texts.text("chatgame.expired", Round.PLACEHOLDERS));
@@ -284,13 +283,11 @@ public final class ChatGameModule implements GigaModule, Listener {
         private static List<Question> questions(Config config) {
             final List<Config> entries = config.sectionListOr("questions", List.of());
             final List<Question> questions = new ArrayList<>(entries.size());
-            for (int i = 0; i < entries.size(); i++) {
-                final Config entry = entries.get(i);
-                final String path = "questions[" + i + "]";
+            for (final Config entry : entries) {
                 final List<String> written = entry.strListOr("answers", List.of()).stream()
                         .filter(answer -> !answer.isBlank()).toList();
-                if (written.isEmpty()) throw new ConfigException(FILE, path + ".answers", "must list at least one answer");
-                final Component text = new Texts(FILE + ", " + path, entry).component("question");
+                if (written.isEmpty()) throw entry.error("answers", "must list at least one answer");
+                final Component text = new Texts(entry).component("question");
                 questions.add(new Question(text, written.getFirst().trim(),
                         Set.copyOf(written.stream().map(ChatGameModule::normalize).toList())));
             }
@@ -300,10 +297,8 @@ public final class ChatGameModule implements GigaModule, Listener {
         private static List<Reward> rewards(Config config) {
             final List<Config> entries = config.sectionListOr("rewards", List.of());
             final List<Reward> rewards = new ArrayList<>(entries.size());
-            for (int i = 0; i < entries.size(); i++) {
-                final int weight = entries.get(i).intOr("weight", 1);
-                if (weight <= 0) throw new ConfigException(FILE, "rewards[" + i + "].weight", "must be positive");
-                rewards.add(new Reward(weight, entries.get(i).strListOr("commands", List.of())));
+            for (final Config entry : entries) {
+                rewards.add(new Reward(entry.intAtLeast("weight", 1, 1), entry.strListOr("commands", List.of())));
             }
             return List.copyOf(rewards);
         }

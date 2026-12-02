@@ -94,7 +94,8 @@ class DefaultFilesTest {
         for (final String key : List.of("private-sent", "private-received", "social-spy", "private-console", "broadcast")) {
             assertDoesNotThrow(() -> configs.formats().select(key, any, LOGGER), key);
         }
-        assertDoesNotThrow(() -> configs.filters().select(List.of("chars", "caps", "spam", "words", "ads"), "test", "filters"));
+        final Config everyFilter = Stubs.config("filters: [ chars, caps, spam, words, ads ]");
+        assertDoesNotThrow(() -> configs.filters().select(everyFilter, "filters"));
         assertDoesNotThrow(() -> AutoReplies.load(configs.files(), LOGGER, Stubs.noIntegrations(), false));
         assertDoesNotThrow(() -> configs.files().get("chatgame.yml", 1.0));
         assertEquals(List.of("global.yml", "local.yml"),
@@ -121,22 +122,21 @@ class DefaultFilesTest {
 
         final Config chat = files.get("chat.yml", 1.0);
         assertNotNull(MessageStyles.parse(chat.strOr("mentions.color", "")));
-        assertNotNull(Sounds.parse("chat.yml", "mentions.sound", chat.strOr("mentions.sound", null)));
+        assertNotNull(Sounds.read(chat, "mentions.sound"));
         assertFalse(chat.strListOr("mentions.toggle-command", List.of()).isEmpty());
         final Config privateMessages = files.get("private-messages.yml", 1.0);
-        assertNotNull(Sounds.parse("private-messages.yml", "sound", privateMessages.strOr("sound", null)));
+        assertNotNull(Sounds.read(privateMessages, "sound"));
         final SharedConfigs configs = SharedConfigs.load(this.installed(language), new FilterLoader(plugin, null));
-        assertDoesNotThrow(() -> configs.filters().select(privateMessages.strListOr("filters", List.of()),
-                "private-messages.yml", "filters"));
+        assertDoesNotThrow(() -> configs.filters().select(privateMessages, "filters"));
         final Config announcements = files.get("announcements.yml", 1.0);
-        assertNotNull(Sounds.parse("announcements.yml", "broadcast.sound", announcements.strOr("broadcast.sound", null)));
+        assertNotNull(Sounds.read(announcements, "broadcast.sound"));
         assertFalse(announcements.strListOr("broadcast.command", List.of()).isEmpty());
         final Config filters = files.get("filters.yml", 1.0);
         assertFalse(filters.strListOr("protection.allowed-commands", List.of()).isEmpty());
         final Config preferences = files.get("preferences.yml", 1.0);
-        assertDoesNotThrow(() -> MessageStyles.loadGroups(preferences, "preferences.yml", "colors.group-styles"));
+        assertDoesNotThrow(() -> MessageStyles.loadGroups(preferences, "colors.group-styles"));
         for (final String name : List.of("preferences.yml", "channels/local.yml")) {
-            final var groups = MessageStyles.loadGroups(this.example(language + '/' + name, "group-styles"), name, "group-styles");
+            final var groups = MessageStyles.loadGroups(this.example(language + '/' + name, "group-styles"), "group-styles");
             assertFalse(Objects.requireNonNull(groups).isEmpty(), name);
         }
         for (final String section : List.of("ignore", "sounds", "colors")) {
@@ -148,7 +148,7 @@ class DefaultFilesTest {
     void theDefaultAdsFilterTellsSentencesFromAddresses() {
         final Plugin plugin = this.installed("en");
         final SharedConfigs configs = SharedConfigs.load(plugin, new FilterLoader(plugin, null));
-        final MessageCheck ads = configs.filters().select(List.of("ads"), "test", "filters").getFirst();
+        final MessageCheck ads = configs.filters().select(Stubs.config("filters: [ ads ]"), "filters").getFirst();
         // A player of its own for every message: the third violation of one player runs a punishment.
         for (final String text : List.of("изи, gg", "ok, top", "1, 2, 3, 4")) {
             assertEquals(CheckResult.PASS, ads.check(Stubs.player(text), text), text);
@@ -180,12 +180,6 @@ class DefaultFilesTest {
             if (inside) yaml.append(comment.substring(2)).append('\n');
         }
         assertTrue(inside, name + " has no example of " + key);
-        final Path file = this.folder.resolve("example.yml");
-        try {
-            Files.writeString(file, yaml);
-        } catch (IOException e) {
-            throw new UncheckedIOException(e);
-        }
-        return YamlFiles.load(file.toFile());
+        return Stubs.config(yaml.toString());
     }
 }

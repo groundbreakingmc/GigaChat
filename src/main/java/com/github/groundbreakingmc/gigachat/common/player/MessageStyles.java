@@ -1,7 +1,7 @@
 package com.github.groundbreakingmc.gigachat.common.player;
 
-import com.github.groundbreakingmc.gigachat.common.config.ConfigException;
 import com.github.groundbreakingmc.mylib.config.Config;
+import com.github.groundbreakingmc.mylib.config.exception.ConfigException;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -69,32 +69,28 @@ public final class MessageStyles implements Listener {
      * Reads a list of group styles: entries with {@code permission} and any of {@code color},
      * {@code style} (decorations) and {@code shadow}.
      *
-     * @param config   the file
-     * @param fileName the file's name, for errors
-     * @param path     where the list is
+     * @param config the file
+     * @param path   where the list is
      * @return the styles in file order; {@code null} if the file has no such list
      * @throws ConfigException if an entry lacks its permission or all parts, or has a part that cannot be used
      */
-    public static @Nullable List<GroupStyle> loadGroups(@NotNull Config config, @NotNull String fileName,
-                                                        @NotNull String path) {
+    public static @Nullable List<GroupStyle> loadGroups(@NotNull Config config, @NotNull String path) {
         final List<Config> entries = config.sectionListOr(path, null);
         if (entries == null) return null;
         final List<GroupStyle> styles = new ArrayList<>(entries.size());
-        for (int i = 0; i < entries.size(); i++) {
-            final String entryPath = path + "[" + i + "]";
-            final Config entry = entries.get(i);
+        for (final Config entry : entries) {
             final String permission = entry.strOr("permission", "");
-            if (permission.isEmpty()) throw new ConfigException(fileName, entryPath + ".permission", "is missing");
+            if (permission.isEmpty()) throw entry.error("permission", "is missing");
             Look look = Look.NONE;
             for (final StylePart part : StylePart.values()) {
                 final String typed = entry.strOr(part.key(), "");
                 if (typed.isBlank()) continue;
                 if (!(StyleTokens.read(StyleTokens.split(typed), part) instanceof StyleTokens.Reading.Valid valid)) {
-                    throw new ConfigException(fileName, entryPath + "." + part.key(), "'" + typed + "' is not a " + part.key());
+                    throw entry.error(part.key(), "'" + typed + "' is not a " + part.key());
                 }
                 look = look.with(part, valid.look().get(part));
             }
-            if (look.isEmpty()) throw new ConfigException(fileName, entryPath, "needs a color, style or shadow");
+            if (look.isEmpty()) throw entry.error("", "needs a color, style or shadow");
             styles.add(new GroupStyle(permission, look));
         }
         return List.copyOf(styles);

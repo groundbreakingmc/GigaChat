@@ -389,7 +389,7 @@ public final class ColorModule implements GigaModule, TabExecutor {
             final Texts texts = configs.messageTexts();
             return new Settings(
                     config.strListOr(SECTION + ".command", List.of("chatcolor")),
-                    Objects.requireNonNullElse(MessageStyles.loadGroups(config, FILE, SECTION + ".group-styles"), List.of()),
+                    Objects.requireNonNullElse(MessageStyles.loadGroups(config, SECTION + ".group-styles"), List.of()),
                     texts.text("colors.current", Line.PLACEHOLDERS),
                     texts.text("colors.none", Line.PLACEHOLDERS),
                     texts.text("colors.part", Line.PLACEHOLDERS),

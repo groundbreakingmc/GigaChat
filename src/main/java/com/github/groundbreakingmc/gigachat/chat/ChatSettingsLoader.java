@@ -1,7 +1,6 @@
 package com.github.groundbreakingmc.gigachat.chat;
 
 import com.github.groundbreakingmc.gigachat.GigaChat;
-import com.github.groundbreakingmc.gigachat.common.config.Durations;
 import com.github.groundbreakingmc.gigachat.chat.after.AfterSendAction;
 import com.github.groundbreakingmc.gigachat.chat.after.LogAction;
 import com.github.groundbreakingmc.gigachat.chat.after.NoOneHeardAction;
@@ -24,7 +23,6 @@ import com.github.groundbreakingmc.gigachat.chat.delivery.PacketDelivery;
 import com.github.groundbreakingmc.gigachat.chat.mention.MentionNotice;
 import com.github.groundbreakingmc.gigachat.chat.mention.Mentions;
 import com.github.groundbreakingmc.gigachat.chat.recipient.RecipientSelector;
-import com.github.groundbreakingmc.gigachat.common.config.ConfigException;
 import com.github.groundbreakingmc.gigachat.common.config.SharedConfigs;
 import com.github.groundbreakingmc.gigachat.common.config.Sounds;
 import com.github.groundbreakingmc.gigachat.common.player.NotificationSounds;
@@ -39,11 +37,13 @@ import com.github.groundbreakingmc.gigachat.common.text.Integrations;
 import com.github.groundbreakingmc.gigachat.common.text.Placeholders;
 import com.github.groundbreakingmc.gikymessage.Text;
 import com.github.groundbreakingmc.mylib.config.Config;
+import com.github.groundbreakingmc.mylib.config.exception.ConfigException;
 import net.kyori.adventure.text.format.TextColor;
 import org.bukkit.event.EventPriority;
 import org.bukkit.plugin.Plugin;
 import org.jetbrains.annotations.Nullable;
 
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -61,6 +61,8 @@ final class ChatSettingsLoader {
     static final double VERSION = 1.0;
     private static final String CHANNELS_FOLDER = "channels";
     private static final List<String> DEFAULT_CHANNELS = List.of("local.yml", "global.yml");
+    /** MONITOR is where messages are delivered; checks there would run after other plugins could react. */
+    private static final List<String> PRIORITIES = List.of("lowest", "low", "normal", "high", "highest");
 
     private final Plugin plugin;
     private final Integrations integrations;
@@ -97,7 +99,7 @@ final class ChatSettingsLoader {
                 ? new Mentions(mentionLook(config), this.visibility, config.boolOr("mentions.require-at", true))
                 : null;
         final AfterSendAction mentionNotice = mentions == null ? null : new MentionNotice(
-                Sounds.parse(FILE, "mentions.sound", config.strOr("mentions.sound", null)),
+                Sounds.read(config, "mentions.sound"),
                 configs.messages().strOr("chat.mention-action-bar", "").isEmpty()
                         ? null
                         : configs.messageTexts().text("chat.mention-action-bar", Texts.single("name")),
@@ -145,11 +147,11 @@ final class ChatSettingsLoader {
         final String rawColor = config.strOr("deletion.deleted-color", "#a87b7b");
         final TextColor color = TextColor.fromHexString(rawColor);
         if (color == null) {
-            throw new ConfigException(FILE, "deletion.deleted-color", "must be a color like #a87b7b, got '" + rawColor + "'");
+            throw config.error("deletion.deleted-color","must be a color like #a87b7b, got '" + rawColor + "'");
         }
         final List<String> command = config.strListOr("deletion.command", List.of("deletemessage"));
         if (command.isEmpty() || command.get(0).isBlank()) {
-            throw new ConfigException(FILE, "deletion.command", "must name the command the delete button runs");
+            throw config.error("deletion.command","must name the command the delete button runs");
         }
         return new MessageDeletion.Settings(
                 configs.formats().deleteButtons(),
@@ -168,23 +170,14 @@ final class ChatSettingsLoader {
     }
 
     private EventPriority priority(Config config) {
-        final String raw = config.strOr("listener-priority", "HIGH");
-        try {
-            final EventPriority priority = EventPriority.valueOf(raw.toUpperCase(Locale.ROOT));
-            // MONITOR is where messages are delivered; checks there would run after other plugins could react.
-            if (priority == EventPriority.MONITOR) throw new IllegalArgumentException();
-            return priority;
-        } catch (IllegalArgumentException e) {
-            throw new ConfigException(FILE, "listener-priority",
-                    "must be LOWEST, LOW, NORMAL, HIGH or HIGHEST, got '" + raw + "'");
-        }
+        return EventPriority.valueOf(config.choiceOr("listener-priority", "high", PRIORITIES).toUpperCase(Locale.ROOT));
     }
 
     private List<Channel> loadChannels(ChatMessages messages, SharedConfigs configs, Placeholders<ChatView> placeholders,
                                        @Nullable AfterSendAction mentionNotice) {
         final Map<String, Config> files = configs.files().folder(CHANNELS_FOLDER, DEFAULT_CHANNELS);
         if (files.isEmpty()) {
-            throw new ConfigException(CHANNELS_FOLDER, "", "has no channel files");
+            throw new ConfigException(CHANNELS_FOLDER, "has no channel files");
         }
 
         final List<Channel> channels = new ArrayList<>(files.size());
@@ -198,16 +191,15 @@ final class ChatSettingsLoader {
                                 Placeholders<ChatView> placeholders, @Nullable AfterSendAction mentionNotice) {
         // Ids are lowercase, so permissions and commands work whatever case the file name has.
         final String id = name.substring(0, name.length() - ".yml".length()).toLowerCase(Locale.ROOT);
-        final String fileName = CHANNELS_FOLDER + '/' + name;
-        final Texts texts = new Texts(fileName, config);
+        final Texts texts = new Texts(config);
 
         final List<MessageCheck> checks = new ArrayList<>();
         checks.add(this.protection.check());
-        final long cooldown = Durations.millis(config, fileName, "cooldown", "0");
+        final long cooldown = config.durationOr("cooldown", Duration.ZERO).toMillis();
         if (cooldown > 0) {
             checks.add(new CooldownCheck(cooldown, "gigachat.bypass.cooldown." + id, configs.common().cooldown(), configs.memory()));
         }
-        checks.addAll(configs.filters().select(config.strListOr("filters", List.of()), fileName, "filters"));
+        checks.addAll(configs.filters().select(config, "filters"));
         if (config.boolOr("emoji", true)) checks.add(configs.emojis().check());
 
         final List<AfterSendAction> afterSend = new ArrayList<>();
@@ -226,7 +218,7 @@ final class ChatSettingsLoader {
                 id,
                 texts.component("display-name"),
                 texts.component(config.strOr("prefix", null) == null ? "display-name" : "prefix"),
-                this.symbol(fileName, config),
+                this.symbol(config),
                 configs.formats().select(keys(config.strOr("format", "chat"), "chat"), placeholders, this.plugin.getLogger()),
                 configs.formats().select(keys(config.strOr("spy-format", "chat-spy"), "chat-spy"), placeholders,
                         this.plugin.getLogger()),
@@ -234,11 +226,11 @@ final class ChatSettingsLoader {
                         config.strOr("format", "chat"), "chat"), placeholders, this.plugin.getLogger()),
                 configs.config().boolOr("network.personal-formats", false),
                 config.boolOr("restricted", false) ? "gigachat.channel." + id : null,
-                this.recipients(fileName, config),
-                this.network(fileName, config),
+                this.recipients(config),
+                this.network(config),
                 new CheckChain(checks),
                 afterSend,
-                MessageStyles.loadGroups(config, fileName, "group-styles")
+                MessageStyles.loadGroups(config, "group-styles")
         );
     }
 
@@ -246,15 +238,15 @@ final class ChatSettingsLoader {
     private static Text<String> mentionLook(Config config) {
         final String typed = config.strOr("mentions.color", "yellow");
         final String style = MessageStyles.parse(typed);
-        if (style == null) throw new ConfigException(FILE, "mentions.color", "'" + typed + "' is not a style");
+        if (style == null) throw config.error("mentions.color", "'" + typed + "' is not a style");
         return Text.of("[{name}](style:\"" + style + "\")", Texts.single("name"));
     }
 
-    private char symbol(String fileName, Config config) {
+    private char symbol(Config config) {
         final String symbol = config.strOr("symbol", "");
         if (symbol.isEmpty()) return Channel.NO_SYMBOL;
         if (symbol.length() != 1 || Character.isWhitespace(symbol.charAt(0))) {
-            throw new ConfigException(fileName, "symbol", "must be one character or empty, got '" + symbol + "'");
+            throw config.error("symbol","must be one character or empty, got '" + symbol + "'");
         }
         return symbol.charAt(0);
     }
@@ -265,10 +257,10 @@ final class ChatSettingsLoader {
     }
 
     /** Whether the channel reaches every server; only while the network runs. */
-    private boolean network(String fileName, Config config) {
+    private boolean network(Config config) {
         if (!this.range(config).equalsIgnoreCase("network")) return false;
         if (!this.network.enabled()) {
-            throw new ConfigException(fileName, "range", "is network, but the network is off: set network.enable "
+            throw config.error("range", "is network, but the network is off: set network.enable "
                     + "in config.yml and restart the server, or use server");
         }
         return true;
@@ -279,12 +271,12 @@ final class ChatSettingsLoader {
         return config.strOr("range", String.valueOf(config.intOr("range", 0)));
     }
 
-    private RecipientSelector recipients(String fileName, Config config) {
+    private RecipientSelector recipients(Config config) {
         final String range = this.range(config);
         try {
             return RecipientSelector.parse(range);
         } catch (IllegalArgumentException e) {
-            throw new ConfigException(fileName, "range", e.getMessage());
+            throw config.error("range", e.getMessage());
         }
     }
 }
