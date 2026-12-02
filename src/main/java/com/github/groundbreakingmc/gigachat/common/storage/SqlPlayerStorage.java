@@ -16,6 +16,7 @@ import java.sql.Connection;
 import java.sql.ResultSet;
 import java.sql.ResultSetMetaData;
 import java.sql.SQLException;
+import java.sql.Statement;
 import java.util.EnumMap;
 import java.util.EnumSet;
 import java.util.HashSet;
@@ -139,7 +140,8 @@ public final class SqlPlayerStorage implements PlayerStorage {
     private static void addMissingColumns(Database database, String table) throws SQLException {
         final Set<String> columns = new HashSet<>();
         try (final Connection connection = database.connection();
-             final ResultSet rows = connection.createStatement().executeQuery("SELECT * FROM " + table + " WHERE 1 = 0")) {
+             final Statement statement = connection.createStatement();
+             final ResultSet rows = statement.executeQuery("SELECT * FROM " + table + " WHERE 1 = 0")) {
             final ResultSetMetaData meta = rows.getMetaData();
             for (int i = 1; i <= meta.getColumnCount(); i++) {
                 columns.add(meta.getColumnName(i).toLowerCase(Locale.ROOT));
