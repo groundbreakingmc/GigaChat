@@ -16,17 +16,16 @@ import java.util.List;
  */
 final class Recolor {
 
+    /** Whether the server's Adventure has translation arguments, which came with 4.15; checked once. */
+    private static final boolean HAS_ARGUMENTS = hasArguments();
+
     private Recolor() {
     }
 
     static Component deep(Component component, TextColor color) {
         Component result = component.color(color).decoration(TextDecoration.OBFUSCATED, false);
-        if (result instanceof TranslatableComponent translatable && !translatable.arguments().isEmpty()) {
-            final List<Component> arguments = new ArrayList<>(translatable.arguments().size());
-            for (final var argument : translatable.arguments()) {
-                arguments.add(deep(argument.asComponent(), color));
-            }
-            result = translatable.arguments(arguments);
+        if (HAS_ARGUMENTS && result instanceof TranslatableComponent translatable) {
+            result = Arguments.recolor(translatable, color);
         }
         if (result.children().isEmpty()) return result;
         final List<Component> children = new ArrayList<>(result.children().size());
@@ -34,5 +33,27 @@ final class Recolor {
             children.add(deep(child, color));
         }
         return result.children(children);
+    }
+
+    private static boolean hasArguments() {
+        try {
+            TranslatableComponent.class.getMethod("arguments");
+            return true;
+        } catch (NoSuchMethodException missing) {
+            return false;
+        }
+    }
+
+    /** The calls into the arguments API, loaded only where {@link #HAS_ARGUMENTS} is {@code true}. */
+    private static final class Arguments {
+
+        private static Component recolor(TranslatableComponent translatable, TextColor color) {
+            if (translatable.arguments().isEmpty()) return translatable;
+            final List<Component> arguments = new ArrayList<>(translatable.arguments().size());
+            for (final var argument : translatable.arguments()) {
+                arguments.add(deep(argument.asComponent(), color));
+            }
+            return translatable.arguments(arguments);
+        }
     }
 }
