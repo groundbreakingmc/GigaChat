@@ -57,7 +57,9 @@ public final class ChatGameModule implements GigaModule, Listener {
     private volatile Settings settings;
     /** The last question asked, so the next one differs; only the timer thread uses it. */
     private int lastQuestion = -1;
-    private PluginScheduler.Task timer;
+    private @Nullable PluginScheduler.Task timer;
+    /** The round that waits for announcements to be far enough away. */
+    private @Nullable PluginScheduler.Task waiting;
     private boolean listening;
 
     /**
@@ -83,9 +85,8 @@ public final class ChatGameModule implements GigaModule, Listener {
             this.settings = loaded;
             this.round.set(null);
             this.lastQuestion = -1;
-            if (this.timer != null) this.timer.cancel();
-            this.timer = this.scheduler.asyncTimer(task -> this.roundDue(),
-                    loaded.intervalMillis(), loaded.intervalMillis(), TimeUnit.MILLISECONDS);
+            this.stopTimer();
+            this.startTimer(loaded.intervalMillis());
             if (!this.listening) {
                 Bukkit.getPluginManager().registerEvents(this, this.plugin);
                 this.listening = true;
@@ -95,11 +96,22 @@ public final class ChatGameModule implements GigaModule, Listener {
 
     @Override
     public void disable() {
-        if (this.timer != null) this.timer.cancel();
-        this.timer = null;
+        this.stopTimer();
         this.round.set(null);
         HandlerList.unregisterAll(this);
         this.listening = false;
+    }
+
+    private synchronized void startTimer(long intervalMillis) {
+        this.timer = this.scheduler.asyncTimer(task -> this.roundDue(), intervalMillis, intervalMillis,
+                TimeUnit.MILLISECONDS);
+    }
+
+    private synchronized void stopTimer() {
+        if (this.timer != null) this.timer.cancel();
+        if (this.waiting != null) this.waiting.cancel();
+        this.timer = null;
+        this.waiting = null;
     }
 
     /**
@@ -114,12 +126,16 @@ public final class ChatGameModule implements GigaModule, Listener {
 
     /**
      * Starts a round now, or once announcements are far enough away. After waiting it checks
-     * again: a broadcast may have come in the meantime.
+     * again: a broadcast may have come in the meantime. At most one round waits.
      */
-    private void roundDue() {
+    private synchronized void roundDue() {
+        // The module was turned off while this call was on its way.
+        if (this.timer == null) return;
+        if (this.waiting != null) this.waiting.cancel();
+        this.waiting = null;
         final long wait = this.times.waitFor(System.currentTimeMillis(), this.settings.announcementGap());
         if (wait > 0) {
-            this.scheduler.asyncLater(this::roundDue, wait, TimeUnit.MILLISECONDS);
+            this.waiting = this.scheduler.asyncLater(this::roundDue, wait, TimeUnit.MILLISECONDS);
         } else {
             this.startRoundLogged();
         }
@@ -155,8 +171,9 @@ public final class ChatGameModule implements GigaModule, Listener {
     /** A random index other than the last one, when there is a choice. */
     private static int nextIndex(int size, int last) {
         if (size == 1) return 0;
+        if (last < 0) return ThreadLocalRandom.current().nextInt(size);
         final int index = ThreadLocalRandom.current().nextInt(size - 1);
-        return index >= last && last >= 0 ? index + 1 : index;
+        return index >= last ? index + 1 : index;
     }
 
     /** Tells everyone, the console included. */
