@@ -39,7 +39,9 @@ formats:
   default:
     description: '&7Обычный вид'
     delete-button: '[&c✕ ](show:&cУдалить это сообщение)'
-    chat: '{del}{channel} [{sender:prefix}&f{sender:display_name}{sender:suffix}](show:"&c● &fИнформация об игроке {sender:display_name}\n&#FF8C00 • &fНик: &#FF8C00&o{sender:name}\n&#FF8C00 • &fПривилегия: {sender:prefix}\n\n&7Нажмите, чтобы написать в ЛС", suggest:/msg {sender:name} )&7: &#C0C0C0[{message}](style:{color})'
+    # Подсказка у ника показывает баланс и уровень через PlaceholderAPI: нужны расширения Vault и Player
+    # (/papi ecloud download Vault, /papi ecloud download Player). Без них уберите эти строки из подсказки.
+    chat: '{del}{channel} [{sender:prefix}&f{sender:display_name}{sender:suffix}](show:"&7Ник: &f{sender:name}\n&7Баланс: &6{sender:vault_eco_balance_formatted}\n&7Уровень: &a{sender:player_level}\n\n&7Нажмите, чтобы написать", suggest:/msg {sender:name} )&7: &#C0C0C0[{message}](style:{color})'
     # Видят игроки, которые следят за каналом (/chatspy) и не получили сообщение сами.
     chat-spy: '&8[Слежка] {channel} &7{sender:name}&8: &7{message}'
     private-sent: '&d[ЛС] &7я &8→ {target:prefix}[&f{target:name}](show:"&7Нажмите, чтобы написать ещё", suggest:/msg {target:name} ){target:suffix}&8: &f[{message}](style:{color})'
@@ -55,13 +57,13 @@ formats:
   # Пример формата, который меняет только часть сообщений. Право: gigachat.format.vip
   vip:
     description: '&6Золотые ники, белый текст'
-    chat: '{del}{channel} [{sender:prefix}&6{sender:display_name}{sender:suffix}](show:"&c● &fИнформация об игроке {sender:display_name}\n&#FF8C00 • &fНик: &#FF8C00&o{sender:name}\n&#FF8C00 • &fПривилегия: {sender:prefix}\n\n&7Нажмите, чтобы написать в ЛС", suggest:/msg {sender:name} )&7: &f[{message}](style:{color})'
+    chat: '{del}{channel} [{sender:prefix}&6{sender:display_name}{sender:suffix}](show:"&7Ник: &f{sender:name}\n&7Баланс: &6{sender:vault_eco_balance_formatted}\n&7Уровень: &a{sender:player_level}\n\n&7Нажмите, чтобы написать", suggest:/msg {sender:name} )&7: &f[{message}](style:{color})'
     private-received: '&d[ЛС] {sender:prefix}[&6{sender:name}](show:"&7Нажмите, чтобы ответить", suggest:/msg {sender:name} ){sender:suffix} &8→ &7мне&8: &f[{message}](style:{color})'
 
   # Как обычный вид, но нажатие на сообщение копирует его. Право: gigachat.format.clean
   clean:
     description: '&7Чистый: [канал] ник: сообщение; нажмите на сообщение, чтобы скопировать'
-    chat: '{del}{channel} [{sender:prefix}&f{sender:display_name}{sender:suffix}](show:"&c● &fИнформация об игроке {sender:display_name}\n&#FF8C00 • &fНик: &#FF8C00&o{sender:name}\n&#FF8C00 • &fПривилегия: {sender:prefix}\n\n&7Нажмите, чтобы написать в ЛС", suggest:/msg {sender:name} )&7: &#C0C0C0[{message}](style:{color}, copy, show:"&7Нажмите, чтобы скопировать")'
+    chat: '{del}{channel} [{sender:prefix}&f{sender:display_name}{sender:suffix}](show:"&7Ник: &f{sender:name}\n&7Баланс: &6{sender:vault_eco_balance_formatted}\n&7Уровень: &a{sender:player_level}\n\n&7Нажмите, чтобы написать", suggest:/msg {sender:name} )&7: &#C0C0C0[{message}](style:{color}, copy, show:"&7Нажмите, чтобы скопировать")'
 
 # Не меняйте.
 config-version: 1.0

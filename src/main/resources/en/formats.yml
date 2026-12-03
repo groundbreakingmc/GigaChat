@@ -39,7 +39,9 @@ formats:
   default:
     description: '&7The standard look'
     delete-button: '[&c✕ ](show:&cDelete this message)'
-    chat: '{del}{channel} [{sender:prefix}&f{sender:display_name}{sender:suffix}](show:"&c● &fAbout {sender:display_name}\n&#FF8C00 • &fName: &#FF8C00&o{sender:name}\n&#FF8C00 • &fRank: {sender:prefix}\n\n&7Click to write a private message", suggest:/msg {sender:name} )&7: &#C0C0C0[{message}](style:{color})'
+    # The tooltip of a name shows the balance and the level through PlaceholderAPI: it needs the Vault and
+    # Player expansions (/papi ecloud download Vault, /papi ecloud download Player). Without them, remove these lines from the tooltip.
+    chat: '{del}{channel} [{sender:prefix}&f{sender:display_name}{sender:suffix}](show:"&7Name: &f{sender:name}\n&7Balance: &6{sender:vault_eco_balance_formatted}\n&7Level: &a{sender:player_level}\n\n&7Click to write", suggest:/msg {sender:name} )&7: &#C0C0C0[{message}](style:{color})'
     # Shown to players who spy on a channel (/chatspy) and did not receive the message.
     chat-spy: '&8[Spy] {channel} &7{sender:name}&8: &7{message}'
     private-sent: '&d[PM] &7me &8→ {target:prefix}[&f{target:name}](show:&7Click to write again, suggest:/msg {target:name} ){target:suffix}&8: &f[{message}](style:{color})'
@@ -55,13 +57,13 @@ formats:
   # An example of a format that changes only some messages. Permission: gigachat.format.vip
   vip:
     description: '&6Gold names, white text'
-    chat: '{del}{channel} [{sender:prefix}&6{sender:display_name}{sender:suffix}](show:"&c● &fAbout {sender:display_name}\n&#FF8C00 • &fName: &#FF8C00&o{sender:name}\n&#FF8C00 • &fRank: {sender:prefix}\n\n&7Click to write a private message", suggest:/msg {sender:name} )&7: &f[{message}](style:{color})'
+    chat: '{del}{channel} [{sender:prefix}&6{sender:display_name}{sender:suffix}](show:"&7Name: &f{sender:name}\n&7Balance: &6{sender:vault_eco_balance_formatted}\n&7Level: &a{sender:player_level}\n\n&7Click to write", suggest:/msg {sender:name} )&7: &f[{message}](style:{color})'
     private-received: '&d[PM] {sender:prefix}[&6{sender:name}](show:&7Click to reply, suggest:/msg {sender:name} ){sender:suffix} &8→ &7me&8: &f[{message}](style:{color})'
 
   # Like the standard look, but clicking a message copies it. Permission: gigachat.format.clean
   clean:
     description: '&7Clean: [channel] name: message; click a message to copy it'
-    chat: '{del}{channel} [{sender:prefix}&f{sender:display_name}{sender:suffix}](show:"&c● &fAbout {sender:display_name}\n&#FF8C00 • &fName: &#FF8C00&o{sender:name}\n&#FF8C00 • &fRank: {sender:prefix}\n\n&7Click to write a private message", suggest:/msg {sender:name} )&7: &#C0C0C0[{message}](style:{color}, copy, show:&7Click to copy)'
+    chat: '{del}{channel} [{sender:prefix}&f{sender:display_name}{sender:suffix}](show:"&7Name: &f{sender:name}\n&7Balance: &6{sender:vault_eco_balance_formatted}\n&7Level: &a{sender:player_level}\n\n&7Click to write", suggest:/msg {sender:name} )&7: &#C0C0C0[{message}](style:{color}, copy, show:&7Click to copy)'
 
 # Do not change.
 config-version: 1.0
