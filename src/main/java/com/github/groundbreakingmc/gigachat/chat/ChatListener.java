@@ -95,9 +95,9 @@ public final class ChatListener implements Listener {
         }
 
         event.viewers().removeIf(Player.class::isInstance);
-        // Bridges such as DiscordSRV read the event's message: give them the text after the
-        // filters, so a censored word does not leak to Discord.
-        event.message(Component.text(line.text()));
+        // Bridges such as DiscordSRV and the chat game read the event's message: give them the
+        // message as players see it, after the filters and without the color codes that were applied.
+        event.message(line.body() != null ? line.body() : Component.text(line.text()));
         final var consoleLine = line.render(line.channel().template(line, null, false));
         event.renderer(ChatRenderer.viewerUnaware((source, displayName, message) -> consoleLine));
         this.pending.put(event, new Pending(line, settings, settings.deletion() == null ? null : this.deletion));
