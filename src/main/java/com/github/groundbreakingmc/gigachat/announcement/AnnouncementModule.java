@@ -4,6 +4,8 @@ import com.github.groundbreakingmc.gigachat.common.schedule.AnnouncementTimes;
 import com.github.groundbreakingmc.gigachat.GigaChat;
 import com.github.groundbreakingmc.gigachat.common.config.SharedConfigs;
 import com.github.groundbreakingmc.gigachat.common.module.GigaModule;
+import com.github.groundbreakingmc.gigachat.common.placeholder.PlaceholderRegistry;
+import com.github.groundbreakingmc.gigachat.common.player.PlayerFlag;
 import com.github.groundbreakingmc.gigachat.common.player.PlayerDataStore;
 import com.github.groundbreakingmc.gigachat.common.text.Integrations;
 import com.github.groundbreakingmc.mylib.command.CommandBinding;
@@ -11,6 +13,7 @@ import com.github.groundbreakingmc.mylib.scheduler.PluginScheduler;
 import org.bukkit.plugin.Plugin;
 import org.jetbrains.annotations.NotNull;
 
+import java.time.Duration;
 import java.util.concurrent.TimeUnit;
 import java.util.logging.Level;
 
@@ -42,6 +45,19 @@ public final class AnnouncementModule implements GigaModule {
         this.times = plugin.announcementTimes();
         this.command = new CommandBinding(plugin);
         this.executor = new ToggleCommand(this, this.players);
+        this.addPlaceholders(plugin.placeholders());
+    }
+
+    /**
+     * Adds {@code announcements_hidden}, whether a player turned announcements off, and
+     * {@code announcement_next}, the time left before the next one, empty when none is planned.
+     */
+    private void addPlaceholders(PlaceholderRegistry placeholders) {
+        placeholders.add(this, "announcements_hidden", player -> this.players.get(player).has(PlayerFlag.HIDE_ANNOUNCEMENTS));
+        placeholders.add(this, "announcement_next", player -> {
+            final long next = this.times.next();
+            return next == 0 ? null : Duration.ofMillis(Math.max(0, next - System.currentTimeMillis()));
+        });
     }
 
     /**

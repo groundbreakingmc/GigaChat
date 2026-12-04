@@ -31,6 +31,15 @@ public final class AnnouncementTimes {
     }
 
     /**
+     * Returns when the next announcement is planned.
+     *
+     * @return its time, or 0 when none is planned
+     */
+    public long next() {
+        return this.next;
+    }
+
+    /**
      * Tells how long a message must wait to be at least {@code gap} away from the last
      * announcement and from the next planned one. A message that would come too close before the
      * next announcement waits until after it.
