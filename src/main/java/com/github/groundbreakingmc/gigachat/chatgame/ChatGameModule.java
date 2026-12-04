@@ -5,6 +5,7 @@ import com.github.groundbreakingmc.gigachat.GigaChat;
 import com.github.groundbreakingmc.gigachat.common.config.SharedConfigs;
 import com.github.groundbreakingmc.gigachat.common.config.Texts;
 import com.github.groundbreakingmc.gigachat.common.module.GigaModule;
+import com.github.groundbreakingmc.gigachat.common.placeholder.PlaceholderRegistry;
 import com.github.groundbreakingmc.gikymessage.ResolverFactory;
 import com.github.groundbreakingmc.gikymessage.Text;
 import com.github.groundbreakingmc.mylib.config.Config;
@@ -52,6 +53,10 @@ public final class ChatGameModule implements GigaModule, Listener {
     private final PluginScheduler scheduler;
     private final AnnouncementTimes times;
     private final AtomicReference<Round> round = new AtomicReference<>();
+    /** When the timer next asks for a round, in epoch milliseconds; 0 while it is stopped. */
+    private volatile long nextRound;
+    /** Who answered the last won round, for placeholders; {@code null} until someone wins. */
+    private volatile @Nullable String lastWinner;
     private volatile Settings settings;
     /** The last question asked, so the next one differs; only the timer thread uses it. */
     private int lastQuestion = -1;
@@ -69,6 +74,26 @@ public final class ChatGameModule implements GigaModule, Listener {
         this.plugin = plugin;
         this.scheduler = plugin.scheduler();
         this.times = plugin.announcementTimes();
+        this.addPlaceholders(plugin.placeholders());
+    }
+
+    /**
+     * Adds {@code chatgame_active}, whether a question waits for its answer,
+     * {@code chatgame_question}, that question, {@code chatgame_last_winner}, who answered the
+     * last won one, and {@code chatgame_next}, the time left before the next question is due; it
+     * may then wait a little to keep apart from announcements.
+     */
+    private void addPlaceholders(PlaceholderRegistry placeholders) {
+        placeholders.add(this, "chatgame_active", player -> this.round.get() != null);
+        placeholders.add(this, "chatgame_question", player -> {
+            final Round round = this.round.get();
+            return round == null ? null : round.question().text();
+        });
+        placeholders.add(this, "chatgame_last_winner", player -> this.lastWinner);
+        placeholders.add(this, "chatgame_next", player -> {
+            final long next = this.nextRound;
+            return next == 0 ? null : Duration.ofMillis(Math.max(0, next - System.currentTimeMillis()));
+        });
     }
 
     @Override
@@ -101,8 +126,11 @@ public final class ChatGameModule implements GigaModule, Listener {
     }
 
     private synchronized void startTimer(long intervalMillis) {
-        this.timer = this.scheduler.asyncTimer(task -> this.roundDue(), intervalMillis, intervalMillis,
-                TimeUnit.MILLISECONDS);
+        this.nextRound = System.currentTimeMillis() + intervalMillis;
+        this.timer = this.scheduler.asyncTimer(task -> {
+            this.nextRound = System.currentTimeMillis() + intervalMillis;
+            this.roundDue();
+        }, intervalMillis, intervalMillis, TimeUnit.MILLISECONDS);
     }
 
     private synchronized void stopTimer() {
@@ -110,6 +138,7 @@ public final class ChatGameModule implements GigaModule, Listener {
         if (this.waiting != null) this.waiting.cancel();
         this.timer = null;
         this.waiting = null;
+        this.nextRound = 0;
     }
 
     /**
@@ -191,6 +220,7 @@ public final class ChatGameModule implements GigaModule, Listener {
         if (!this.round.compareAndSet(round, null)) return;
 
         final String name = event.getPlayer().getName();
+        this.lastWinner = name;
         final Settings settings = this.settings;
         this.announce(settings.won().render(round.withWinner(name)), settings.wonSound());
         final Reward reward = settings.reward();
