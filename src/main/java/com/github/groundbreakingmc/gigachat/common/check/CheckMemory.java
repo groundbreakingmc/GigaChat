@@ -3,8 +3,8 @@ package com.github.groundbreakingmc.gigachat.common.check;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Map;
-import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.Supplier;
 
 /**
  * What checks remember about players, kept across reloads: a check built from the new settings
@@ -12,18 +12,19 @@ import java.util.concurrent.ConcurrentHashMap;
  */
 public final class CheckMemory {
 
-    private final Map<String, Map<UUID, ?>> byKey = new ConcurrentHashMap<>();
+    private final Map<String, Object> byKey = new ConcurrentHashMap<>();
 
     /**
-     * Returns the memory of one check, created empty on first use.
+     * Returns the memory of one check, created on first use.
      *
-     * @param key names the check, such as {@code cooldown:gigachat.bypass.cooldown.global}; one key
-     *            always holds values of one type
-     * @param <T> what the check keeps per player
-     * @return the per-player values, thread-safe
+     * @param key    names the check, such as {@code cooldown:gigachat.bypass.cooldown.global}; one key
+     *               always holds a memory of one type
+     * @param create creates the memory, which must be thread-safe
+     * @param <T>    the memory's type
+     * @return the memory
      */
     @SuppressWarnings("unchecked")
-    public <T> @NotNull Map<UUID, T> of(@NotNull String key) {
-        return (Map<UUID, T>) this.byKey.computeIfAbsent(key, k -> new ConcurrentHashMap<UUID, T>());
+    public <T> @NotNull T of(@NotNull String key, @NotNull Supplier<T> create) {
+        return (T) this.byKey.computeIfAbsent(key, k -> create.get());
     }
 }

@@ -11,6 +11,7 @@ import java.util.Deque;
 import java.util.Locale;
 import java.util.Map;
 import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.LongSupplier;
 
 /**
@@ -58,7 +59,7 @@ public final class SpamFilter implements Filter {
         this.maxSimilar = maxSimilar;
         this.forgetAfterMillis = forgetAfterMillis;
         this.clock = clock;
-        this.recent = memory.of("spam");
+        this.recent = memory.of("spam", ConcurrentHashMap::new);
     }
 
     @Override

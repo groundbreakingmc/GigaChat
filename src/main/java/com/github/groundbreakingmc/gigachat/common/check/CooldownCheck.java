@@ -1,10 +1,11 @@
 package com.github.groundbreakingmc.gigachat.common.check;
 
 import com.github.groundbreakingmc.gikymessage.Text;
+import com.github.groundbreakingmc.mylib.cooldown.Cooldown;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 
-import java.util.Map;
+import java.time.Duration;
 import java.util.UUID;
 
 /**
@@ -16,10 +17,10 @@ import java.util.UUID;
  */
 public final class CooldownCheck implements MessageCheck {
 
-    private final long cooldownMillis;
+    private final Duration length;
     private final String bypassPermission;
     private final Text<Long> message;
-    private final Map<UUID, Long> lastMessage;
+    private final Cooldown<UUID> cooldown;
 
     /**
      * Creates a cooldown with a memory of its own.
@@ -42,31 +43,23 @@ public final class CooldownCheck implements MessageCheck {
      */
     public CooldownCheck(long cooldownMillis, @NotNull String bypassPermission, @NotNull Text<Long> message,
                          @NotNull CheckMemory memory) {
-        this.cooldownMillis = cooldownMillis;
+        this.length = Duration.ofMillis(cooldownMillis);
         this.bypassPermission = bypassPermission;
         this.message = message;
-        this.lastMessage = memory.of("cooldown:" + bypassPermission);
+        this.cooldown = memory.of("cooldown:" + bypassPermission, Cooldown::new);
     }
 
     @Override
     public @NotNull CheckResult check(@NotNull Player sender, @NotNull String text) {
         if (sender.hasPermission(this.bypassPermission)) return CheckResult.PASS;
 
-        final long now = System.currentTimeMillis();
-        final Long last = this.lastMessage.get(sender.getUniqueId());
-        if (last != null) {
-            final long remaining = last + this.cooldownMillis - now;
-            if (remaining > 0) return new CheckResult.Deny(this.message.render(remaining));
-        }
-
-        this.lastMessage.put(sender.getUniqueId(), now);
-        return CheckResult.PASS;
+        final Duration left = this.cooldown.use(sender.getUniqueId(), this.length);
+        return left.isZero() ? CheckResult.PASS : new CheckResult.Deny(this.message.render(left.toMillis()));
     }
 
     /** Drops the times whose cooldown is over, of every player. */
     @Override
     public void forget(@NotNull UUID playerId) {
-        final long now = System.currentTimeMillis();
-        this.lastMessage.values().removeIf(last -> last + this.cooldownMillis <= now);
+        this.cooldown.removeExpired(this.length);
     }
 }
