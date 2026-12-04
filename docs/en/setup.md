@@ -26,6 +26,7 @@ something does not work.
 | Message deletion, mentions | `chat.yml` |
 | `/chatlock`, `/clearchat`, `/chatspy` | `chat.yml` |
 | `/chatcolor`, `/chatsound`, `/ignore` | `preferences.yml` |
+| Placeholders for menus and scoreboards | `placeholders.yml` |
 | Announcements and `/broadcast` | `announcements.yml` |
 | Auto-replies | `autoreplies.yml` |
 | The quiz | `chatgame.yml` |

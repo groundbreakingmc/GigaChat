@@ -9,7 +9,7 @@
 
 [English](README.md) · **Русский**
 
-[Установка](#установка) · [Настройка](docs/ru/setup.md) · [Команды и права](docs/ru/reference.md)
+[Плейсхолдеры](docs/ru/placeholders.md) · [Настройка](docs/ru/setup.md) · [Команды и права](docs/ru/reference.md)
 
 <img src="images/ru/hero.svg" alt="Чат GigaChat: локальное, глобальное и личное сообщение">
 

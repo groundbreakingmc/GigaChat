@@ -9,7 +9,7 @@
 
 **English** · [Русский](README_RU.md)
 
-[Installation](#installation) · [Setup](docs/en/setup.md) · [Commands and permissions](docs/en/reference.md)
+[Placeholders](docs/en/placeholders.md) · [Setup](docs/en/setup.md) · [Commands and permissions](docs/en/reference.md)
 
 <img src="images/en/hero.svg" alt="GigaChat's chat: a local, a global and a private message">
 

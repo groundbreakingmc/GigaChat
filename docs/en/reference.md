@@ -7,7 +7,7 @@
 - [Staff commands](#staff-commands)
 - [Permissions](#permissions)
 - [Placeholders in formats](#placeholders-in-formats)
-- [Placeholders for other plugins](#placeholders-for-other-plugins)
+- [Placeholders for other plugins](placeholders.md)
 
 The command names below are the defaults; every one can be changed in its
 config. A command's permission is `gigachat.command.<command>` unless noted.
@@ -152,15 +152,5 @@ others are built once per message, which is faster.
 
 ## Placeholders for other plugins
 
-They work when PlaceholderAPI is installed and the `colors` module is on.
-
-| Placeholder | Value | Example |
-|---|---|---|
-| `%gigachat_color%` | The color from `/chatcolor` | `gold`, `#ff5555-#5555ff` |
-| `%gigachat_style%` | The styles from `/chatcolor` | `bold italic` |
-| `%gigachat_shadow%` | The shadow from `/chatcolor` | `$#000000:80` |
-| `%gigachat_look%` | The final look, with the group's style | `gold bold $#000000:80` |
-
-When a player set nothing, the value is empty. A suffix changes the notation:
-`%gigachat_look_legacy%` → `&6&l` (no shadow, a gradient keeps its first
-color), `%gigachat_look_mm%` → `<gold><bold>`.
+The PlaceholderAPI placeholders `%gigachat_…%` for menus, scoreboards and other
+plugins have [their own page](placeholders.md).

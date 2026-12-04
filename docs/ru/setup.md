@@ -25,6 +25,7 @@
 | Удаление сообщений, упоминания | `chat.yml` |
 | `/chatlock`, `/clearchat`, `/chatspy` | `chat.yml` |
 | `/chatcolor`, `/chatsound`, `/ignore` | `preferences.yml` |
+| Плейсхолдеры для меню и табло | `placeholders.yml` |
 | Автосообщения и `/broadcast` | `announcements.yml` |
 | Автоответы | `autoreplies.yml` |
 | Викторину | `chatgame.yml` |
