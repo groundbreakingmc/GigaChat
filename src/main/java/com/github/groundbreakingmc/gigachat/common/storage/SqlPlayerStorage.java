@@ -7,6 +7,7 @@ import com.github.groundbreakingmc.gigachat.common.player.PlayerStorage;
 import com.github.groundbreakingmc.gigachat.common.player.StoredPlayer;
 import com.github.groundbreakingmc.mylib.config.Config;
 import com.github.groundbreakingmc.mylib.database.sql.Database;
+import com.github.groundbreakingmc.mylib.database.sql.DatabaseSettings;
 import com.github.groundbreakingmc.mylib.database.sql.DatabaseType;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -93,13 +94,13 @@ public final class SqlPlayerStorage implements PlayerStorage {
         return type.insertIgnorePrefix() + table + ' ' + columnsAndValues + type.insertIgnoreSuffix();
     }
 
-    /** An upsert of one column keeps the others; SQLite's INSERT OR REPLACE would reset them. */
     private static String upsert(DatabaseType type, String table, String column) {
-        final String update = switch (type) {
-            case MYSQL, MARIADB -> type.upsertClause("") + column + " = VALUES(" + column + ")";
-            default -> " ON CONFLICT (uuid) DO UPDATE SET " + column + " = excluded." + column;
+        final String value = switch (type) {
+            case MYSQL, MARIADB -> "VALUES(" + column + ")";
+            default -> "excluded." + column;
         };
-        return "INSERT INTO " + table + " (uuid, " + column + ") VALUES (?, ?)" + update;
+        return "INSERT INTO " + table + " (uuid, " + column + ") VALUES (?, ?)"
+                + type.upsertClause("(uuid)") + column + " = " + value;
     }
 
     /**
@@ -115,9 +116,12 @@ public final class SqlPlayerStorage implements PlayerStorage {
      */
     public static @NotNull SqlPlayerStorage connect(@NotNull Logger logger, @NotNull Config config,
                                                     @NotNull File dataFolder) throws SQLException {
-        final StorageSettings settings = StorageSettings.load(config, dataFolder);
-        preloadDriver(settings.type());
-        final Database database = settings.connect();
+        final DatabaseSettings settings = DatabaseSettings.read(config.findSection("storage"), dataFolder,
+                "gigachat", "gigachat_");
+        final Database database = settings.builder()
+                // Every query runs on the storage thread, one at a time.
+                .poolSize(1, 1)
+                .build();
         try {
             final String prefix = settings.tablePrefix();
             database.createTables(
@@ -158,26 +162,6 @@ public final class SqlPlayerStorage implements PlayerStorage {
                 database.executeUpdate("ALTER TABLE " + table + " ADD COLUMN " + setting.column()
                         + " VARCHAR(" + PlayerSetting.MAX_LENGTH + ") NULL");
             }
-        }
-    }
-
-    /**
-     * Loads the JDBC driver class so it registers itself with {@link java.sql.DriverManager}, which
-     * does not search plugin class loaders on its own. MariaDB and PostgreSQL drivers come from
-     * {@code plugin.yml} libraries; SQLite and MySQL drivers ship with Paper.
-     */
-    private static void preloadDriver(DatabaseType type) {
-        final String driver = switch (type) {
-            case SQLITE -> "org.sqlite.JDBC";
-            case MYSQL -> "com.mysql.cj.jdbc.Driver";
-            case MARIADB -> "org.mariadb.jdbc.Driver";
-            case POSTGRESQL -> "org.postgresql.Driver";
-            case H2 -> "org.h2.Driver";
-        };
-        try {
-            Class.forName(driver);
-        } catch (ClassNotFoundException e) {
-            throw new IllegalStateException("The " + type + " driver is missing: " + driver, e);
         }
     }
 
