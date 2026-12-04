@@ -1,0 +1,17 @@
+# Плейсхолдеры PlaceholderAPI %gigachat_...%. Все они с примерами:
+# https://github.com/groundbreakingmc/GigaChat/blob/main/docs/ru/placeholders.md
+
+# Пишется вместо плейсхолдера, когда его модуль выключен в config.yml → modules.
+# {module} — модуль, например chatgame.
+module-disabled: '&cМодуль {module} отключён в настройках'
+
+# Единицы времени: %gigachat_cooldown_pm% → 90, %gigachat_cooldown_pm_formatted% → 1м 30с.
+time-units:
+  weeks: н
+  days: д
+  hours: ч
+  minutes: м
+  seconds: с
+
+# Не меняйте.
+config-version: 1.0

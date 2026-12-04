@@ -3,13 +3,14 @@ package com.github.groundbreakingmc.gigachat.common.module;
 import com.github.groundbreakingmc.gigachat.common.config.SharedConfigs;
 import com.github.groundbreakingmc.mylib.config.exception.ConfigException;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
-import java.util.LinkedHashSet;
 import java.util.Map;
 import java.util.List;
 import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
@@ -23,6 +24,7 @@ public final class ModuleManager {
 
     private final Logger logger;
     private final List<GigaModule> modules;
+    /** Read without the lock: placeholders ask from any thread whether a module runs. */
     private final Set<GigaModule> running;
 
     /**
@@ -34,7 +36,7 @@ public final class ModuleManager {
     public ModuleManager(@NotNull Logger logger, @NotNull List<GigaModule> modules) {
         this.logger = logger;
         this.modules = List.copyOf(modules);
-        this.running = new LinkedHashSet<>();
+        this.running = ConcurrentHashMap.newKeySet();
     }
 
     /**
@@ -91,23 +93,46 @@ public final class ModuleManager {
     /**
      * Returns the running modules that {@code config.yml} can switch off, for the statistics.
      *
-     * @return the ids of the modules
+     * @return the ids of the modules, in start order
      */
-    public synchronized @NotNull List<String> runningIds() {
-        return this.running.stream().filter(GigaModule::canBeDisabled).map(GigaModule::id).toList();
+    public @NotNull List<String> runningIds() {
+        return this.modules.stream().filter(this.running::contains).filter(GigaModule::canBeDisabled)
+                .map(GigaModule::id).toList();
+    }
+
+    /**
+     * Finds a module by its id.
+     *
+     * @param id the id, such as {@code chat}
+     * @return the module, or {@code null} if none has this id
+     */
+    public @Nullable GigaModule byId(@NotNull String id) {
+        for (final GigaModule module : this.modules) {
+            if (module.id().equals(id)) return module;
+        }
+        return null;
+    }
+
+    /**
+     * Tells whether a module runs. Safe from any thread.
+     *
+     * @param module the module
+     * @return {@code true} once it started and until it stops
+     */
+    public boolean isRunning(@NotNull GigaModule module) {
+        return this.running.contains(module);
     }
 
     /**
      * Stops every running module, in reverse start order.
      */
     public synchronized void disableAll() {
-        final List<GigaModule> stopping = new ArrayList<>(this.running);
-        this.running.clear();
-        for (int i = stopping.size() - 1; i >= 0; i--) {
+        for (final GigaModule module : this.modules.reversed()) {
+            if (!this.running.remove(module)) continue;
             try {
-                stopping.get(i).disable();
+                module.disable();
             } catch (RuntimeException e) {
-                this.logger.log(Level.SEVERE, "Could not stop module '" + stopping.get(i).id() + "'", e);
+                this.logger.log(Level.SEVERE, "Could not stop module '" + module.id() + "'", e);
             }
         }
     }

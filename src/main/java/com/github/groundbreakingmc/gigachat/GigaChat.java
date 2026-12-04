@@ -23,10 +23,12 @@ import com.github.groundbreakingmc.gigachat.emoji.EmojiModule;
 import com.github.groundbreakingmc.gigachat.common.player.PlayerDataStore;
 import com.github.groundbreakingmc.gigachat.common.player.PlayerStorage;
 import com.github.groundbreakingmc.gigachat.common.player.Visibility;
+import com.github.groundbreakingmc.gigachat.common.placeholder.PlaceholderRegistry;
 import com.github.groundbreakingmc.gigachat.common.stats.SetupCharts;
 import com.github.groundbreakingmc.gigachat.common.storage.SqlPlayerStorage;
 import com.github.groundbreakingmc.gigachat.common.text.Integrations;
 import com.github.groundbreakingmc.gigachat.ignore.IgnoreModule;
+import com.github.groundbreakingmc.gigachat.placeholder.PlaceholderModule;
 import com.github.groundbreakingmc.gigachat.privatemessage.PrivateMessageModule;
 import com.github.groundbreakingmc.gigachat.protection.ProtectionModule;
 import com.github.groundbreakingmc.gigachat.sound.SoundModule;
@@ -74,6 +76,7 @@ public final class GigaChat extends JavaPlugin {
     private ChatLock lock;
     private MessageDeletion deletion;
     private AnnouncementTimes announcementTimes;
+    private PlaceholderRegistry placeholders;
 
     @Override
     public void onEnable() {
@@ -120,8 +123,11 @@ public final class GigaChat extends JavaPlugin {
         this.lock = new ChatLock();
         this.deletion = new MessageDeletion();
         this.announcementTimes = new AnnouncementTimes();
+        // Modules add their placeholders as they are created, before the manager exists.
+        this.placeholders = new PlaceholderRegistry(module -> this.modules.isRunning(module));
         this.modules = new ModuleManager(this.getLogger(), List.of(
                 new AdminModule(this),
+                new PlaceholderModule(this),
                 new ProtectionModule(this),
                 new ChatModule(this),
                 new PrivateMessageModule(this),
@@ -267,6 +273,24 @@ public final class GigaChat extends JavaPlugin {
      */
     public @NotNull AnnouncementTimes announcementTimes() {
         return this.announcementTimes;
+    }
+
+    /**
+     * Returns the placeholders of the PlaceholderAPI expansion, which modules add theirs to.
+     *
+     * @return the placeholders
+     */
+    public @NotNull PlaceholderRegistry placeholders() {
+        return this.placeholders;
+    }
+
+    /**
+     * Returns the modules, to tell which of them run.
+     *
+     * @return the module manager
+     */
+    public @NotNull ModuleManager modules() {
+        return this.modules;
     }
 
     @Override

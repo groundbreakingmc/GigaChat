@@ -1,0 +1,17 @@
+# PlaceholderAPI placeholders %gigachat_...%. All of them, with examples:
+# https://github.com/groundbreakingmc/GigaChat/blob/main/docs/en/placeholders.md
+
+# Shown instead of a placeholder when its module is off in config.yml → modules.
+# {module} is the module, such as chatgame.
+module-disabled: '&cModule {module} is disabled in the settings'
+
+# Time units: %gigachat_cooldown_pm% → 90, %gigachat_cooldown_pm_formatted% → 1m 30s.
+time-units:
+  weeks: w
+  days: d
+  hours: h
+  minutes: m
+  seconds: s
+
+# Do not change.
+config-version: 1.0

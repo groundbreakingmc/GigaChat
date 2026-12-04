@@ -80,6 +80,18 @@ public final class CommandCooldown {
         return false;
     }
 
+    /**
+     * Returns how long a player must wait before using a command again.
+     *
+     * @param player  the player
+     * @param command the command's name, the first of its names in the config
+     * @return the time left; zero if the player may use it now
+     */
+    public @NotNull Duration remaining(@NotNull Player player, @NotNull String command) {
+        if (this.length.isZero() || player.hasPermission(BYPASS_PERMISSION)) return Duration.ZERO;
+        return this.uses.left(new Use(player.getUniqueId(), command), this.length);
+    }
+
     /** One player's use of one command. */
     private record Use(UUID player, String command) {
     }
