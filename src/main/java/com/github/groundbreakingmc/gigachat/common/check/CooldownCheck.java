@@ -57,6 +57,17 @@ public final class CooldownCheck implements MessageCheck {
         return left.isZero() ? CheckResult.PASS : new CheckResult.Deny(this.message.render(left.toMillis()));
     }
 
+    /**
+     * Returns how long a player must wait before the next message.
+     *
+     * @param player the player
+     * @return the time left; zero if the player may write now
+     */
+    public @NotNull Duration remaining(@NotNull Player player) {
+        if (player.hasPermission(this.bypassPermission)) return Duration.ZERO;
+        return this.cooldown.left(player.getUniqueId(), this.length);
+    }
+
     /** Drops the times whose cooldown is over, of every player. */
     @Override
     public void forget(@NotNull UUID playerId) {

@@ -38,13 +38,32 @@ public final class ChatLock implements TabExecutor {
     }
 
     /**
+     * Tells whether the chat is closed.
+     *
+     * @return {@code true} from {@code /chatlock} until it is used again
+     */
+    public boolean isLocked() {
+        return this.locked;
+    }
+
+    /**
+     * Tells whether a player may write while the chat is locked.
+     *
+     * @param player the player
+     * @return {@code true} with {@code gigachat.bypass.chatlock}
+     */
+    public boolean bypasses(@NotNull Player player) {
+        return player.hasPermission(BYPASS_PERMISSION);
+    }
+
+    /**
      * Tells why a player may not write now.
      *
      * @param player the player
      * @return the reason, or {@code null} while the chat is open or the player may bypass the lock
      */
     public @Nullable Component reason(@NotNull Player player) {
-        if (!this.locked || player.hasPermission(BYPASS_PERMISSION)) return null;
+        if (!this.locked || this.bypasses(player)) return null;
         return this.messages.reason();
     }
 

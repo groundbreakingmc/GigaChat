@@ -5,6 +5,7 @@ import com.github.groundbreakingmc.gigachat.chat.deletion.DeleteCommand;
 import com.github.groundbreakingmc.gigachat.chat.deletion.ForeignChatRecorder;
 import com.github.groundbreakingmc.gigachat.chat.deletion.MessageDeletion;
 import com.github.groundbreakingmc.gigachat.chat.delivery.PacketDelivery;
+import com.github.groundbreakingmc.gigachat.chat.channel.Channel;
 import com.github.groundbreakingmc.gigachat.chat.channel.ChannelCommand;
 import com.github.groundbreakingmc.gigachat.chat.clear.ClearCommand;
 import com.github.groundbreakingmc.gigachat.chat.spy.SpyCommand;
@@ -17,10 +18,13 @@ import com.github.groundbreakingmc.gigachat.common.config.SharedConfigs;
 import com.github.groundbreakingmc.gigachat.common.network.NetworkMessage;
 import com.github.groundbreakingmc.gigachat.common.network.NetworkService;
 import com.github.groundbreakingmc.gigachat.common.module.GigaModule;
+import com.github.groundbreakingmc.gigachat.common.placeholder.PlaceholderRegistry;
+import com.github.groundbreakingmc.gigachat.common.player.PlayerData;
 import com.github.groundbreakingmc.gigachat.common.player.PlayerDataStore;
 import com.github.groundbreakingmc.mylib.command.CommandBinding;
 import com.github.groundbreakingmc.mylib.config.Config;
 import org.bukkit.Bukkit;
+import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.HandlerList;
 import org.bukkit.event.Listener;
@@ -29,6 +33,7 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
+import java.util.function.BiFunction;
 
 /**
  * Public chat: channels, their checks, recipients and delivery.
@@ -91,6 +96,55 @@ public final class ChatModule implements GigaModule, Listener {
         this.mentionToggleCommand = new CommandBinding(plugin);
         this.mentionToggleExecutor = new FlagToggleCommand("gigachat.command.mentiontoggle", PlayerFlag.HIDE_MENTIONS,
                 players);
+        this.addPlaceholders(plugin.placeholders(), players);
+    }
+
+    /**
+     * Adds {@code chat_hidden} and {@code mentions_hidden}, whether a player turned the chat or
+     * the notices of their mentions off, {@code chat_locked}, whether {@code /chatlock} closed
+     * the chat, {@code chat_locked_bypass}, whether the player may write to it anyway,
+     * {@code channel} and {@code channel_name}, the channel their messages go to,
+     * {@code channels}, every channel, and {@code spied_channels}, those they spy on. For any
+     * channel: {@code channel_can_<channel>}, whether the player may use it,
+     * {@code channel_name_<channel>}, {@code channel_symbol_<channel>},
+     * {@code channel_prefix_<channel>}, {@code channel_network_<channel>},
+     * {@code channel_spy_<channel>}, and {@code cooldown_<channel>}, the time left before the
+     * player may write there again.
+     */
+    private void addPlaceholders(PlaceholderRegistry placeholders, PlayerDataStore players) {
+        placeholders.add(this, "chat_hidden", player -> players.get(player).has(PlayerFlag.HIDE_CHAT));
+        placeholders.add(this, "mentions_hidden", player -> players.get(player).has(PlayerFlag.HIDE_MENTIONS));
+        placeholders.add(this, "chat_locked", player -> this.lock.isLocked());
+        placeholders.add(this, "chat_locked_bypass", this.lock::bypasses);
+        placeholders.add(this, "channel", player -> {
+            final Channel channel = this.settings.channels().current(player, players.get(player));
+            return channel == null ? null : channel.id();
+        });
+        placeholders.add(this, "channel_name", player -> {
+            final Channel channel = this.settings.channels().current(player, players.get(player));
+            return channel == null ? null : channel.displayName();
+        });
+        placeholders.addList(this, "channels", player -> this.settings.channels().ids());
+        placeholders.addList(this, "spied_channels", player -> {
+            final PlayerData data = players.get(player);
+            return this.settings.channels().ids().stream().filter(data::spies).toList();
+        });
+        this.addChannel(placeholders, "channel_can_", (player, channel) -> channel.allows(player));
+        this.addChannel(placeholders, "channel_name_", (player, channel) -> channel.displayName());
+        this.addChannel(placeholders, "channel_symbol_", (player, channel) ->
+                channel.symbol() == Channel.NO_SYMBOL ? "" : String.valueOf(channel.symbol()));
+        this.addChannel(placeholders, "channel_prefix_", (player, channel) -> channel.prefix());
+        this.addChannel(placeholders, "channel_network_", (player, channel) -> channel.network());
+        this.addChannel(placeholders, "channel_spy_", (player, channel) -> players.get(player).spies(channel.id()));
+        this.addChannel(placeholders, "cooldown_", (player, channel) -> channel.checks().cooldown(player));
+    }
+
+    /** Adds a placeholder of the channel named after its prefix. */
+    private void addChannel(PlaceholderRegistry placeholders, String prefix, BiFunction<Player, Channel, ?> value) {
+        placeholders.addWithArgument(this, prefix, (player, id) -> {
+            final Channel channel = this.settings.channels().byId(id);
+            return channel == null ? null : value.apply(player, channel);
+        });
     }
 
     /**

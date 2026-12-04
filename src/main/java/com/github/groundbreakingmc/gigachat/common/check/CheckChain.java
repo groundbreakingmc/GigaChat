@@ -4,6 +4,7 @@ import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
+import java.time.Duration;
 import java.util.List;
 import java.util.UUID;
 
@@ -51,6 +52,19 @@ public final class CheckChain {
             }
         }
         return current;
+    }
+
+    /**
+     * Returns how long a player must wait before the cooldown of this chain lets a message through.
+     *
+     * @param player the player
+     * @return the time left; zero without a cooldown or once it is over
+     */
+    public @NotNull Duration cooldown(@NotNull Player player) {
+        for (final MessageCheck check : this.checks) {
+            if (check instanceof CooldownCheck cooldown) return cooldown.remaining(player);
+        }
+        return Duration.ZERO;
     }
 
     /**

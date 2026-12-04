@@ -1,5 +1,8 @@
 package com.github.groundbreakingmc.gigachat.chat.channel;
 
+import com.github.groundbreakingmc.gigachat.common.player.PlayerData;
+import com.github.groundbreakingmc.gigachat.common.player.PlayerSetting;
+import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -94,6 +97,20 @@ public final class ChannelRegistry {
      */
     public @Nullable Channel defaultChannel() {
         return this.defaultChannel;
+    }
+
+    /**
+     * Returns the channel a player's messages without a symbol go to.
+     *
+     * @param player the player
+     * @param data   the player's data
+     * @return the channel they chose while it exists and they may use it, otherwise the default
+     * channel, or {@code null} if there is neither
+     */
+    public @Nullable Channel current(@NotNull Player player, @NotNull PlayerData data) {
+        final String id = data.get(PlayerSetting.CHANNEL);
+        final Channel chosen = id == null ? null : this.byId(id);
+        return chosen != null && chosen.allows(player) ? chosen : this.defaultChannel;
     }
 
     /**

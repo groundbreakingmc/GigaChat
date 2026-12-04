@@ -61,7 +61,7 @@ public final class ChannelCommand implements TabExecutor {
         final ChannelRegistry channels = this.module.settings().channels();
         final PlayerData data = this.players.get(player);
         if (args.length == 0) {
-            final Channel current = this.current(channels, data, player);
+            final Channel current = channels.current(player, data);
             player.sendMessage(messages.listHeader());
             for (final Channel channel : channels.channels()) {
                 final Text<Channel> line = channel == current ? messages.entryCurrent()
@@ -84,12 +84,6 @@ public final class ChannelCommand implements TabExecutor {
         data.set(PlayerSetting.CHANNEL, channel == channels.defaultChannel() ? null : channel.id());
         player.sendMessage(messages.chosen().render(channel));
         return true;
-    }
-
-    private Channel current(ChannelRegistry channels, PlayerData data, Player player) {
-        final String id = data.get(PlayerSetting.CHANNEL);
-        final Channel chosen = id == null ? null : channels.byId(id);
-        return chosen != null && chosen.allows(player) ? chosen : channels.defaultChannel();
     }
 
     @Override
