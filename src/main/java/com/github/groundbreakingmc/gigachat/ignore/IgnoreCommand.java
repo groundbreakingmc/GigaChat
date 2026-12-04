@@ -116,18 +116,25 @@ final class IgnoreCommand implements TabExecutor {
         final Set<UUID> privateCopy = Set.copyOf(privateMessages);
         // Names of offline players may be read from their files on disk.
         Bukkit.getAsyncScheduler().runNow(this.plugin, task -> {
-            if (!chatCopy.isEmpty()) player.sendMessage(messages.listChat().render(names(chatCopy)));
-            if (!privateCopy.isEmpty()) player.sendMessage(messages.listPrivate().render(names(privateCopy)));
+            if (!chatCopy.isEmpty()) player.sendMessage(messages.listChat().render(String.join(", ", names(chatCopy))));
+            if (!privateCopy.isEmpty()) player.sendMessage(messages.listPrivate().render(String.join(", ", names(privateCopy))));
         });
     }
 
-    private static String names(Set<UUID> ids) {
+    /**
+     * Returns the names of players, in alphabetical order. Names of offline players may be read
+     * from their files on disk.
+     *
+     * @param ids the players
+     * @return their names; the id of a player the server never saw
+     */
+    static List<String> names(Set<UUID> ids) {
         final Set<String> names = new TreeSet<>(String.CASE_INSENSITIVE_ORDER);
         for (final UUID id : ids) {
             final String name = Bukkit.getOfflinePlayer(id).getName();
             names.add(name == null ? id.toString() : name);
         }
-        return String.join(", ", names);
+        return List.copyOf(names);
     }
 
     @Override
