@@ -64,6 +64,12 @@ Operators have these by default.
 Switching channel spy for another player needs
 `gigachat.command.chatspy.others`.
 
+A format a player chose themselves works while they have
+`gigachat.format.<format>`: without it they see messages in `default` again,
+and the format comes back with the permission. A format given with
+`/chatformat <format> <player>`, by staff with
+`gigachat.command.chatformat.others` or from the console, works in any case.
+
 ## Permissions
 
 ### Access
