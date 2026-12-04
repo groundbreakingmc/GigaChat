@@ -8,7 +8,7 @@ import com.github.groundbreakingmc.gigachat.common.player.StoredPlayer;
 import com.github.groundbreakingmc.mylib.config.Config;
 import com.github.groundbreakingmc.mylib.database.sql.Database;
 import com.github.groundbreakingmc.mylib.database.sql.DatabaseSettings;
-import com.github.groundbreakingmc.mylib.database.sql.DatabaseType;
+import com.github.groundbreakingmc.mylib.database.sql.DatabaseWriter;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -18,6 +18,7 @@ import java.sql.ResultSet;
 import java.sql.ResultSetMetaData;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.time.Duration;
 import java.util.EnumMap;
 import java.util.EnumSet;
 import java.util.HashSet;
@@ -26,15 +27,11 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
 import java.util.concurrent.RejectedExecutionException;
-import java.util.concurrent.TimeUnit;
-import java.util.logging.Level;
 import java.util.logging.Logger;
 
 /**
- * Player data in an SQL database through MyLib's {@link Database}.
+ * Player data in an SQL database through MyLib's {@link Database} and {@link DatabaseWriter}.
  *
  * <p>Loads and writes run on one thread of their own over one connection, in the order they were
  * asked for. That keeps a player's changes in order, and a player who rejoins reads their latest
@@ -47,11 +44,11 @@ import java.util.logging.Logger;
  */
 public final class SqlPlayerStorage implements PlayerStorage {
 
-    private static final long CLOSE_TIMEOUT_SECONDS = 10;
+    private static final Duration CLOSE_TIMEOUT = Duration.ofSeconds(10);
 
     private final Logger logger;
     private final Database database;
-    private final ExecutorService executor;
+    private final DatabaseWriter writer;
     private final String loadIgnores;
     private final String loadPlayer;
     private final String loadSpies;
@@ -65,42 +62,32 @@ public final class SqlPlayerStorage implements PlayerStorage {
     private SqlPlayerStorage(Logger logger, Database database, String prefix) {
         this.logger = logger;
         this.database = database;
-        this.executor = Executors.newSingleThreadExecutor(runnable -> {
-            final Thread thread = new Thread(runnable, "GigaChat-Storage");
-            thread.setDaemon(true);
-            return thread;
-        });
+        // Nothing is batched: players change their data rarely.
+        this.writer = new DatabaseWriter(database, "GigaChat-Storage", logger, Duration.ofMinutes(1));
 
-        final DatabaseType type = database.type();
         final String players = prefix + "players";
         final String ignores = prefix + "ignores";
         final String spies = prefix + "channel_spies";
         this.loadIgnores = "SELECT target, scope FROM " + ignores + " WHERE owner = ?";
         this.loadPlayer = "SELECT * FROM " + players + " WHERE uuid = ?";
         this.loadSpies = "SELECT channel FROM " + spies + " WHERE owner = ?";
-        this.addIgnore = insertIgnore(type, ignores, "(owner, target, scope) VALUES (?, ?, ?)");
+        this.addIgnore = database.insert(ignores).value("owner", null).value("target", null).value("scope", null)
+                .orIgnore().buildQuery();
         this.removeIgnore = "DELETE FROM " + ignores + " WHERE owner = ? AND target = ? AND scope = ?";
-        this.addSpy = insertIgnore(type, spies, "(owner, channel) VALUES (?, ?)");
+        this.addSpy = database.insert(spies).value("owner", null).value("channel", null).orIgnore().buildQuery();
         this.removeSpy = "DELETE FROM " + spies + " WHERE owner = ? AND channel = ?";
         for (final PlayerFlag flag : PlayerFlag.values()) {
-            this.saveFlag.put(flag, upsert(type, players, flag.column()));
+            this.saveFlag.put(flag, upsert(database, players, flag.column()));
         }
         for (final PlayerSetting setting : PlayerSetting.values()) {
-            this.saveSetting.put(setting, upsert(type, players, setting.column()));
+            this.saveSetting.put(setting, upsert(database, players, setting.column()));
         }
     }
 
-    private static String insertIgnore(DatabaseType type, String table, String columnsAndValues) {
-        return type.insertIgnorePrefix() + table + ' ' + columnsAndValues + type.insertIgnoreSuffix();
-    }
-
-    private static String upsert(DatabaseType type, String table, String column) {
-        final String value = switch (type) {
-            case MYSQL, MARIADB -> "VALUES(" + column + ")";
-            default -> "excluded." + column;
-        };
-        return "INSERT INTO " + table + " (uuid, " + column + ") VALUES (?, ?)"
-                + type.upsertClause("(uuid)") + column + " = " + value;
+    /** Sets one column of a player's row, creating the row if needed; the values are bound on each write. */
+    private static String upsert(Database database, String table, String column) {
+        return database.insert(table).value("uuid", null).value(column, null)
+                .upsert(new String[]{"uuid"}, column).buildQuery();
     }
 
     /**
@@ -167,40 +154,36 @@ public final class SqlPlayerStorage implements PlayerStorage {
 
     @Override
     public @NotNull CompletableFuture<StoredPlayer> load(@NotNull UUID playerId) {
-        return CompletableFuture.supplyAsync(() -> this.read(playerId), this.executor);
+        return this.writer.read(database -> this.read(database, playerId));
     }
 
-    private StoredPlayer read(UUID playerId) {
-        try {
-            final String id = playerId.toString();
-            final Set<UUID> chat = new HashSet<>();
-            final Set<UUID> privateMessages = new HashSet<>();
-            this.database.query(this.loadIgnores, row -> {
-                final UUID target = UUID.fromString(row.getString("target"));
-                if (IgnoreScope.CHAT.key().equals(row.getString("scope"))) chat.add(target);
-                else privateMessages.add(target);
-                return null;
-            }, id);
+    private StoredPlayer read(Database database, UUID playerId) throws SQLException {
+        final String id = playerId.toString();
+        final Set<UUID> chat = new HashSet<>();
+        final Set<UUID> privateMessages = new HashSet<>();
+        database.query(this.loadIgnores, row -> {
+            final UUID target = UUID.fromString(row.getString("target"));
+            if (IgnoreScope.CHAT.key().equals(row.getString("scope"))) chat.add(target);
+            else privateMessages.add(target);
+            return null;
+        }, id);
 
-            final Set<PlayerFlag> flags = EnumSet.noneOf(PlayerFlag.class);
-            final Map<PlayerSetting, String> settings = new EnumMap<>(PlayerSetting.class);
-            this.database.query(this.loadPlayer, row -> {
-                for (final PlayerFlag flag : PlayerFlag.values()) {
-                    if (row.getBoolean(flag.column())) flags.add(flag);
-                }
-                for (final PlayerSetting setting : PlayerSetting.values()) {
-                    final String value = row.getString(setting.column());
-                    if (value != null) settings.put(setting, value);
-                }
-                return null;
-            }, id);
+        final Set<PlayerFlag> flags = EnumSet.noneOf(PlayerFlag.class);
+        final Map<PlayerSetting, String> settings = new EnumMap<>(PlayerSetting.class);
+        database.query(this.loadPlayer, row -> {
+            for (final PlayerFlag flag : PlayerFlag.values()) {
+                if (row.getBoolean(flag.column())) flags.add(flag);
+            }
+            for (final PlayerSetting setting : PlayerSetting.values()) {
+                final String value = row.getString(setting.column());
+                if (value != null) settings.put(setting, value);
+            }
+            return null;
+        }, id);
 
-            final Set<String> spies = new HashSet<>();
-            this.database.query(this.loadSpies, row -> spies.add(row.getString("channel")), id);
-            return new StoredPlayer(chat, privateMessages, flags, settings, spies);
-        } catch (SQLException e) {
-            throw new IllegalStateException(e);
-        }
+        final Set<String> spies = new HashSet<>();
+        database.query(this.loadSpies, row -> spies.add(row.getString("channel")), id);
+        return new StoredPlayer(chat, privateMessages, flags, settings, spies);
     }
 
     @Override
@@ -225,27 +208,13 @@ public final class SqlPlayerStorage implements PlayerStorage {
 
     @Override
     public void close() {
-        this.executor.shutdown();
-        try {
-            if (!this.executor.awaitTermination(CLOSE_TIMEOUT_SECONDS, TimeUnit.SECONDS)) {
-                this.logger.warning("Storage did not finish writing within " + CLOSE_TIMEOUT_SECONDS
-                        + " s; the last changes may be lost");
-            }
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
-        }
+        this.writer.close(CLOSE_TIMEOUT);
         this.database.close();
     }
 
     private void write(String sql, Object... params) {
         try {
-            this.executor.execute(() -> {
-                try {
-                    this.database.executeUpdate(sql, params);
-                } catch (SQLException e) {
-                    this.logger.log(Level.SEVERE, "Could not save player data", e);
-                }
-            });
+            this.writer.write(sql, params);
         } catch (RejectedExecutionException e) {
             this.logger.warning("Player data changed after storage closed; the change is not saved");
         }
