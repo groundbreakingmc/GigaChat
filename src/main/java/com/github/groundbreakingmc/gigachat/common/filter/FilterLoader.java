@@ -1,7 +1,6 @@
 package com.github.groundbreakingmc.gigachat.common.filter;
 
 import com.github.groundbreakingmc.gigachat.common.check.CheckMemory;
-import com.github.groundbreakingmc.gigachat.common.config.Sounds;
 import com.github.groundbreakingmc.gigachat.common.config.Texts;
 import com.github.groundbreakingmc.gigachat.common.filter.impl.CapsFilter;
 import com.github.groundbreakingmc.gigachat.common.filter.impl.CharsFilter;
@@ -12,6 +11,7 @@ import com.github.groundbreakingmc.gigachat.common.config.YamlFiles;
 import com.github.groundbreakingmc.mylib.config.Config;
 import com.github.groundbreakingmc.mylib.config.exception.ConfigException;
 import com.github.groundbreakingmc.mylib.scheduler.PluginScheduler;
+import com.github.groundbreakingmc.mylib.utils.sound.Sounds;
 import net.kyori.adventure.text.Component;
 import org.bukkit.plugin.Plugin;
 import org.jetbrains.annotations.NotNull;

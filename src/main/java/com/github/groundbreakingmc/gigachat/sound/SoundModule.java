@@ -4,7 +4,6 @@ import com.github.groundbreakingmc.gigachat.GigaChat;
 import com.github.groundbreakingmc.gigachat.common.command.CommandBinding;
 import com.github.groundbreakingmc.gigachat.common.config.CommonMessages;
 import com.github.groundbreakingmc.gigachat.common.config.SharedConfigs;
-import com.github.groundbreakingmc.gigachat.common.config.Sounds;
 import com.github.groundbreakingmc.gigachat.common.config.Texts;
 import com.github.groundbreakingmc.gigachat.common.module.GigaModule;
 import com.github.groundbreakingmc.gigachat.common.player.NotificationSounds;
@@ -15,6 +14,7 @@ import com.github.groundbreakingmc.gigachat.common.player.Visibility;
 import com.github.groundbreakingmc.gikymessage.ResolverFactory;
 import com.github.groundbreakingmc.gikymessage.Text;
 import com.github.groundbreakingmc.mylib.config.Config;
+import com.github.groundbreakingmc.mylib.utils.sound.Sounds;
 import net.kyori.adventure.sound.Sound;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Keyed;
@@ -153,7 +153,7 @@ public final class SoundModule implements GigaModule, TabExecutor {
             data.set(setting, NotificationSounds.OFF);
             sender.sendMessage(settings.off().render(line));
         } else {
-            final Sound sound = value.length() <= PlayerSetting.MAX_LENGTH ? Sounds.parseOrNull(value) : null;
+            final Sound sound = value.length() <= PlayerSetting.MAX_LENGTH ? Sounds.parse(value) : null;
             if (sound == null) {
                 sender.sendMessage(settings.invalidSound().render(args[1]));
                 return true;

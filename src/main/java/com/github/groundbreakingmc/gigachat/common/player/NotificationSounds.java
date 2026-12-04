@@ -1,6 +1,6 @@
 package com.github.groundbreakingmc.gigachat.common.player;
 
-import com.github.groundbreakingmc.gigachat.common.config.Sounds;
+import com.github.groundbreakingmc.mylib.utils.sound.Sounds;
 import net.kyori.adventure.sound.Sound;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
@@ -50,7 +50,7 @@ public final class NotificationSounds {
         if (own == null) return serverDefault;
         if (own.equals(OFF)) return null;
         // A value that no longer parses falls back to the server's sound instead of silence.
-        final Sound sound = Sounds.parseOrNull(own);
+        final Sound sound = Sounds.parse(own);
         return sound != null ? sound : serverDefault;
     }
 }
