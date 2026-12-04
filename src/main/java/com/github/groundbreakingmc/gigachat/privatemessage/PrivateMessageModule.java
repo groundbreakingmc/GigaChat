@@ -7,6 +7,8 @@ import com.github.groundbreakingmc.gigachat.common.command.FlagToggleCommand;
 import com.github.groundbreakingmc.gigachat.common.player.PlayerFlag;
 import com.github.groundbreakingmc.gigachat.common.config.SharedConfigs;
 import com.github.groundbreakingmc.gigachat.common.module.GigaModule;
+import com.github.groundbreakingmc.gigachat.common.placeholder.PlaceholderRegistry;
+import com.github.groundbreakingmc.gigachat.common.player.PlayerDataStore;
 import com.github.groundbreakingmc.gigachat.common.text.Integrations;
 import com.github.groundbreakingmc.mylib.command.CommandBinding;
 import org.bukkit.Bukkit;
@@ -16,6 +18,8 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.plugin.Plugin;
 import org.jetbrains.annotations.NotNull;
+
+import java.util.UUID;
 
 /**
  * Private messages: {@code /msg}, {@code /reply} and {@code /socialspy}.
@@ -58,6 +62,27 @@ public final class PrivateMessageModule implements GigaModule, Listener {
         this.toggleCommand = new CommandBinding(plugin);
         this.toggleExecutor = new FlagToggleCommand("gigachat.command.pmtoggle", PlayerFlag.HIDE_PRIVATE_MESSAGES,
                 plugin.players());
+        this.addPlaceholders(plugin.placeholders(), plugin.players());
+    }
+
+    /**
+     * Adds {@code pm_hidden}, whether a player turned private messages off, {@code socialspy},
+     * whether they read others' private messages, {@code reply_target}, whom {@code /reply}
+     * writes to, {@code reply_target_online}, whether a reply reaches them now, and
+     * {@code cooldown_pm}, the time left before the player may send a private message again.
+     */
+    private void addPlaceholders(PlaceholderRegistry placeholders, PlayerDataStore players) {
+        placeholders.add(this, "pm_hidden", player -> players.get(player).has(PlayerFlag.HIDE_PRIVATE_MESSAGES));
+        placeholders.add(this, "socialspy", player -> players.get(player).has(PlayerFlag.SOCIAL_SPY));
+        placeholders.add(this, "reply_target", player -> {
+            final UUID target = this.messenger.replyTarget(player);
+            return target == null ? null : this.messenger.nameOf(target);
+        });
+        placeholders.add(this, "reply_target_online", player -> {
+            final UUID target = this.messenger.replyTarget(player);
+            return target != null && this.messenger.reachable(player, target) != null;
+        });
+        placeholders.add(this, "cooldown_pm", player -> this.settings.checks().cooldown(player));
     }
 
     /**

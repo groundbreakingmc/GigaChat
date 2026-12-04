@@ -17,6 +17,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.IdentityHashMap;
 import java.util.List;
@@ -143,13 +144,48 @@ final class Messenger {
             sender.sendMessage(messages.noReplyTarget());
             return;
         }
-        final CommandSender target = targetId.equals(CONSOLE_ID) ? Bukkit.getConsoleSender() : Bukkit.getPlayer(targetId);
-        if (target == null || sender instanceof Player player && target instanceof Player found
-                && !this.visibility.canSee(player, found)) {
+        final CommandSender target = this.reachable(sender, targetId);
+        if (target == null) {
             sender.sendMessage(messages.replyTargetOffline());
             return;
         }
         this.send(sender, target, text);
+    }
+
+    /**
+     * Returns whom a player last talked to.
+     *
+     * @param player the player
+     * @return the other side's id, or {@code null} if the player talked to no one since joining
+     */
+    @Nullable UUID replyTarget(@NotNull Player player) {
+        return this.replyTargets.get(player.getUniqueId());
+    }
+
+    /**
+     * Returns the name of a side of {@link #replyTarget}.
+     *
+     * @param targetId the side's id
+     * @return the player's name, online or not, or the console's; {@code null} for a player the server never saw
+     */
+    @Nullable String nameOf(@NotNull UUID targetId) {
+        return targetId.equals(CONSOLE_ID) ? Bukkit.getConsoleSender().getName() : Bukkit.getOfflinePlayer(targetId).getName();
+    }
+
+    /**
+     * Finds a side of {@link #replyTarget} that a reply of the sender reaches now: the console,
+     * or a player online whom the sender can see.
+     *
+     * @param sender   who replies
+     * @param targetId the side's id
+     * @return the side, or {@code null} if a reply would not reach it
+     */
+    @Nullable CommandSender reachable(@NotNull CommandSender sender, @NotNull UUID targetId) {
+        final CommandSender target = targetId.equals(CONSOLE_ID) ? Bukkit.getConsoleSender() : Bukkit.getPlayer(targetId);
+        if (sender instanceof Player player && target instanceof Player found && !this.visibility.canSee(player, found)) {
+            return null;
+        }
+        return target;
     }
 
     /** The key of a side in {@link #replyTargets}: a player's id, or {@link #CONSOLE_ID}. */
