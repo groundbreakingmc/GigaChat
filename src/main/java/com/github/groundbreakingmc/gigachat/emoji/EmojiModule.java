@@ -33,6 +33,8 @@ public final class EmojiModule implements GigaModule, Listener {
      */
     public EmojiModule(@NotNull GigaChat plugin) {
         this.plugin = plugin;
+        // emojis: the codes a player may use, in file order.
+        plugin.placeholders().addList(this, "emojis", player -> this.emojis.codesFor(player));
     }
 
     @Override
