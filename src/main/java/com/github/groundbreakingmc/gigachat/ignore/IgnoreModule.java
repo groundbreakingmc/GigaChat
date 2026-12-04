@@ -1,9 +1,9 @@
 package com.github.groundbreakingmc.gigachat.ignore;
 
 import com.github.groundbreakingmc.gigachat.GigaChat;
-import com.github.groundbreakingmc.gigachat.common.command.CommandBinding;
 import com.github.groundbreakingmc.gigachat.common.config.SharedConfigs;
 import com.github.groundbreakingmc.gigachat.common.module.GigaModule;
+import com.github.groundbreakingmc.mylib.command.CommandBinding;
 import org.bukkit.plugin.Plugin;
 import org.jetbrains.annotations.NotNull;
 
@@ -53,7 +53,7 @@ public final class IgnoreModule implements GigaModule {
         final IgnoreSettings loaded = IgnoreSettings.load(configs.files().get(FILE, VERSION), configs);
         return () -> {
             this.settings = loaded;
-            this.command.bind(loaded.command(), this.executor, configs.commandCooldown());
+            this.command.bind(loaded.command(), configs.commandCooldown().guard(this.executor));
         };
     }
 

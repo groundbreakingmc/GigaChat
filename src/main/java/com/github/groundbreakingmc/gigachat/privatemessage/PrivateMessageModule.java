@@ -3,12 +3,12 @@ package com.github.groundbreakingmc.gigachat.privatemessage;
 import com.github.groundbreakingmc.gigachat.GigaChat;
 import com.github.groundbreakingmc.gigachat.common.check.ChatLock;
 import com.github.groundbreakingmc.gigachat.common.check.Protection;
-import com.github.groundbreakingmc.gigachat.common.command.CommandBinding;
 import com.github.groundbreakingmc.gigachat.common.command.FlagToggleCommand;
 import com.github.groundbreakingmc.gigachat.common.player.PlayerFlag;
 import com.github.groundbreakingmc.gigachat.common.config.SharedConfigs;
 import com.github.groundbreakingmc.gigachat.common.module.GigaModule;
 import com.github.groundbreakingmc.gigachat.common.text.Integrations;
+import com.github.groundbreakingmc.mylib.command.CommandBinding;
 import org.bukkit.Bukkit;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.HandlerList;
@@ -83,8 +83,8 @@ public final class PrivateMessageModule implements GigaModule, Listener {
             this.toggleExecutor.messages(loaded.toggleMessages());
             this.messageCommand.bind(loaded.messageCommand(), this.messageExecutor);
             this.replyCommand.bind(loaded.replyCommand(), this.replyExecutor);
-            this.socialSpyCommand.bind(loaded.socialSpyCommand(), this.socialSpyExecutor, configs.commandCooldown());
-            this.toggleCommand.bind(loaded.toggleCommand(), this.toggleExecutor, configs.commandCooldown());
+            this.socialSpyCommand.bind(loaded.socialSpyCommand(), configs.commandCooldown().guard(this.socialSpyExecutor));
+            this.toggleCommand.bind(loaded.toggleCommand(), configs.commandCooldown().guard(this.toggleExecutor));
             if (!this.listening) {
                 Bukkit.getPluginManager().registerEvents(this, this.plugin);
                 this.listening = true;

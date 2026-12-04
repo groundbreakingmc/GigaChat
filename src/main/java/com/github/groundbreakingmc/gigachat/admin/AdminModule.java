@@ -3,8 +3,8 @@ package com.github.groundbreakingmc.gigachat.admin;
 import com.github.groundbreakingmc.gigachat.GigaChat;
 import com.github.groundbreakingmc.gigachat.common.config.SharedConfigs;
 import com.github.groundbreakingmc.gigachat.common.module.GigaModule;
+import com.github.groundbreakingmc.mylib.command.CommandBinding;
 import com.github.groundbreakingmc.mylib.updateschecker.UpdatesChecker;
-import com.github.groundbreakingmc.gigachat.common.command.CommandBinding;
 import com.github.groundbreakingmc.gigachat.common.config.CommonMessages;
 import org.jetbrains.annotations.NotNull;
 
@@ -53,7 +53,7 @@ public final class AdminModule implements GigaModule {
         return () -> {
             this.messages = messages;
             this.common = common;
-            this.command.bind(COMMAND, this.executor, configs.commandCooldown());
+            this.command.bind(COMMAND, configs.commandCooldown().guard(this.executor));
         };
     }
 

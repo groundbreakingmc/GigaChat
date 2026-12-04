@@ -1,7 +1,6 @@
 package com.github.groundbreakingmc.gigachat.common.config;
 
 import com.github.groundbreakingmc.gigachat.common.check.CheckMemory;
-import com.github.groundbreakingmc.gigachat.common.command.CommandBinding;
 import com.github.groundbreakingmc.gigachat.common.command.CommandCooldown;
 import com.github.groundbreakingmc.gigachat.common.emoji.Emojis;
 import com.github.groundbreakingmc.gigachat.common.filter.FilterLoader;
@@ -31,8 +30,8 @@ import java.time.Duration;
  * @param body     turns what players write into {@code {message}}: colors, links
  * @param files    the module files of this reload, each read once
  * @param memory   what checks such as cooldowns remember about players, kept across reloads
- * @param commandCooldown limits how often a player may run each GigaChat command; modules give it
- *                        to their {@link CommandBinding}s
+ * @param commandCooldown limits how often a player may run each GigaChat command; modules
+ *                        {@linkplain CommandCooldown#guard guard} their executors with it
  */
 public record SharedConfigs(@NotNull Config config, @NotNull Config messages, @NotNull CommonMessages common,
                             @NotNull FormatBook formats, @NotNull Filters filters, @NotNull Emojis emojis,
@@ -57,14 +56,13 @@ public record SharedConfigs(@NotNull Config config, @NotNull Config messages, @N
         final Config messages = files.get("messages.yml", MESSAGES_VERSION);
         final Texts texts = new Texts(messages);
         final CommonMessages common = CommonMessages.load(texts);
-        final long commandCooldown = config.durationOr("command-cooldown", Duration.ZERO).toMillis();
         return new SharedConfigs(config, messages, common,
                 FormatBook.load(files), filters.load(files),
                 config.boolOr("modules.emoji", true) ? Emojis.load(files) : Emojis.NONE,
                 new MessageBody(config.boolOr("links.enable", true) ? texts.text("common.link", MessageBody.Link.PLACEHOLDERS) : null),
                 files,
                 filters.memory(),
-                new CommandCooldown(commandCooldown, common.cooldown()));
+                new CommandCooldown(config.durationOr("command-cooldown", Duration.ZERO), common.cooldown()));
     }
 
     /**

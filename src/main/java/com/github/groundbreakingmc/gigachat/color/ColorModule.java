@@ -1,7 +1,6 @@
 package com.github.groundbreakingmc.gigachat.color;
 
 import com.github.groundbreakingmc.gigachat.GigaChat;
-import com.github.groundbreakingmc.gigachat.common.command.CommandBinding;
 import com.github.groundbreakingmc.gigachat.common.config.CommonMessages;
 import com.github.groundbreakingmc.gigachat.common.config.SharedConfigs;
 import com.github.groundbreakingmc.gigachat.common.config.Texts;
@@ -14,6 +13,7 @@ import com.github.groundbreakingmc.gigachat.common.player.Visibility;
 import com.github.groundbreakingmc.gigachat.common.text.Integrations;
 import com.github.groundbreakingmc.gikymessage.ResolverFactory;
 import com.github.groundbreakingmc.gikymessage.Text;
+import com.github.groundbreakingmc.mylib.command.CommandBinding;
 import com.github.groundbreakingmc.mylib.config.Config;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
@@ -96,7 +96,7 @@ public final class ColorModule implements GigaModule, TabExecutor {
         return () -> {
             this.settings = loaded;
             this.styles.groups(loaded.groupStyles());
-            this.command.bind(loaded.command(), this, configs.commandCooldown());
+            this.command.bind(loaded.command(), configs.commandCooldown().guard(this));
             if (this.expansion == null && this.integrations.hasPlaceholderApi()) {
                 final var expansion = new LookExpansion(this.plugin, this.styles);
                 if (expansion.register()) this.expansion = expansion;

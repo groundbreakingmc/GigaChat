@@ -2,11 +2,11 @@ package com.github.groundbreakingmc.gigachat.announcement;
 
 import com.github.groundbreakingmc.gigachat.common.schedule.AnnouncementTimes;
 import com.github.groundbreakingmc.gigachat.GigaChat;
-import com.github.groundbreakingmc.gigachat.common.command.CommandBinding;
 import com.github.groundbreakingmc.gigachat.common.config.SharedConfigs;
 import com.github.groundbreakingmc.gigachat.common.module.GigaModule;
 import com.github.groundbreakingmc.gigachat.common.player.PlayerDataStore;
 import com.github.groundbreakingmc.gigachat.common.text.Integrations;
+import com.github.groundbreakingmc.mylib.command.CommandBinding;
 import com.github.groundbreakingmc.mylib.scheduler.PluginScheduler;
 import org.bukkit.plugin.Plugin;
 import org.jetbrains.annotations.NotNull;
@@ -63,7 +63,7 @@ public final class AnnouncementModule implements GigaModule {
         final AnnouncementSettings loaded = AnnouncementSettings.load(this.plugin, configs, this.integrations);
         return () -> {
             this.settings = loaded;
-            this.command.bind(loaded.toggleCommand(), this.executor, configs.commandCooldown());
+            this.command.bind(loaded.toggleCommand(), configs.commandCooldown().guard(this.executor));
 
             // A new timer starts the list from the beginning with the new interval.
             if (this.timer != null) this.timer.cancel();

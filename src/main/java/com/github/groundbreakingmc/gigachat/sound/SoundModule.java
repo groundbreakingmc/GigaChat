@@ -1,7 +1,6 @@
 package com.github.groundbreakingmc.gigachat.sound;
 
 import com.github.groundbreakingmc.gigachat.GigaChat;
-import com.github.groundbreakingmc.gigachat.common.command.CommandBinding;
 import com.github.groundbreakingmc.gigachat.common.config.CommonMessages;
 import com.github.groundbreakingmc.gigachat.common.config.SharedConfigs;
 import com.github.groundbreakingmc.gigachat.common.config.Texts;
@@ -13,6 +12,7 @@ import com.github.groundbreakingmc.gigachat.common.player.PlayerSetting;
 import com.github.groundbreakingmc.gigachat.common.player.Visibility;
 import com.github.groundbreakingmc.gikymessage.ResolverFactory;
 import com.github.groundbreakingmc.gikymessage.Text;
+import com.github.groundbreakingmc.mylib.command.CommandBinding;
 import com.github.groundbreakingmc.mylib.config.Config;
 import com.github.groundbreakingmc.mylib.utils.sound.Sounds;
 import net.kyori.adventure.sound.Sound;
@@ -89,7 +89,7 @@ public final class SoundModule implements GigaModule, TabExecutor {
         final Settings loaded = Settings.load(configs.files().get(FILE, VERSION), configs);
         return () -> {
             this.settings = loaded;
-            this.command.bind(loaded.command(), this, configs.commandCooldown());
+            this.command.bind(loaded.command(), configs.commandCooldown().guard(this));
         };
     }
 

@@ -1,9 +1,9 @@
 package com.github.groundbreakingmc.gigachat.format;
 
 import com.github.groundbreakingmc.gigachat.GigaChat;
+import com.github.groundbreakingmc.mylib.command.CommandBinding;
 import com.github.groundbreakingmc.mylib.command.CommandUtils;
 import com.github.groundbreakingmc.mylib.config.exception.ConfigException;
-import com.github.groundbreakingmc.gigachat.common.command.CommandBinding;
 import com.github.groundbreakingmc.gigachat.common.config.CommonMessages;
 import com.github.groundbreakingmc.gigachat.common.config.SharedConfigs;
 import com.github.groundbreakingmc.gigachat.common.config.Texts;
@@ -67,7 +67,7 @@ public final class FormatModule implements GigaModule, TabExecutor {
         final Settings loaded = Settings.load(configs);
         return () -> {
             this.settings = loaded;
-            this.command.bind(loaded.command(), this, configs.commandCooldown());
+            this.command.bind(loaded.command(), configs.commandCooldown().guard(this));
         };
     }
 

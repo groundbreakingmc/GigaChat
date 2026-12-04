@@ -10,7 +10,6 @@ import com.github.groundbreakingmc.gigachat.chat.clear.ClearCommand;
 import com.github.groundbreakingmc.gigachat.chat.spy.SpyCommand;
 import com.github.groundbreakingmc.gigachat.chat.spy.SpyNotifier;
 import com.github.groundbreakingmc.gigachat.common.check.ChatLock;
-import com.github.groundbreakingmc.gigachat.common.command.CommandBinding;
 import com.github.groundbreakingmc.gigachat.common.command.CommandCooldown;
 import com.github.groundbreakingmc.gigachat.common.command.FlagToggleCommand;
 import com.github.groundbreakingmc.gigachat.common.player.PlayerFlag;
@@ -19,6 +18,7 @@ import com.github.groundbreakingmc.gigachat.common.network.NetworkMessage;
 import com.github.groundbreakingmc.gigachat.common.network.NetworkService;
 import com.github.groundbreakingmc.gigachat.common.module.GigaModule;
 import com.github.groundbreakingmc.gigachat.common.player.PlayerDataStore;
+import com.github.groundbreakingmc.mylib.command.CommandBinding;
 import com.github.groundbreakingmc.mylib.config.Config;
 import org.bukkit.Bukkit;
 import org.bukkit.event.EventHandler;
@@ -123,13 +123,18 @@ public final class ChatModule implements GigaModule, Listener {
             this.chatListener.register(loaded.listenerPriority());
             this.deleteCommand.bind(loaded.deleteCommand(), this.deleteExecutor);
             final CommandCooldown cooldown = configs.commandCooldown();
-            this.spyCommand.bind(config.strListOr("spy.command", List.of("chatspy")), this.spyExecutor, cooldown);
-            this.clearCommand.bind(config.strListOr("clear.command", List.of("clearchat")), this.clearExecutor, cooldown);
-            this.channelCommand.bind(config.strListOr("channel-command", List.of("channel")), this.channelExecutor, cooldown);
-            this.lockCommand.bind(config.strListOr("lock-command", List.of("chatlock")), this.lock, cooldown);
-            this.toggleCommand.bind(config.strListOr("toggle-command", List.of("chattoggle")), this.toggleExecutor, cooldown);
+            this.spyCommand.bind(config.strListOr("spy.command", List.of("chatspy")),
+                    cooldown.guard(this.spyExecutor));
+            this.clearCommand.bind(config.strListOr("clear.command", List.of("clearchat")),
+                    cooldown.guard(this.clearExecutor));
+            this.channelCommand.bind(config.strListOr("channel-command", List.of("channel")),
+                    cooldown.guard(this.channelExecutor));
+            this.lockCommand.bind(config.strListOr("lock-command", List.of("chatlock")),
+                    cooldown.guard(this.lock));
+            this.toggleCommand.bind(config.strListOr("toggle-command", List.of("chattoggle")),
+                    cooldown.guard(this.toggleExecutor));
             this.mentionToggleCommand.bind(config.strListOr("mentions.toggle-command", List.of("mentiontoggle")),
-                    this.mentionToggleExecutor, cooldown);
+                    cooldown.guard(this.mentionToggleExecutor));
             this.updateRecorder(loaded);
             if (this.networkSubscription == null) this.start();
         };
