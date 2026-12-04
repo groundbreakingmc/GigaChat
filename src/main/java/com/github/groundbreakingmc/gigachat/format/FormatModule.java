@@ -10,6 +10,7 @@ import com.github.groundbreakingmc.gigachat.common.config.Texts;
 import com.github.groundbreakingmc.gigachat.common.format.FormatBook;
 import com.github.groundbreakingmc.gigachat.common.format.FormatChoice;
 import com.github.groundbreakingmc.gigachat.common.module.GigaModule;
+import com.github.groundbreakingmc.gigachat.common.placeholder.PlaceholderRegistry;
 import com.github.groundbreakingmc.gigachat.common.player.PlayerData;
 import com.github.groundbreakingmc.gigachat.common.player.PlayerDataStore;
 import com.github.groundbreakingmc.gigachat.common.player.PlayerFlag;
@@ -55,6 +56,30 @@ public final class FormatModule implements GigaModule, TabExecutor {
         this.players = plugin.players();
         this.visibility = plugin.visibility();
         this.command = new CommandBinding(plugin);
+        this.addPlaceholders(plugin.placeholders());
+    }
+
+    /**
+     * Adds {@code format}, the format a player sees messages in, {@code format_description} its
+     * description, {@code format_given} whether it was given to them, {@code formats} every
+     * format, and for any format {@code format_can_<format>}, whether the player may choose it,
+     * and {@code format_description_<format>}.
+     */
+    private void addPlaceholders(PlaceholderRegistry placeholders) {
+        placeholders.add(this, "format", this::current);
+        placeholders.add(this, "format_description", player -> this.settings.descriptions().get(this.current(player)));
+        placeholders.add(this, "format_given", player -> this.players.get(player).has(PlayerFlag.FORMAT_GIVEN));
+        placeholders.addList(this, "formats", player -> this.settings.names());
+        placeholders.addWithArgument(this, "format_can_", (player, format) ->
+                this.settings.descriptions().containsKey(format) ? FormatChoice.mayUse(player, format) : null);
+        placeholders.addWithArgument(this, "format_description_", (player, format) ->
+                this.settings.descriptions().get(format));
+    }
+
+    /** The format a player sees messages in: {@code default} too for a format removed from formats.yml. */
+    private String current(Player player) {
+        final String chosen = FormatChoice.current(player, this.players.get(player));
+        return chosen != null && this.settings.descriptions().containsKey(chosen) ? chosen : FormatBook.DEFAULT;
     }
 
     @Override
@@ -94,7 +119,7 @@ public final class FormatModule implements GigaModule, TabExecutor {
         }
         if (args.length == 0) {
             final Player player = (Player) sender;
-            this.sendList(player, this.players.get(player), settings);
+            this.sendList(player, settings);
             return true;
         }
 
@@ -138,9 +163,8 @@ public final class FormatModule implements GigaModule, TabExecutor {
         data.set(PlayerFlag.FORMAT_GIVEN, given && !isDefault);
     }
 
-    private void sendList(Player player, PlayerData data, Settings settings) {
-        final String chosen = FormatChoice.current(player, data);
-        final String current = chosen == null ? FormatBook.DEFAULT : chosen;
+    private void sendList(Player player, Settings settings) {
+        final String current = this.current(player);
         player.sendMessage(settings.header());
         for (final Map.Entry<String, Component> format : settings.descriptions().entrySet()) {
             final Entry entry = new Entry(format.getKey(), format.getValue());
