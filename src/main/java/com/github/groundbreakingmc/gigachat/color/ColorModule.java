@@ -5,12 +5,12 @@ import com.github.groundbreakingmc.gigachat.common.config.CommonMessages;
 import com.github.groundbreakingmc.gigachat.common.config.SharedConfigs;
 import com.github.groundbreakingmc.gigachat.common.config.Texts;
 import com.github.groundbreakingmc.gigachat.common.module.GigaModule;
+import com.github.groundbreakingmc.gigachat.common.placeholder.PlaceholderRegistry;
 import com.github.groundbreakingmc.gigachat.common.player.Look;
 import com.github.groundbreakingmc.gigachat.common.player.MessageStyles;
 import com.github.groundbreakingmc.gigachat.common.player.StylePart;
 import com.github.groundbreakingmc.gigachat.common.player.StyleTokens;
 import com.github.groundbreakingmc.gigachat.common.player.Visibility;
-import com.github.groundbreakingmc.gigachat.common.text.Integrations;
 import com.github.groundbreakingmc.gikymessage.ResolverFactory;
 import com.github.groundbreakingmc.gikymessage.Text;
 import com.github.groundbreakingmc.mylib.command.CommandBinding;
@@ -19,7 +19,6 @@ import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
 import org.bukkit.command.TabExecutor;
 import org.bukkit.entity.Player;
-import org.bukkit.plugin.Plugin;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -32,6 +31,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
 import java.util.Set;
+import java.util.function.Function;
 
 /**
  * {@code /chatcolor}: the look of a player's messages, which formats apply with
@@ -49,8 +49,7 @@ import java.util.Set;
  *
  * <p>A player setting their own look needs the permission of each value, listed in
  * {@link StyleTokens}; the console and players setting another's look do not. Parts a player did
- * not set come from {@code colors.group-styles} in preferences.yml, or from their channel's in chat. With
- * PlaceholderAPI the module also registers {@link LookExpansion}.
+ * not set come from {@code colors.group-styles} in preferences.yml, or from their channel's in chat.
  */
 public final class ColorModule implements GigaModule, TabExecutor {
 
@@ -64,13 +63,10 @@ public final class ColorModule implements GigaModule, TabExecutor {
     /** What {@code reset} can clear besides single decorations. */
     private static final List<String> PARTS = Arrays.stream(StylePart.values()).map(StylePart::key).toList();
 
-    private final Plugin plugin;
     private final Visibility visibility;
     private final MessageStyles styles;
-    private final Integrations integrations;
     private final CommandBinding command;
     private volatile Settings settings;
-    private @Nullable LookExpansion expansion;
 
     /**
      * Creates the module. It does nothing until {@link #load} is applied.
@@ -78,11 +74,10 @@ public final class ColorModule implements GigaModule, TabExecutor {
      * @param plugin the plugin that owns the module's listeners, commands and files, and holds the shared services
      */
     public ColorModule(@NotNull GigaChat plugin) {
-        this.plugin = plugin;
         this.visibility = plugin.visibility();
         this.styles = plugin.styles();
-        this.integrations = plugin.integrations();
         this.command = new CommandBinding(plugin);
+        this.addPlaceholders(plugin.placeholders());
     }
 
     @Override
@@ -97,10 +92,6 @@ public final class ColorModule implements GigaModule, TabExecutor {
             this.settings = loaded;
             this.styles.groups(loaded.groupStyles());
             this.command.bind(loaded.command(), configs.commandCooldown().guard(this));
-            if (this.expansion == null && this.integrations.hasPlaceholderApi()) {
-                final var expansion = new LookExpansion(this.plugin, this.styles);
-                if (expansion.register()) this.expansion = expansion;
-            }
         };
     }
 
@@ -108,10 +99,38 @@ public final class ColorModule implements GigaModule, TabExecutor {
     public void disable() {
         this.styles.groups(List.of());
         this.command.unbind();
-        if (this.expansion != null) {
-            this.expansion.unregister();
-            this.expansion = null;
+    }
+
+    /**
+     * Adds {@code color}, {@code style} and {@code shadow}, the parts a player set, empty when
+     * unset, and {@code look}, the look their messages get, group styles included. They are
+     * written as GikyMessage's {@code style:} reads them; with {@code _legacy}, such as
+     * {@code look_legacy}, as {@code &} codes, and with {@code _mm} as MiniMessage tags. For each
+     * part, {@code <part>_set} tells whether the player set it, and {@code <part>_source} where it
+     * comes from: {@code own}, {@code group} or {@code none}. {@code look_can_<values>}, such as
+     * {@code look_can_gold bold}, tells whether the player may set the values themselves.
+     */
+    private void addPlaceholders(PlaceholderRegistry placeholders) {
+        for (final StylePart part : StylePart.values()) {
+            this.addLook(placeholders, part.key(), player -> Look.NONE.with(part, this.styles.own(player).get(part)));
+            placeholders.add(this, part.key() + "_set", player -> this.styles.own(player).get(part) != null);
+            placeholders.add(this, part.key() + "_source", player -> {
+                if (this.styles.own(player).get(part) != null) return "own";
+                final MessageStyles.GroupStyle group = this.styles.group(player);
+                return group != null && group.look().get(part) != null ? "group" : "none";
+            });
         }
+        this.addLook(placeholders, "look", this.styles::applied);
+        placeholders.addWithArgument(this, "look_can_", (player, values) ->
+                StyleTokens.read(StyleTokens.split(values), null) instanceof StyleTokens.Reading.Valid valid
+                        ? valid.denied(player).isEmpty()
+                        : null);
+    }
+
+    private void addLook(PlaceholderRegistry placeholders, String name, Function<Player, Look> look) {
+        placeholders.add(this, name, player -> look.apply(player).style());
+        placeholders.add(this, name + "_legacy", player -> StyleTokens.legacy(look.apply(player)));
+        placeholders.add(this, name + "_mm", player -> StyleTokens.miniMessage(look.apply(player)));
     }
 
     @Override
