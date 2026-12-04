@@ -4,17 +4,19 @@ import com.github.groundbreakingmc.gigachat.common.text.Integrations;
 import com.github.groundbreakingmc.mylib.config.Config;
 import com.github.groundbreakingmc.mylib.config.SerializerRegistry;
 import com.github.groundbreakingmc.mylib.config.source.bukkit.BukkitYamlSource;
+import org.bukkit.Server;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.Plugin;
+import org.bukkit.plugin.PluginManager;
 
 import java.io.File;
 import java.io.IOException;
 import java.io.StringReader;
 import java.io.UncheckedIOException;
-import java.lang.reflect.Constructor;
 import java.lang.reflect.Proxy;
 import java.util.Set;
 import java.util.UUID;
+import java.util.function.Function;
 import java.util.logging.Logger;
 
 /**
@@ -68,16 +70,20 @@ public final class Stubs {
         }
     }
 
-    /** Integrations without Vault or PlaceholderAPI, as on a bare server. */
+    /** Integrations without Vault, LuckPerms or PlaceholderAPI, as on a bare server. */
     public static Integrations noIntegrations() {
-        try {
-            final Constructor<Integrations> constructor = Integrations.class.getDeclaredConstructor(
-                    net.milkbowl.vault.chat.Chat.class, boolean.class, boolean.class);
-            constructor.setAccessible(true);
-            return constructor.newInstance(null, false, false);
-        } catch (ReflectiveOperationException e) {
-            throw new IllegalStateException(e);
-        }
+        final PluginManager plugins = stub(PluginManager.class, method -> null);
+        final Server server = stub(Server.class, method -> method.equals("getPluginManager") ? plugins : null);
+        return Integrations.detect(stub(Plugin.class, method -> method.equals("getServer") ? server : null));
+    }
+
+    /** An object whose methods return what {@code answer} gives for their name, or a zero value. */
+    private static <T> T stub(Class<T> type, Function<String, Object> answer) {
+        return type.cast(Proxy.newProxyInstance(Stubs.class.getClassLoader(), new Class<?>[]{type},
+                (proxy, method, args) -> {
+                    final Object value = answer.apply(method.getName());
+                    return value != null ? value : zero(method.getReturnType());
+                }));
     }
 
     private static Object zero(Class<?> type) {

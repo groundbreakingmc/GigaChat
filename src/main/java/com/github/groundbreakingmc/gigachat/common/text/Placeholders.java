@@ -3,6 +3,7 @@ package com.github.groundbreakingmc.gigachat.common.text;
 import com.github.groundbreakingmc.gikymessage.ResolverFactory;
 import com.github.groundbreakingmc.gikymessage.Text;
 import com.github.groundbreakingmc.gikymessage.ValueResolver;
+import com.github.groundbreakingmc.mylib.vault.utils.PlayerMeta;
 import me.clip.placeholderapi.expansion.Relational;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.minimessage.MiniMessage;
@@ -110,7 +111,7 @@ public final class Placeholders<C> {
             final ValueResolver<C> resolver = this.resolver(key, scope, name);
             if (resolver == null) {
                 warn.accept("unknown placeholder {" + key + "}; write \\{ to show a brace as text");
-            } else if ((name.equals("prefix") || name.equals("suffix")) && !this.integrations.hasPrefixes()
+            } else if ((name.equals("prefix") || name.equals("suffix")) && !this.integrations.meta().available()
                     && !this.prefixWarned) {
                 // Once per kind of message: the same reason holds for every template.
                 this.prefixWarned = true;
@@ -172,7 +173,8 @@ public final class Placeholders<C> {
                 final Function<String, Component> parser = this.miniMessagePrefixes ? MINI_MESSAGE : LEGACY_COLORS;
                 yield (context, value) -> {
                     final Player target = player.apply(context);
-                    value.component(target == null ? "" : this.integrations.prefixOrSuffix(target, prefix), parser);
+                    final PlayerMeta meta = this.integrations.meta();
+                    value.component(target == null ? "" : prefix ? meta.prefix(target) : meta.suffix(target), parser);
                 };
             }
             default -> this.papi(player, name);
