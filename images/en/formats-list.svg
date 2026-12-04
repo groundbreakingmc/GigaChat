@@ -204,38 +204,38 @@
 <use href="#g65" x="47.460" y="36.90" fill="#555555"/>
 <use href="#g64" x="51.525" y="37.52" fill="#151515"/>
 <use href="#g64" x="50.905" y="36.90" fill="#555555"/>
-<rect x="22.751" y="10.800" width="48.527" height="10.700" fill="#100010" fill-opacity="0.94"/>
-<rect x="23.351" y="10.200" width="47.327" height="11.900" fill="#100010" fill-opacity="0.94"/>
-<rect x="23.351" y="10.800" width="47.327" height="0.600" fill="#5000ff" fill-opacity="0.6"/>
-<rect x="23.351" y="20.900" width="47.327" height="0.600" fill="#28007f" fill-opacity="0.6"/>
-<rect x="23.351" y="11.400" width="0.600" height="9.500" fill="url(#tipb)"/>
-<rect x="70.078" y="11.400" width="0.600" height="9.500" fill="url(#tipb)"/>
-<use href="#g43" x="25.771" y="19.02" fill="#2a2a2a"/>
-<use href="#g43" x="25.151" y="18.40" fill="#aaaaaa"/>
-<use href="#g6c" x="30.088" y="19.02" fill="#2a2a2a"/>
-<use href="#g6c" x="29.468" y="18.40" fill="#aaaaaa"/>
-<use href="#g69" x="31.519" y="19.02" fill="#2a2a2a"/>
-<use href="#g69" x="30.899" y="18.40" fill="#aaaaaa"/>
-<use href="#g63" x="32.951" y="19.02" fill="#2a2a2a"/>
-<use href="#g63" x="32.331" y="18.40" fill="#aaaaaa"/>
-<use href="#g6b" x="36.327" y="19.02" fill="#2a2a2a"/>
-<use href="#g6b" x="35.707" y="18.40" fill="#aaaaaa"/>
-<use href="#g74" x="41.233" y="19.02" fill="#2a2a2a"/>
-<use href="#g74" x="40.613" y="18.40" fill="#aaaaaa"/>
-<use href="#g6f" x="43.167" y="19.02" fill="#2a2a2a"/>
-<use href="#g6f" x="42.547" y="18.40" fill="#aaaaaa"/>
-<use href="#g63" x="48.373" y="19.02" fill="#2a2a2a"/>
-<use href="#g63" x="47.753" y="18.40" fill="#aaaaaa"/>
-<use href="#g68" x="51.750" y="19.02" fill="#2a2a2a"/>
-<use href="#g68" x="51.130" y="18.40" fill="#aaaaaa"/>
-<use href="#g6f" x="55.244" y="19.02" fill="#2a2a2a"/>
-<use href="#g6f" x="54.624" y="18.40" fill="#aaaaaa"/>
-<use href="#g6f" x="58.788" y="19.02" fill="#2a2a2a"/>
-<use href="#g6f" x="58.168" y="18.40" fill="#aaaaaa"/>
-<use href="#g73" x="62.332" y="19.02" fill="#2a2a2a"/>
-<use href="#g73" x="61.712" y="18.40" fill="#aaaaaa"/>
-<use href="#g65" x="65.452" y="19.02" fill="#2a2a2a"/>
-<use href="#g65" x="64.832" y="18.40" fill="#aaaaaa"/>
+<rect x="18.751" y="13.800" width="48.527" height="10.700" fill="#100010" fill-opacity="0.94"/>
+<rect x="19.351" y="13.200" width="47.327" height="11.900" fill="#100010" fill-opacity="0.94"/>
+<rect x="19.351" y="13.800" width="47.327" height="0.600" fill="#5000ff" fill-opacity="0.6"/>
+<rect x="19.351" y="23.900" width="47.327" height="0.600" fill="#28007f" fill-opacity="0.6"/>
+<rect x="19.351" y="14.400" width="0.600" height="9.500" fill="url(#tipb)"/>
+<rect x="66.078" y="14.400" width="0.600" height="9.500" fill="url(#tipb)"/>
+<use href="#g43" x="21.771" y="22.02" fill="#2a2a2a"/>
+<use href="#g43" x="21.151" y="21.40" fill="#aaaaaa"/>
+<use href="#g6c" x="26.088" y="22.02" fill="#2a2a2a"/>
+<use href="#g6c" x="25.468" y="21.40" fill="#aaaaaa"/>
+<use href="#g69" x="27.519" y="22.02" fill="#2a2a2a"/>
+<use href="#g69" x="26.899" y="21.40" fill="#aaaaaa"/>
+<use href="#g63" x="28.951" y="22.02" fill="#2a2a2a"/>
+<use href="#g63" x="28.331" y="21.40" fill="#aaaaaa"/>
+<use href="#g6b" x="32.327" y="22.02" fill="#2a2a2a"/>
+<use href="#g6b" x="31.707" y="21.40" fill="#aaaaaa"/>
+<use href="#g74" x="37.233" y="22.02" fill="#2a2a2a"/>
+<use href="#g74" x="36.613" y="21.40" fill="#aaaaaa"/>
+<use href="#g6f" x="39.167" y="22.02" fill="#2a2a2a"/>
+<use href="#g6f" x="38.547" y="21.40" fill="#aaaaaa"/>
+<use href="#g63" x="44.373" y="22.02" fill="#2a2a2a"/>
+<use href="#g63" x="43.753" y="21.40" fill="#aaaaaa"/>
+<use href="#g68" x="47.750" y="22.02" fill="#2a2a2a"/>
+<use href="#g68" x="47.130" y="21.40" fill="#aaaaaa"/>
+<use href="#g6f" x="51.244" y="22.02" fill="#2a2a2a"/>
+<use href="#g6f" x="50.624" y="21.40" fill="#aaaaaa"/>
+<use href="#g6f" x="54.788" y="22.02" fill="#2a2a2a"/>
+<use href="#g6f" x="54.168" y="21.40" fill="#aaaaaa"/>
+<use href="#g73" x="58.332" y="22.02" fill="#2a2a2a"/>
+<use href="#g73" x="57.712" y="21.40" fill="#aaaaaa"/>
+<use href="#g65" x="61.452" y="22.02" fill="#2a2a2a"/>
+<use href="#g65" x="60.832" y="21.40" fill="#aaaaaa"/>
 </g>
 <path transform="translate(47.3 75.3) scale(1.15)" d="M0 0 L0 15 L4 11 L7 17 L9.5 16 L6.6 10 L12 10 Z" fill="#ffffff" stroke="#000000" stroke-width="1.1" stroke-linejoin="round"/>
 <g transform="translate(14 129)" fill="none" stroke="#aab1bb" stroke-width="1.4"><rect x="1" y="0.5" width="9" height="13" rx="4.5"/><line x1="5.5" y1="0.5" x2="5.5" y2="5"/></g>

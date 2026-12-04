@@ -37,7 +37,7 @@ def images(ru):
         lines=[L + ' &c[%s] &fSteve' % t('Админ', 'Admin') + T + t('Кто со мной на дракона?', 'Who is up for the dragon?'),
                G + ' &6[VIP] &fAlex&7: ' + A + t('Продам алмазы, недорого', 'Selling diamonds, cheap') + '</>',
                '&d[%s] &6[VIP] &fAlex &8→ &7%s&8: &f' % (t('ЛС', 'PM'), t('мне', 'me')) + t('я с тобой ', 'count me in ') + '❤'],
-        tooltip=card(ru, 'Steve', '12.4k', 30), hover=(0, 'Steve'),
+        tooltip=['&7' + t('Нажмите, чтобы написать &fSteve', 'Click to write &fSteve')], hover=(0, 'Steve'),
         caption=(t('Клик по нику — ', 'Click a name: '), '/msg Steve'))
     I['channels-two'] = dict(
         lines=[L + ' &fSteve' + T + t('есть кто рядом?', 'anyone near?'),

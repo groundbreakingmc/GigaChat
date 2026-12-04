@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="426" height="262" viewBox="0 0 426 262">
+<svg xmlns="http://www.w3.org/2000/svg" width="426" height="146" viewBox="0 0 426 146">
 <defs><linearGradient id="tipb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5000ff" stop-opacity="0.6"/><stop offset="1" stop-color="#28007f" stop-opacity="0.6"/></linearGradient>
 <path id="g25c9" d="M1.843 -2.797Q2.206 -3.01 2.572 -3.01Q2.941 -3.01 3.303 -2.797Q4.035 -2.376 4.035 -1.532Q4.035 -0.688 3.303 -0.268Q2.941 -0.055 2.572 -0.055Q2.206 -0.055 1.843 -0.268Q1.112 -0.688 1.112 -1.532Q1.112 -2.376 1.843 -2.797ZM1.619 0.124Q2.094 0.4 2.572 0.4Q3.053 0.4 3.528 0.124Q4.487 -0.429 4.487 -1.532Q4.487 -2.635 3.528 -3.188Q3.053 -3.465 2.572 -3.465Q2.094 -3.465 1.619 -3.188Q0.66 -2.635 0.66 -1.532Q0.66 -0.429 1.619 0.124ZM1.449 -3.479Q2.01 -3.805 2.572 -3.805Q3.136 -3.805 3.698 -3.479Q4.824 -2.828 4.824 -1.532Q4.824 -0.236 3.698 0.415Q3.136 0.74 2.572 0.74Q2.01 0.74 1.449 0.415Q0.323 -0.236 0.323 -1.532Q0.323 -2.828 1.449 -3.479Z"/>
 <path id="g5b" d="M0.652 0.805H1.801V0.364H1.149V-4.121H1.801V-4.563H0.652Z"/>
@@ -34,25 +34,16 @@
 <path id="g4d" d="M0.519 0H1.042V-2.456C1.042 -2.788 1.03 -3.296 1.022 -3.706C1.192 -3.2 1.359 -2.698 1.454 -2.456L2.43 0H2.906L3.867 -2.456C3.965 -2.707 4.144 -3.224 4.3 -3.714C4.288 -3.267 4.28 -2.773 4.28 -2.456V0H4.819V-4.3H4.037L2.993 -1.587C2.909 -1.371 2.776 -0.947 2.675 -0.609C2.574 -0.958 2.439 -1.379 2.358 -1.587L1.299 -4.3H0.519Z"/>
 <path id="g2192" d="M3.174 0 5.056 -1.882 3.174 -3.763 2.84 -3.428 3.449 -2.822C3.703 -2.568 4.075 -2.263 4.363 -2.04C4.144 -2.084 3.922 -2.121 3.7 -2.121H0.739V-1.642H3.7C3.922 -1.642 4.144 -1.68 4.363 -1.723C4.075 -1.501 3.703 -1.195 3.449 -0.941L2.84 -0.335Z"/>
 <path id="g2764" d="M3.024 0.069 5.177 -2.089C5.688 -2.603 5.7 -3.46 5.169 -3.974C4.641 -4.485 3.827 -4.473 3.307 -3.965L3.024 -3.688L2.736 -3.965C2.216 -4.464 1.391 -4.485 0.863 -3.962C0.355 -3.46 0.346 -2.609 0.866 -2.089Z"/>
-<path id="g4e" d="M0.519 0H1.071V-2.453C1.071 -2.661 1.05 -3.091 1.027 -3.642C1.362 -3.045 1.527 -2.756 1.723 -2.447L3.281 0H3.933V-4.3H3.385V-1.662C3.385 -1.431 3.388 -1.065 3.423 -0.649C3.226 -1.039 3.03 -1.368 2.915 -1.55L1.166 -4.3H0.519Z"/>
-<path id="g42" d="M0.519 0H2.092C3.105 0 3.532 -0.496 3.532 -1.146C3.532 -1.821 3.062 -2.19 2.661 -2.216V-2.257C3.036 -2.358 3.365 -2.609 3.365 -3.16C3.365 -3.789 2.941 -4.3 2.043 -4.3H0.519ZM1.068 -0.485V-1.951H2.107C2.658 -1.951 3.004 -1.581 3.004 -1.151C3.004 -0.779 2.747 -0.485 2.078 -0.485ZM1.068 -2.413V-3.815H2.032C2.589 -3.815 2.84 -3.521 2.84 -3.149C2.84 -2.704 2.476 -2.413 2.014 -2.413Z"/>
-<path id="g31" d="M1.884 -4.3H1.212L0.277 -3.61V-3.022L1.316 -3.792H1.345V0H1.884Z"/>
-<path id="g32" d="M0.444 0H3.183V-0.482H1.201V-0.517L2.141 -1.518C2.9 -2.326 3.111 -2.693 3.111 -3.157C3.111 -3.83 2.566 -4.358 1.798 -4.358C1.033 -4.358 0.456 -3.841 0.456 -3.079H0.981C0.981 -3.564 1.293 -3.882 1.783 -3.882C2.242 -3.882 2.592 -3.602 2.592 -3.151C2.592 -2.756 2.349 -2.462 1.873 -1.945L0.444 -0.395Z"/>
-<path id="g2e" d="M0.851 0.038C1.068 0.038 1.241 -0.136 1.241 -0.352C1.241 -0.569 1.068 -0.742 0.851 -0.742C0.635 -0.742 0.462 -0.569 0.462 -0.352C0.462 -0.136 0.635 0.038 0.851 0.038Z"/>
-<path id="g34" d="M0.346 -0.874H2.369V0H2.895V-0.874H3.478V-1.356H2.895V-4.3H2.228L0.346 -1.322ZM2.372 -1.356H0.932V-1.391L2.338 -3.613H2.372Z"/>
-<path id="g6b" d="M0.456 0H0.975V-1.189L1.316 -1.509L2.496 0H3.163L1.711 -1.841L3.062 -3.226H2.418L1.039 -1.804H0.975V-4.3H0.456Z"/>
-<path id="g4c" d="M0.519 0H3.059V-0.485H1.068V-4.3H0.519Z"/>
-<path id="g33" d="M1.833 0.058C2.675 0.058 3.299 -0.465 3.299 -1.169C3.299 -1.711 2.978 -2.11 2.43 -2.199V-2.234C2.869 -2.364 3.143 -2.719 3.143 -3.203C3.143 -3.815 2.652 -4.358 1.85 -4.358C1.094 -4.358 0.476 -3.893 0.453 -3.218H0.981C0.999 -3.636 1.4 -3.882 1.838 -3.882C2.306 -3.882 2.606 -3.602 2.606 -3.174C2.606 -2.73 2.26 -2.441 1.758 -2.441H1.408V-1.965H1.758C2.395 -1.965 2.756 -1.639 2.756 -1.175C2.756 -0.727 2.364 -0.424 1.824 -0.424C1.333 -0.424 0.947 -0.675 0.915 -1.085H0.361C0.39 -0.404 0.99 0.058 1.833 0.058Z"/>
-<path id="g30" d="M1.864 0.058C2.825 0.058 3.377 -0.747 3.377 -2.147C3.377 -3.541 2.817 -4.358 1.864 -4.358C0.912 -4.358 0.352 -3.541 0.352 -2.147C0.352 -0.745 0.906 0.058 1.864 0.058ZM1.864 -0.421C1.235 -0.421 0.88 -1.056 0.88 -2.147C0.88 -3.241 1.235 -3.882 1.864 -3.882C2.493 -3.882 2.848 -3.244 2.848 -2.147C2.848 -1.056 2.493 -0.421 1.864 -0.421Z"/>
 <path id="g43" d="M2.26 0.058C3.14 0.058 3.844 -0.479 3.994 -1.353H3.446C3.325 -0.768 2.822 -0.45 2.26 -0.45C1.489 -0.45 0.886 -1.048 0.886 -2.147C0.886 -3.25 1.486 -3.85 2.26 -3.85C2.82 -3.85 3.325 -3.535 3.446 -2.947H3.994C3.841 -3.832 3.131 -4.358 2.26 -4.358C1.157 -4.358 0.352 -3.512 0.352 -2.147C0.352 -0.785 1.157 0.058 2.26 0.058Z"/>
+<path id="g6b" d="M0.456 0H0.975V-1.189L1.316 -1.509L2.496 0H3.163L1.711 -1.841L3.062 -3.226H2.418L1.039 -1.804H0.975V-4.3H0.456Z"/>
 <path id="g77" d="M1.18 0H1.697L2.115 -1.46C2.219 -1.821 2.32 -2.225 2.418 -2.635C2.517 -2.222 2.615 -1.83 2.721 -1.46L3.14 0H3.656L4.635 -3.226H4.084L3.691 -1.818C3.593 -1.466 3.486 -1.059 3.379 -0.566C3.278 -1.065 3.174 -1.475 3.082 -1.818L2.701 -3.226H2.147L1.76 -1.818C1.662 -1.46 1.558 -1.048 1.454 -0.557C1.348 -1.071 1.238 -1.48 1.146 -1.818L0.753 -3.226H0.202Z"/>
 </defs>
-<rect x="0.5" y="0.5" width="425" height="261" rx="7" fill="#1d1f24" stroke="#3a3f47"/>
+<rect x="0.5" y="0.5" width="425" height="145" rx="7" fill="#1d1f24" stroke="#3a3f47"/>
 <g transform="scale(3)">
-<rect x="3.300" y="47.400" width="135.461" height="9.500" fill="rgba(0,0,0,0.38)"/>
-<use href="#g25c9" x="5.120" y="54.92" fill="#2a2e1e"/>
-<use href="#g25c9" x="4.500" y="54.30" fill="#a8b878"/>
-<g transform="translate(11.3333 48.0000)" shape-rendering="crispEdges">
+<rect x="3.300" y="8.800" width="135.461" height="9.500" fill="rgba(0,0,0,0.38)"/>
+<use href="#g25c9" x="5.120" y="16.32" fill="#2a2e1e"/>
+<use href="#g25c9" x="4.500" y="15.70" fill="#a8b878"/>
+<g transform="translate(11.3333 9.6667)" shape-rendering="crispEdges">
 <rect x="0" y="0" width="2" height="1" fill="#332411"/>
 <rect x="2" y="0" width="4" height="1" fill="#3f2a15"/>
 <rect x="6" y="0" width="1" height="1" fill="#332411"/>
@@ -105,76 +96,76 @@
 <rect x="6" y="7" width="1" height="1" fill="#815339"/>
 <rect x="7" y="7" width="1" height="1" fill="#8f5e3e"/>
 </g>
-<use href="#g5b" x="22.591" y="54.92" fill="#3f1515"/>
-<use href="#g5b" x="21.971" y="54.30" fill="#ff5555"/>
-<use href="#g41" x="24.747" y="54.92" fill="#3f1515"/>
-<use href="#g41" x="24.127" y="54.30" fill="#ff5555"/>
-<use href="#g64" x="28.825" y="54.92" fill="#3f1515"/>
-<use href="#g64" x="28.205" y="54.30" fill="#ff5555"/>
-<use href="#g6d" x="32.444" y="54.92" fill="#3f1515"/>
-<use href="#g6d" x="31.824" y="54.30" fill="#ff5555"/>
-<use href="#g69" x="37.621" y="54.92" fill="#3f1515"/>
-<use href="#g69" x="37.001" y="54.30" fill="#ff5555"/>
-<use href="#g6e" x="39.053" y="54.92" fill="#3f1515"/>
-<use href="#g6e" x="38.433" y="54.30" fill="#ff5555"/>
-<use href="#g5d" x="42.544" y="54.92" fill="#3f1515"/>
-<use href="#g5d" x="41.924" y="54.30" fill="#ff5555"/>
-<use href="#g53" x="46.363" y="54.92" fill="#3f3f3f"/>
-<use href="#g53" x="45.743" y="54.30" fill="#ffffff"/>
-<use href="#g74" x="50.155" y="54.92" fill="#3f3f3f"/>
-<use href="#g74" x="49.535" y="54.30" fill="#ffffff"/>
-<use href="#g65" x="52.088" y="54.92" fill="#3f3f3f"/>
-<use href="#g65" x="51.468" y="54.30" fill="#ffffff"/>
-<use href="#g76" x="55.534" y="54.92" fill="#3f3f3f"/>
-<use href="#g76" x="54.914" y="54.30" fill="#ffffff"/>
-<use href="#g65" x="58.856" y="54.92" fill="#3f3f3f"/>
-<use href="#g65" x="58.236" y="54.30" fill="#ffffff"/>
-<use href="#g3a" x="62.301" y="54.92" fill="#2a2a2a"/>
-<use href="#g3a" x="61.681" y="54.30" fill="#aaaaaa"/>
-<use href="#g57" x="65.666" y="54.92" fill="#303030"/>
-<use href="#g57" x="65.046" y="54.30" fill="#c0c0c0"/>
-<use href="#g68" x="71.490" y="54.92" fill="#303030"/>
-<use href="#g68" x="70.870" y="54.30" fill="#c0c0c0"/>
-<use href="#g6f" x="74.985" y="54.92" fill="#303030"/>
-<use href="#g6f" x="74.365" y="54.30" fill="#c0c0c0"/>
-<use href="#g69" x="80.191" y="54.92" fill="#303030"/>
-<use href="#g69" x="79.571" y="54.30" fill="#c0c0c0"/>
-<use href="#g73" x="81.623" y="54.92" fill="#303030"/>
-<use href="#g73" x="81.003" y="54.30" fill="#c0c0c0"/>
-<use href="#g75" x="86.404" y="54.92" fill="#303030"/>
-<use href="#g75" x="85.784" y="54.30" fill="#c0c0c0"/>
-<use href="#g70" x="89.899" y="54.92" fill="#303030"/>
-<use href="#g70" x="89.279" y="54.30" fill="#c0c0c0"/>
-<use href="#g66" x="95.181" y="54.92" fill="#303030"/>
-<use href="#g66" x="94.561" y="54.30" fill="#c0c0c0"/>
-<use href="#g6f" x="97.368" y="54.92" fill="#303030"/>
-<use href="#g6f" x="96.748" y="54.30" fill="#c0c0c0"/>
-<use href="#g72" x="100.912" y="54.92" fill="#303030"/>
-<use href="#g72" x="100.292" y="54.30" fill="#c0c0c0"/>
-<use href="#g74" x="104.799" y="54.92" fill="#303030"/>
-<use href="#g74" x="104.179" y="54.30" fill="#c0c0c0"/>
-<use href="#g68" x="106.733" y="54.92" fill="#303030"/>
-<use href="#g68" x="106.113" y="54.30" fill="#c0c0c0"/>
-<use href="#g65" x="110.228" y="54.92" fill="#303030"/>
-<use href="#g65" x="109.608" y="54.30" fill="#c0c0c0"/>
-<use href="#g64" x="115.336" y="54.92" fill="#303030"/>
-<use href="#g64" x="114.716" y="54.30" fill="#c0c0c0"/>
-<use href="#g72" x="118.955" y="54.92" fill="#303030"/>
-<use href="#g72" x="118.335" y="54.30" fill="#c0c0c0"/>
-<use href="#g61" x="121.180" y="54.92" fill="#303030"/>
-<use href="#g61" x="120.560" y="54.30" fill="#c0c0c0"/>
-<use href="#g67" x="124.498" y="54.92" fill="#303030"/>
-<use href="#g67" x="123.878" y="54.30" fill="#c0c0c0"/>
-<use href="#g6f" x="128.123" y="54.92" fill="#303030"/>
-<use href="#g6f" x="127.503" y="54.30" fill="#c0c0c0"/>
-<use href="#g6e" x="131.667" y="54.92" fill="#303030"/>
-<use href="#g6e" x="131.047" y="54.30" fill="#c0c0c0"/>
-<use href="#g3f" x="135.159" y="54.92" fill="#303030"/>
-<use href="#g3f" x="134.539" y="54.30" fill="#c0c0c0"/>
-<rect x="3.300" y="56.900" width="135.461" height="9.500" fill="rgba(0,0,0,0.38)"/>
-<use href="#g25c9" x="5.120" y="64.42" fill="#392220"/>
-<use href="#g25c9" x="4.500" y="63.80" fill="#e58b80"/>
-<g transform="translate(11.3333 57.6667)" shape-rendering="crispEdges">
+<use href="#g5b" x="22.591" y="16.32" fill="#3f1515"/>
+<use href="#g5b" x="21.971" y="15.70" fill="#ff5555"/>
+<use href="#g41" x="24.747" y="16.32" fill="#3f1515"/>
+<use href="#g41" x="24.127" y="15.70" fill="#ff5555"/>
+<use href="#g64" x="28.825" y="16.32" fill="#3f1515"/>
+<use href="#g64" x="28.205" y="15.70" fill="#ff5555"/>
+<use href="#g6d" x="32.444" y="16.32" fill="#3f1515"/>
+<use href="#g6d" x="31.824" y="15.70" fill="#ff5555"/>
+<use href="#g69" x="37.621" y="16.32" fill="#3f1515"/>
+<use href="#g69" x="37.001" y="15.70" fill="#ff5555"/>
+<use href="#g6e" x="39.053" y="16.32" fill="#3f1515"/>
+<use href="#g6e" x="38.433" y="15.70" fill="#ff5555"/>
+<use href="#g5d" x="42.544" y="16.32" fill="#3f1515"/>
+<use href="#g5d" x="41.924" y="15.70" fill="#ff5555"/>
+<use href="#g53" x="46.363" y="16.32" fill="#3f3f3f"/>
+<use href="#g53" x="45.743" y="15.70" fill="#ffffff"/>
+<use href="#g74" x="50.155" y="16.32" fill="#3f3f3f"/>
+<use href="#g74" x="49.535" y="15.70" fill="#ffffff"/>
+<use href="#g65" x="52.088" y="16.32" fill="#3f3f3f"/>
+<use href="#g65" x="51.468" y="15.70" fill="#ffffff"/>
+<use href="#g76" x="55.534" y="16.32" fill="#3f3f3f"/>
+<use href="#g76" x="54.914" y="15.70" fill="#ffffff"/>
+<use href="#g65" x="58.856" y="16.32" fill="#3f3f3f"/>
+<use href="#g65" x="58.236" y="15.70" fill="#ffffff"/>
+<use href="#g3a" x="62.301" y="16.32" fill="#2a2a2a"/>
+<use href="#g3a" x="61.681" y="15.70" fill="#aaaaaa"/>
+<use href="#g57" x="65.666" y="16.32" fill="#303030"/>
+<use href="#g57" x="65.046" y="15.70" fill="#c0c0c0"/>
+<use href="#g68" x="71.490" y="16.32" fill="#303030"/>
+<use href="#g68" x="70.870" y="15.70" fill="#c0c0c0"/>
+<use href="#g6f" x="74.985" y="16.32" fill="#303030"/>
+<use href="#g6f" x="74.365" y="15.70" fill="#c0c0c0"/>
+<use href="#g69" x="80.191" y="16.32" fill="#303030"/>
+<use href="#g69" x="79.571" y="15.70" fill="#c0c0c0"/>
+<use href="#g73" x="81.623" y="16.32" fill="#303030"/>
+<use href="#g73" x="81.003" y="15.70" fill="#c0c0c0"/>
+<use href="#g75" x="86.404" y="16.32" fill="#303030"/>
+<use href="#g75" x="85.784" y="15.70" fill="#c0c0c0"/>
+<use href="#g70" x="89.899" y="16.32" fill="#303030"/>
+<use href="#g70" x="89.279" y="15.70" fill="#c0c0c0"/>
+<use href="#g66" x="95.181" y="16.32" fill="#303030"/>
+<use href="#g66" x="94.561" y="15.70" fill="#c0c0c0"/>
+<use href="#g6f" x="97.368" y="16.32" fill="#303030"/>
+<use href="#g6f" x="96.748" y="15.70" fill="#c0c0c0"/>
+<use href="#g72" x="100.912" y="16.32" fill="#303030"/>
+<use href="#g72" x="100.292" y="15.70" fill="#c0c0c0"/>
+<use href="#g74" x="104.799" y="16.32" fill="#303030"/>
+<use href="#g74" x="104.179" y="15.70" fill="#c0c0c0"/>
+<use href="#g68" x="106.733" y="16.32" fill="#303030"/>
+<use href="#g68" x="106.113" y="15.70" fill="#c0c0c0"/>
+<use href="#g65" x="110.228" y="16.32" fill="#303030"/>
+<use href="#g65" x="109.608" y="15.70" fill="#c0c0c0"/>
+<use href="#g64" x="115.336" y="16.32" fill="#303030"/>
+<use href="#g64" x="114.716" y="15.70" fill="#c0c0c0"/>
+<use href="#g72" x="118.955" y="16.32" fill="#303030"/>
+<use href="#g72" x="118.335" y="15.70" fill="#c0c0c0"/>
+<use href="#g61" x="121.180" y="16.32" fill="#303030"/>
+<use href="#g61" x="120.560" y="15.70" fill="#c0c0c0"/>
+<use href="#g67" x="124.498" y="16.32" fill="#303030"/>
+<use href="#g67" x="123.878" y="15.70" fill="#c0c0c0"/>
+<use href="#g6f" x="128.123" y="16.32" fill="#303030"/>
+<use href="#g6f" x="127.503" y="15.70" fill="#c0c0c0"/>
+<use href="#g6e" x="131.667" y="16.32" fill="#303030"/>
+<use href="#g6e" x="131.047" y="15.70" fill="#c0c0c0"/>
+<use href="#g3f" x="135.159" y="16.32" fill="#303030"/>
+<use href="#g3f" x="134.539" y="15.70" fill="#c0c0c0"/>
+<rect x="3.300" y="18.300" width="135.461" height="9.500" fill="rgba(0,0,0,0.38)"/>
+<use href="#g25c9" x="5.120" y="25.82" fill="#392220"/>
+<use href="#g25c9" x="4.500" y="25.20" fill="#e58b80"/>
+<g transform="translate(11.3333 19.0000)" shape-rendering="crispEdges">
 <rect x="0" y="0" width="1" height="1" fill="#e59947"/>
 <rect x="1" y="0" width="1" height="1" fill="#e58d3f"/>
 <rect x="2" y="0" width="1" height="1" fill="#e59947"/>
@@ -229,78 +220,78 @@
 <rect x="5" y="7" width="2" height="1" fill="#f2ddc2"/>
 <rect x="7" y="7" width="1" height="1" fill="#f2daba"/>
 </g>
-<use href="#g5b" x="22.591" y="64.42" fill="#3f2a00"/>
-<use href="#g5b" x="21.971" y="63.80" fill="#ffaa00"/>
-<use href="#g56" x="24.747" y="64.42" fill="#3f2a00"/>
-<use href="#g56" x="24.127" y="63.80" fill="#ffaa00"/>
-<use href="#g49" x="28.825" y="64.42" fill="#3f2a00"/>
-<use href="#g49" x="28.205" y="63.80" fill="#ffaa00"/>
-<use href="#g50" x="30.412" y="64.42" fill="#3f2a00"/>
-<use href="#g50" x="29.792" y="63.80" fill="#ffaa00"/>
-<use href="#g5d" x="34.187" y="64.42" fill="#3f2a00"/>
-<use href="#g5d" x="33.567" y="63.80" fill="#ffaa00"/>
-<use href="#g41" x="38.005" y="64.42" fill="#3f3f3f"/>
-<use href="#g41" x="37.385" y="63.80" fill="#ffffff"/>
-<use href="#g6c" x="42.083" y="64.42" fill="#3f3f3f"/>
-<use href="#g6c" x="41.463" y="63.80" fill="#ffffff"/>
-<use href="#g65" x="43.514" y="64.42" fill="#3f3f3f"/>
-<use href="#g65" x="42.894" y="63.80" fill="#ffffff"/>
-<use href="#g78" x="46.960" y="64.42" fill="#3f3f3f"/>
-<use href="#g78" x="46.340" y="63.80" fill="#ffffff"/>
-<use href="#g3a" x="50.186" y="64.42" fill="#2a2a2a"/>
-<use href="#g3a" x="49.566" y="63.80" fill="#aaaaaa"/>
-<use href="#g53" x="53.551" y="64.42" fill="#8a2a00"/>
-<use href="#g53" x="52.931" y="63.80" fill="#ffaa00"/>
-<use href="#g65" x="57.343" y="64.42" fill="#8a2a00"/>
-<use href="#g65" x="56.723" y="63.80" fill="#ffae04"/>
-<use href="#g6c" x="60.789" y="64.42" fill="#8a2a00"/>
-<use href="#g6c" x="60.169" y="63.80" fill="#ffb208"/>
-<use href="#g6c" x="62.221" y="64.42" fill="#8a2a00"/>
-<use href="#g6c" x="61.601" y="63.80" fill="#ffb60c"/>
-<use href="#g69" x="63.652" y="64.42" fill="#8a2a00"/>
-<use href="#g69" x="63.032" y="63.80" fill="#ffb90f"/>
-<use href="#g6e" x="65.083" y="64.42" fill="#8a2a00"/>
-<use href="#g6e" x="64.463" y="63.80" fill="#ffbd13"/>
-<use href="#g67" x="68.575" y="64.42" fill="#8a2a00"/>
-<use href="#g67" x="67.955" y="63.80" fill="#ffc117"/>
-<use href="#g64" x="73.862" y="64.42" fill="#8a2a00"/>
-<use href="#g64" x="73.242" y="63.80" fill="#ffc91f"/>
-<use href="#g69" x="77.481" y="64.42" fill="#8a2a00"/>
-<use href="#g69" x="76.861" y="63.80" fill="#ffcd23"/>
-<use href="#g61" x="78.913" y="64.42" fill="#8a2a00"/>
-<use href="#g61" x="78.293" y="63.80" fill="#ffd127"/>
-<use href="#g6d" x="82.231" y="64.42" fill="#8a2a00"/>
-<use href="#g6d" x="81.611" y="63.80" fill="#ffd42a"/>
-<use href="#g6f" x="87.409" y="64.42" fill="#8a2a00"/>
-<use href="#g6f" x="86.789" y="63.80" fill="#ffd82e"/>
-<use href="#g6e" x="90.953" y="64.42" fill="#8a2a00"/>
-<use href="#g6e" x="90.333" y="63.80" fill="#ffdc32"/>
-<use href="#g64" x="94.445" y="64.42" fill="#8a2a00"/>
-<use href="#g64" x="93.825" y="63.80" fill="#ffe036"/>
-<use href="#g73" x="98.064" y="64.42" fill="#8a2a00"/>
-<use href="#g73" x="97.444" y="63.80" fill="#ffe43a"/>
-<use href="#g2c" x="101.183" y="64.42" fill="#8a2a00"/>
-<use href="#g2c" x="100.563" y="63.80" fill="#ffe83e"/>
-<use href="#g63" x="104.548" y="64.42" fill="#8a2a00"/>
-<use href="#g63" x="103.928" y="63.80" fill="#fff046"/>
-<use href="#g68" x="107.925" y="64.42" fill="#8a2a00"/>
-<use href="#g68" x="107.305" y="63.80" fill="#fff349"/>
-<use href="#g65" x="111.420" y="64.42" fill="#8a2a00"/>
-<use href="#g65" x="110.800" y="63.80" fill="#fff74d"/>
-<use href="#g61" x="114.865" y="64.42" fill="#8a2a00"/>
-<use href="#g61" x="114.245" y="63.80" fill="#fffb51"/>
-<use href="#g70" x="118.184" y="64.42" fill="#8a2a00"/>
-<use href="#g70" x="117.564" y="63.80" fill="#ffff55"/>
-<rect x="3.300" y="66.400" width="135.461" height="9.500" fill="rgba(0,0,0,0.38)"/>
-<use href="#g5b" x="5.120" y="73.92" fill="#3f153f"/>
-<use href="#g5b" x="4.500" y="73.30" fill="#ff55ff"/>
-<use href="#g50" x="7.276" y="73.92" fill="#3f153f"/>
-<use href="#g50" x="6.656" y="73.30" fill="#ff55ff"/>
-<use href="#g4d" x="11.051" y="73.92" fill="#3f153f"/>
-<use href="#g4d" x="10.431" y="73.30" fill="#ff55ff"/>
-<use href="#g5d" x="16.389" y="73.92" fill="#3f153f"/>
-<use href="#g5d" x="15.769" y="73.30" fill="#ff55ff"/>
-<g transform="translate(19.6667 67.0000)" shape-rendering="crispEdges">
+<use href="#g5b" x="22.591" y="25.82" fill="#3f2a00"/>
+<use href="#g5b" x="21.971" y="25.20" fill="#ffaa00"/>
+<use href="#g56" x="24.747" y="25.82" fill="#3f2a00"/>
+<use href="#g56" x="24.127" y="25.20" fill="#ffaa00"/>
+<use href="#g49" x="28.825" y="25.82" fill="#3f2a00"/>
+<use href="#g49" x="28.205" y="25.20" fill="#ffaa00"/>
+<use href="#g50" x="30.412" y="25.82" fill="#3f2a00"/>
+<use href="#g50" x="29.792" y="25.20" fill="#ffaa00"/>
+<use href="#g5d" x="34.187" y="25.82" fill="#3f2a00"/>
+<use href="#g5d" x="33.567" y="25.20" fill="#ffaa00"/>
+<use href="#g41" x="38.005" y="25.82" fill="#3f3f3f"/>
+<use href="#g41" x="37.385" y="25.20" fill="#ffffff"/>
+<use href="#g6c" x="42.083" y="25.82" fill="#3f3f3f"/>
+<use href="#g6c" x="41.463" y="25.20" fill="#ffffff"/>
+<use href="#g65" x="43.514" y="25.82" fill="#3f3f3f"/>
+<use href="#g65" x="42.894" y="25.20" fill="#ffffff"/>
+<use href="#g78" x="46.960" y="25.82" fill="#3f3f3f"/>
+<use href="#g78" x="46.340" y="25.20" fill="#ffffff"/>
+<use href="#g3a" x="50.186" y="25.82" fill="#2a2a2a"/>
+<use href="#g3a" x="49.566" y="25.20" fill="#aaaaaa"/>
+<use href="#g53" x="53.551" y="25.82" fill="#8a2a00"/>
+<use href="#g53" x="52.931" y="25.20" fill="#ffaa00"/>
+<use href="#g65" x="57.343" y="25.82" fill="#8a2a00"/>
+<use href="#g65" x="56.723" y="25.20" fill="#ffae04"/>
+<use href="#g6c" x="60.789" y="25.82" fill="#8a2a00"/>
+<use href="#g6c" x="60.169" y="25.20" fill="#ffb208"/>
+<use href="#g6c" x="62.221" y="25.82" fill="#8a2a00"/>
+<use href="#g6c" x="61.601" y="25.20" fill="#ffb60c"/>
+<use href="#g69" x="63.652" y="25.82" fill="#8a2a00"/>
+<use href="#g69" x="63.032" y="25.20" fill="#ffb90f"/>
+<use href="#g6e" x="65.083" y="25.82" fill="#8a2a00"/>
+<use href="#g6e" x="64.463" y="25.20" fill="#ffbd13"/>
+<use href="#g67" x="68.575" y="25.82" fill="#8a2a00"/>
+<use href="#g67" x="67.955" y="25.20" fill="#ffc117"/>
+<use href="#g64" x="73.862" y="25.82" fill="#8a2a00"/>
+<use href="#g64" x="73.242" y="25.20" fill="#ffc91f"/>
+<use href="#g69" x="77.481" y="25.82" fill="#8a2a00"/>
+<use href="#g69" x="76.861" y="25.20" fill="#ffcd23"/>
+<use href="#g61" x="78.913" y="25.82" fill="#8a2a00"/>
+<use href="#g61" x="78.293" y="25.20" fill="#ffd127"/>
+<use href="#g6d" x="82.231" y="25.82" fill="#8a2a00"/>
+<use href="#g6d" x="81.611" y="25.20" fill="#ffd42a"/>
+<use href="#g6f" x="87.409" y="25.82" fill="#8a2a00"/>
+<use href="#g6f" x="86.789" y="25.20" fill="#ffd82e"/>
+<use href="#g6e" x="90.953" y="25.82" fill="#8a2a00"/>
+<use href="#g6e" x="90.333" y="25.20" fill="#ffdc32"/>
+<use href="#g64" x="94.445" y="25.82" fill="#8a2a00"/>
+<use href="#g64" x="93.825" y="25.20" fill="#ffe036"/>
+<use href="#g73" x="98.064" y="25.82" fill="#8a2a00"/>
+<use href="#g73" x="97.444" y="25.20" fill="#ffe43a"/>
+<use href="#g2c" x="101.183" y="25.82" fill="#8a2a00"/>
+<use href="#g2c" x="100.563" y="25.20" fill="#ffe83e"/>
+<use href="#g63" x="104.548" y="25.82" fill="#8a2a00"/>
+<use href="#g63" x="103.928" y="25.20" fill="#fff046"/>
+<use href="#g68" x="107.925" y="25.82" fill="#8a2a00"/>
+<use href="#g68" x="107.305" y="25.20" fill="#fff349"/>
+<use href="#g65" x="111.420" y="25.82" fill="#8a2a00"/>
+<use href="#g65" x="110.800" y="25.20" fill="#fff74d"/>
+<use href="#g61" x="114.865" y="25.82" fill="#8a2a00"/>
+<use href="#g61" x="114.245" y="25.20" fill="#fffb51"/>
+<use href="#g70" x="118.184" y="25.82" fill="#8a2a00"/>
+<use href="#g70" x="117.564" y="25.20" fill="#ffff55"/>
+<rect x="3.300" y="27.800" width="135.461" height="9.500" fill="rgba(0,0,0,0.38)"/>
+<use href="#g5b" x="5.120" y="35.32" fill="#3f153f"/>
+<use href="#g5b" x="4.500" y="34.70" fill="#ff55ff"/>
+<use href="#g50" x="7.276" y="35.32" fill="#3f153f"/>
+<use href="#g50" x="6.656" y="34.70" fill="#ff55ff"/>
+<use href="#g4d" x="11.051" y="35.32" fill="#3f153f"/>
+<use href="#g4d" x="10.431" y="34.70" fill="#ff55ff"/>
+<use href="#g5d" x="16.389" y="35.32" fill="#3f153f"/>
+<use href="#g5d" x="15.769" y="34.70" fill="#ff55ff"/>
+<g transform="translate(19.6667 28.6667)" shape-rendering="crispEdges">
 <rect x="0" y="0" width="1" height="1" fill="#e59947"/>
 <rect x="1" y="0" width="1" height="1" fill="#e58d3f"/>
 <rect x="2" y="0" width="1" height="1" fill="#e59947"/>
@@ -355,146 +346,94 @@
 <rect x="5" y="7" width="2" height="1" fill="#f2ddc2"/>
 <rect x="7" y="7" width="1" height="1" fill="#f2daba"/>
 </g>
-<use href="#g5b" x="30.870" y="73.92" fill="#3f2a00"/>
-<use href="#g5b" x="30.250" y="73.30" fill="#ffaa00"/>
-<use href="#g56" x="33.026" y="73.92" fill="#3f2a00"/>
-<use href="#g56" x="32.406" y="73.30" fill="#ffaa00"/>
-<use href="#g49" x="37.103" y="73.92" fill="#3f2a00"/>
-<use href="#g49" x="36.483" y="73.30" fill="#ffaa00"/>
-<use href="#g50" x="38.691" y="73.92" fill="#3f2a00"/>
-<use href="#g50" x="38.071" y="73.30" fill="#ffaa00"/>
-<use href="#g5d" x="42.465" y="73.92" fill="#3f2a00"/>
-<use href="#g5d" x="41.845" y="73.30" fill="#ffaa00"/>
-<use href="#g41" x="46.283" y="73.92" fill="#3f3f3f"/>
-<use href="#g41" x="45.663" y="73.30" fill="#ffffff"/>
-<use href="#g6c" x="50.361" y="73.92" fill="#3f3f3f"/>
-<use href="#g6c" x="49.741" y="73.30" fill="#ffffff"/>
-<use href="#g65" x="51.793" y="73.92" fill="#3f3f3f"/>
-<use href="#g65" x="51.173" y="73.30" fill="#ffffff"/>
-<use href="#g78" x="55.238" y="73.92" fill="#3f3f3f"/>
-<use href="#g78" x="54.618" y="73.30" fill="#ffffff"/>
-<use href="#g2192" x="60.127" y="73.92" fill="#151515"/>
-<use href="#g2192" x="59.507" y="73.30" fill="#555555"/>
-<use href="#g6d" x="67.428" y="73.92" fill="#2a2a2a"/>
-<use href="#g6d" x="66.808" y="73.30" fill="#aaaaaa"/>
-<use href="#g65" x="72.606" y="73.92" fill="#2a2a2a"/>
-<use href="#g65" x="71.986" y="73.30" fill="#aaaaaa"/>
-<use href="#g3a" x="76.052" y="73.92" fill="#151515"/>
-<use href="#g3a" x="75.432" y="73.30" fill="#555555"/>
-<use href="#g63" x="79.417" y="73.92" fill="#3f3f3f"/>
-<use href="#g63" x="78.797" y="73.30" fill="#ffffff"/>
-<use href="#g6f" x="82.793" y="73.92" fill="#3f3f3f"/>
-<use href="#g6f" x="82.173" y="73.30" fill="#ffffff"/>
-<use href="#g75" x="86.337" y="73.92" fill="#3f3f3f"/>
-<use href="#g75" x="85.717" y="73.30" fill="#ffffff"/>
-<use href="#g6e" x="89.832" y="73.92" fill="#3f3f3f"/>
-<use href="#g6e" x="89.212" y="73.30" fill="#ffffff"/>
-<use href="#g74" x="93.324" y="73.92" fill="#3f3f3f"/>
-<use href="#g74" x="92.704" y="73.30" fill="#ffffff"/>
-<use href="#g6d" x="96.920" y="73.92" fill="#3f3f3f"/>
-<use href="#g6d" x="96.300" y="73.30" fill="#ffffff"/>
-<use href="#g65" x="102.097" y="73.92" fill="#3f3f3f"/>
-<use href="#g65" x="101.477" y="73.30" fill="#ffffff"/>
-<use href="#g69" x="107.205" y="73.92" fill="#3f3f3f"/>
-<use href="#g69" x="106.585" y="73.30" fill="#ffffff"/>
-<use href="#g6e" x="108.636" y="73.92" fill="#3f3f3f"/>
-<use href="#g6e" x="108.016" y="73.30" fill="#ffffff"/>
-<use href="#g2764" x="113.791" y="73.92" fill="#3f3f3f"/>
-<use href="#g2764" x="113.171" y="73.30" fill="#ffffff"/>
-<rect x="60.712" y="2.100" width="45.788" height="46.300" fill="#100010" fill-opacity="0.94"/>
-<rect x="61.312" y="1.500" width="44.588" height="47.500" fill="#100010" fill-opacity="0.94"/>
-<rect x="61.312" y="2.100" width="44.588" height="0.600" fill="#5000ff" fill-opacity="0.6"/>
-<rect x="61.312" y="47.800" width="44.588" height="0.600" fill="#28007f" fill-opacity="0.6"/>
-<rect x="61.312" y="2.700" width="0.600" height="45.100" fill="url(#tipb)"/>
-<rect x="105.300" y="2.700" width="0.600" height="45.100" fill="url(#tipb)"/>
-<use href="#g4e" x="63.732" y="10.32" fill="#2a2a2a"/>
-<use href="#g4e" x="63.112" y="9.70" fill="#aaaaaa"/>
-<use href="#g61" x="68.185" y="10.32" fill="#2a2a2a"/>
-<use href="#g61" x="67.565" y="9.70" fill="#aaaaaa"/>
-<use href="#g6d" x="71.504" y="10.32" fill="#2a2a2a"/>
-<use href="#g6d" x="70.884" y="9.70" fill="#aaaaaa"/>
-<use href="#g65" x="76.681" y="10.32" fill="#2a2a2a"/>
-<use href="#g65" x="76.061" y="9.70" fill="#aaaaaa"/>
-<use href="#g3a" x="80.127" y="10.32" fill="#2a2a2a"/>
-<use href="#g3a" x="79.507" y="9.70" fill="#aaaaaa"/>
-<use href="#g53" x="83.492" y="10.32" fill="#3f3f3f"/>
-<use href="#g53" x="82.872" y="9.70" fill="#ffffff"/>
-<use href="#g74" x="87.284" y="10.32" fill="#3f3f3f"/>
-<use href="#g74" x="86.664" y="9.70" fill="#ffffff"/>
-<use href="#g65" x="89.217" y="10.32" fill="#3f3f3f"/>
-<use href="#g65" x="88.597" y="9.70" fill="#ffffff"/>
-<use href="#g76" x="92.663" y="10.32" fill="#3f3f3f"/>
-<use href="#g76" x="92.043" y="9.70" fill="#ffffff"/>
-<use href="#g65" x="95.985" y="10.32" fill="#3f3f3f"/>
-<use href="#g65" x="95.365" y="9.70" fill="#ffffff"/>
-<use href="#g42" x="63.732" y="19.22" fill="#2a2a2a"/>
-<use href="#g42" x="63.112" y="18.60" fill="#aaaaaa"/>
-<use href="#g61" x="67.599" y="19.22" fill="#2a2a2a"/>
-<use href="#g61" x="66.979" y="18.60" fill="#aaaaaa"/>
-<use href="#g6c" x="70.918" y="19.22" fill="#2a2a2a"/>
-<use href="#g6c" x="70.298" y="18.60" fill="#aaaaaa"/>
-<use href="#g61" x="72.349" y="19.22" fill="#2a2a2a"/>
-<use href="#g61" x="71.729" y="18.60" fill="#aaaaaa"/>
-<use href="#g6e" x="75.668" y="19.22" fill="#2a2a2a"/>
-<use href="#g6e" x="75.048" y="18.60" fill="#aaaaaa"/>
-<use href="#g63" x="79.160" y="19.22" fill="#2a2a2a"/>
-<use href="#g63" x="78.540" y="18.60" fill="#aaaaaa"/>
-<use href="#g65" x="82.537" y="19.22" fill="#2a2a2a"/>
-<use href="#g65" x="81.917" y="18.60" fill="#aaaaaa"/>
-<use href="#g3a" x="85.982" y="19.22" fill="#2a2a2a"/>
-<use href="#g3a" x="85.362" y="18.60" fill="#aaaaaa"/>
-<use href="#g31" x="89.347" y="19.22" fill="#3f2a00"/>
-<use href="#g31" x="88.727" y="18.60" fill="#ffaa00"/>
-<use href="#g32" x="91.751" y="19.22" fill="#3f2a00"/>
-<use href="#g32" x="91.131" y="18.60" fill="#ffaa00"/>
-<use href="#g2e" x="95.356" y="19.22" fill="#3f2a00"/>
-<use href="#g2e" x="94.736" y="18.60" fill="#ffaa00"/>
-<use href="#g34" x="97.058" y="19.22" fill="#3f2a00"/>
-<use href="#g34" x="96.438" y="18.60" fill="#ffaa00"/>
-<use href="#g6b" x="100.876" y="19.22" fill="#3f2a00"/>
-<use href="#g6b" x="100.256" y="18.60" fill="#ffaa00"/>
-<use href="#g4c" x="63.732" y="28.12" fill="#2a2a2a"/>
-<use href="#g4c" x="63.112" y="27.50" fill="#aaaaaa"/>
-<use href="#g65" x="67.074" y="28.12" fill="#2a2a2a"/>
-<use href="#g65" x="66.454" y="27.50" fill="#aaaaaa"/>
-<use href="#g76" x="70.520" y="28.12" fill="#2a2a2a"/>
-<use href="#g76" x="69.900" y="27.50" fill="#aaaaaa"/>
-<use href="#g65" x="73.841" y="28.12" fill="#2a2a2a"/>
-<use href="#g65" x="73.221" y="27.50" fill="#aaaaaa"/>
-<use href="#g6c" x="77.287" y="28.12" fill="#2a2a2a"/>
-<use href="#g6c" x="76.667" y="27.50" fill="#aaaaaa"/>
-<use href="#g3a" x="78.718" y="28.12" fill="#2a2a2a"/>
-<use href="#g3a" x="78.098" y="27.50" fill="#aaaaaa"/>
-<use href="#g33" x="82.083" y="28.12" fill="#153f15"/>
-<use href="#g33" x="81.463" y="27.50" fill="#55ff55"/>
-<use href="#g30" x="85.734" y="28.12" fill="#153f15"/>
-<use href="#g30" x="85.114" y="27.50" fill="#55ff55"/>
-<use href="#g43" x="63.732" y="45.92" fill="#2a2a2a"/>
-<use href="#g43" x="63.112" y="45.30" fill="#aaaaaa"/>
-<use href="#g6c" x="68.049" y="45.92" fill="#2a2a2a"/>
-<use href="#g6c" x="67.429" y="45.30" fill="#aaaaaa"/>
-<use href="#g69" x="69.481" y="45.92" fill="#2a2a2a"/>
-<use href="#g69" x="68.861" y="45.30" fill="#aaaaaa"/>
-<use href="#g63" x="70.912" y="45.92" fill="#2a2a2a"/>
-<use href="#g63" x="70.292" y="45.30" fill="#aaaaaa"/>
-<use href="#g6b" x="74.289" y="45.92" fill="#2a2a2a"/>
-<use href="#g6b" x="73.669" y="45.30" fill="#aaaaaa"/>
-<use href="#g74" x="79.195" y="45.92" fill="#2a2a2a"/>
-<use href="#g74" x="78.575" y="45.30" fill="#aaaaaa"/>
-<use href="#g6f" x="81.128" y="45.92" fill="#2a2a2a"/>
-<use href="#g6f" x="80.508" y="45.30" fill="#aaaaaa"/>
-<use href="#g77" x="86.334" y="45.92" fill="#2a2a2a"/>
-<use href="#g77" x="85.714" y="45.30" fill="#aaaaaa"/>
-<use href="#g72" x="91.171" y="45.92" fill="#2a2a2a"/>
-<use href="#g72" x="90.551" y="45.30" fill="#aaaaaa"/>
-<use href="#g69" x="93.396" y="45.92" fill="#2a2a2a"/>
-<use href="#g69" x="92.776" y="45.30" fill="#aaaaaa"/>
-<use href="#g74" x="94.828" y="45.92" fill="#2a2a2a"/>
-<use href="#g74" x="94.208" y="45.30" fill="#aaaaaa"/>
-<use href="#g65" x="96.761" y="45.92" fill="#2a2a2a"/>
-<use href="#g65" x="96.141" y="45.30" fill="#aaaaaa"/>
+<use href="#g5b" x="30.870" y="35.32" fill="#3f2a00"/>
+<use href="#g5b" x="30.250" y="34.70" fill="#ffaa00"/>
+<use href="#g56" x="33.026" y="35.32" fill="#3f2a00"/>
+<use href="#g56" x="32.406" y="34.70" fill="#ffaa00"/>
+<use href="#g49" x="37.103" y="35.32" fill="#3f2a00"/>
+<use href="#g49" x="36.483" y="34.70" fill="#ffaa00"/>
+<use href="#g50" x="38.691" y="35.32" fill="#3f2a00"/>
+<use href="#g50" x="38.071" y="34.70" fill="#ffaa00"/>
+<use href="#g5d" x="42.465" y="35.32" fill="#3f2a00"/>
+<use href="#g5d" x="41.845" y="34.70" fill="#ffaa00"/>
+<use href="#g41" x="46.283" y="35.32" fill="#3f3f3f"/>
+<use href="#g41" x="45.663" y="34.70" fill="#ffffff"/>
+<use href="#g6c" x="50.361" y="35.32" fill="#3f3f3f"/>
+<use href="#g6c" x="49.741" y="34.70" fill="#ffffff"/>
+<use href="#g65" x="51.793" y="35.32" fill="#3f3f3f"/>
+<use href="#g65" x="51.173" y="34.70" fill="#ffffff"/>
+<use href="#g78" x="55.238" y="35.32" fill="#3f3f3f"/>
+<use href="#g78" x="54.618" y="34.70" fill="#ffffff"/>
+<use href="#g2192" x="60.127" y="35.32" fill="#151515"/>
+<use href="#g2192" x="59.507" y="34.70" fill="#555555"/>
+<use href="#g6d" x="67.428" y="35.32" fill="#2a2a2a"/>
+<use href="#g6d" x="66.808" y="34.70" fill="#aaaaaa"/>
+<use href="#g65" x="72.606" y="35.32" fill="#2a2a2a"/>
+<use href="#g65" x="71.986" y="34.70" fill="#aaaaaa"/>
+<use href="#g3a" x="76.052" y="35.32" fill="#151515"/>
+<use href="#g3a" x="75.432" y="34.70" fill="#555555"/>
+<use href="#g63" x="79.417" y="35.32" fill="#3f3f3f"/>
+<use href="#g63" x="78.797" y="34.70" fill="#ffffff"/>
+<use href="#g6f" x="82.793" y="35.32" fill="#3f3f3f"/>
+<use href="#g6f" x="82.173" y="34.70" fill="#ffffff"/>
+<use href="#g75" x="86.337" y="35.32" fill="#3f3f3f"/>
+<use href="#g75" x="85.717" y="34.70" fill="#ffffff"/>
+<use href="#g6e" x="89.832" y="35.32" fill="#3f3f3f"/>
+<use href="#g6e" x="89.212" y="34.70" fill="#ffffff"/>
+<use href="#g74" x="93.324" y="35.32" fill="#3f3f3f"/>
+<use href="#g74" x="92.704" y="34.70" fill="#ffffff"/>
+<use href="#g6d" x="96.920" y="35.32" fill="#3f3f3f"/>
+<use href="#g6d" x="96.300" y="34.70" fill="#ffffff"/>
+<use href="#g65" x="102.097" y="35.32" fill="#3f3f3f"/>
+<use href="#g65" x="101.477" y="34.70" fill="#ffffff"/>
+<use href="#g69" x="107.205" y="35.32" fill="#3f3f3f"/>
+<use href="#g69" x="106.585" y="34.70" fill="#ffffff"/>
+<use href="#g6e" x="108.636" y="35.32" fill="#3f3f3f"/>
+<use href="#g6e" x="108.016" y="34.70" fill="#ffffff"/>
+<use href="#g2764" x="113.791" y="35.32" fill="#3f3f3f"/>
+<use href="#g2764" x="113.171" y="34.70" fill="#ffffff"/>
+<rect x="56.712" y="2.100" width="59.476" height="10.700" fill="#100010" fill-opacity="0.94"/>
+<rect x="57.312" y="1.500" width="58.276" height="11.900" fill="#100010" fill-opacity="0.94"/>
+<rect x="57.312" y="2.100" width="58.276" height="0.600" fill="#5000ff" fill-opacity="0.6"/>
+<rect x="57.312" y="12.200" width="58.276" height="0.600" fill="#28007f" fill-opacity="0.6"/>
+<rect x="57.312" y="2.700" width="0.600" height="9.500" fill="url(#tipb)"/>
+<rect x="114.988" y="2.700" width="0.600" height="9.500" fill="url(#tipb)"/>
+<use href="#g43" x="59.732" y="10.32" fill="#2a2a2a"/>
+<use href="#g43" x="59.112" y="9.70" fill="#aaaaaa"/>
+<use href="#g6c" x="64.049" y="10.32" fill="#2a2a2a"/>
+<use href="#g6c" x="63.429" y="9.70" fill="#aaaaaa"/>
+<use href="#g69" x="65.481" y="10.32" fill="#2a2a2a"/>
+<use href="#g69" x="64.861" y="9.70" fill="#aaaaaa"/>
+<use href="#g63" x="66.912" y="10.32" fill="#2a2a2a"/>
+<use href="#g63" x="66.292" y="9.70" fill="#aaaaaa"/>
+<use href="#g6b" x="70.289" y="10.32" fill="#2a2a2a"/>
+<use href="#g6b" x="69.669" y="9.70" fill="#aaaaaa"/>
+<use href="#g74" x="75.195" y="10.32" fill="#2a2a2a"/>
+<use href="#g74" x="74.575" y="9.70" fill="#aaaaaa"/>
+<use href="#g6f" x="77.128" y="10.32" fill="#2a2a2a"/>
+<use href="#g6f" x="76.508" y="9.70" fill="#aaaaaa"/>
+<use href="#g77" x="82.334" y="10.32" fill="#2a2a2a"/>
+<use href="#g77" x="81.714" y="9.70" fill="#aaaaaa"/>
+<use href="#g72" x="87.171" y="10.32" fill="#2a2a2a"/>
+<use href="#g72" x="86.551" y="9.70" fill="#aaaaaa"/>
+<use href="#g69" x="89.396" y="10.32" fill="#2a2a2a"/>
+<use href="#g69" x="88.776" y="9.70" fill="#aaaaaa"/>
+<use href="#g74" x="90.828" y="10.32" fill="#2a2a2a"/>
+<use href="#g74" x="90.208" y="9.70" fill="#aaaaaa"/>
+<use href="#g65" x="92.761" y="10.32" fill="#2a2a2a"/>
+<use href="#g65" x="92.141" y="9.70" fill="#aaaaaa"/>
+<use href="#g53" x="97.869" y="10.32" fill="#3f3f3f"/>
+<use href="#g53" x="97.249" y="9.70" fill="#ffffff"/>
+<use href="#g74" x="101.661" y="10.32" fill="#3f3f3f"/>
+<use href="#g74" x="101.041" y="9.70" fill="#ffffff"/>
+<use href="#g65" x="103.595" y="10.32" fill="#3f3f3f"/>
+<use href="#g65" x="102.975" y="9.70" fill="#ffffff"/>
+<use href="#g76" x="107.041" y="10.32" fill="#3f3f3f"/>
+<use href="#g76" x="106.421" y="9.70" fill="#ffffff"/>
+<use href="#g65" x="110.362" y="10.32" fill="#3f3f3f"/>
+<use href="#g65" x="109.742" y="9.70" fill="#ffffff"/>
 </g>
-<path transform="translate(161.1 156.0) scale(1.15)" d="M0 0 L0 15 L4 11 L7 17 L9.5 16 L6.6 10 L12 10 Z" fill="#ffffff" stroke="#000000" stroke-width="1.1" stroke-linejoin="round"/>
-<g transform="translate(14 239)" fill="none" stroke="#aab1bb" stroke-width="1.4"><rect x="1" y="0.5" width="9" height="13" rx="4.5"/><line x1="5.5" y1="0.5" x2="5.5" y2="5"/></g>
-<text x="32" y="250" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#aab1bb">Click a name: <tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" fill="#e6edf3" xml:space="preserve">/msg Steve</tspan></text>
+<path transform="translate(161.1 40.2) scale(1.15)" d="M0 0 L0 15 L4 11 L7 17 L9.5 16 L6.6 10 L12 10 Z" fill="#ffffff" stroke="#000000" stroke-width="1.1" stroke-linejoin="round"/>
+<g transform="translate(14 123)" fill="none" stroke="#aab1bb" stroke-width="1.4"><rect x="1" y="0.5" width="9" height="13" rx="4.5"/><line x1="5.5" y1="0.5" x2="5.5" y2="5"/></g>
+<text x="32" y="134" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#aab1bb">Click a name: <tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" fill="#e6edf3" xml:space="preserve">/msg Steve</tspan></text>
 </svg>

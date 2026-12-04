@@ -182,15 +182,16 @@ def render(lines, tooltip=None, hover=None, caption=None, actionbar=None, min_wi
     if caption:
         min_width = max(min_width, 46 + 6.5 * len(caption[0]) + 7.6 * len(caption[1] if len(caption) > 1 else ''))
     # As in the game, the box floats next to the pointer, over whatever is behind it: up and to the
-    # right, or to the left of the pointer where the right side would widen the picture.
+    # right, or to the left of the pointer where the right side would widen the picture. Its bottom
+    # is level with the tip of the pointer.
     mouse = above + 4.6
-    top = (max(1.5, tip_h + 4.5 - mouse) if tip else 1.5) + bar_h
+    top = (max(1.5, tip_h + 1.5 - mouse) if tip else 1.5) + bar_h
     width = max(chat_w + 6.6, min_width / 3)
     tip_x = 0
     if tip:
-        tip_x = pointer + 7
-        if tip_x + tip_w + 3 > width and pointer - tip_w - 2 > 2:
-            tip_x = pointer - tip_w - 2
+        tip_x = pointer + 3
+        if tip_x + tip_w + 3 > width and pointer - tip_w - 1 > 2:
+            tip_x = pointer - tip_w - 1
         width = max(width, tip_x + tip_w + 3)
     chat_w = width - 6.6
     canvas = Canvas()
@@ -203,7 +204,7 @@ def render(lines, tooltip=None, hover=None, caption=None, actionbar=None, min_wi
         canvas.text(cells, 4.5, y + 6.9)
     bottom = top + LINE * len(lines)
     if tip:
-        y1 = top + mouse - 3
+        y1 = top + mouse
         y0 = y1 - tip_h
         canvas.rect(tip_x, y0 + 0.6, tip_w, tip_h - 1.2, '#100010', ' fill-opacity="0.94"')
         canvas.rect(tip_x + 0.6, y0, tip_w - 1.2, tip_h, '#100010', ' fill-opacity="0.94"')
@@ -226,7 +227,7 @@ def render(lines, tooltip=None, hover=None, caption=None, actionbar=None, min_wi
     out.append('</g>')
     if pointer is not None:
         out.append('<path transform="translate(%.1f %.1f) scale(1.15)" d="M0 0 L0 15 L4 11 L7 17 L9.5 16 L6.6 10 L12 10 Z" '
-                   'fill="#ffffff" stroke="#000000" stroke-width="1.1" stroke-linejoin="round"/>' % (pointer * 3, (top + above + 4.6) * 3))
+                   'fill="#ffffff" stroke="#000000" stroke-width="1.1" stroke-linejoin="round"/>' % (pointer * 3, (top + mouse) * 3))
     if caption:
         y = h_px - 12
         sans = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
