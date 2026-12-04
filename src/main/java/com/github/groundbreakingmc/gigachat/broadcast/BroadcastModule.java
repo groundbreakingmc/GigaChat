@@ -106,6 +106,7 @@ public final class BroadcastModule implements GigaModule, Listener, TabExecutor 
         final Settings loaded = Settings.load(configs, this.integrations, this.plugin, this.lock);
         return () -> {
             this.settings = loaded;
+            this.sounds.serverSound(PlayerSetting.BROADCAST_SOUND, loaded.sound());
             this.command.bind(loaded.command(), this);
             if (this.networkSubscription != null) return;
             Bukkit.getPluginManager().registerEvents(this, this.plugin);
@@ -129,6 +130,7 @@ public final class BroadcastModule implements GigaModule, Listener, TabExecutor 
     public void disable() {
         if (this.networkSubscription != null) this.networkSubscription.run();
         this.networkSubscription = null;
+        this.sounds.serverSound(PlayerSetting.BROADCAST_SOUND, null);
         this.command.unbind();
         HandlerList.unregisterAll(this);
     }
@@ -204,7 +206,7 @@ public final class BroadcastModule implements GigaModule, Listener, TabExecutor 
                     : withButton.computeIfAbsent(formatName, name -> format.text().render(
                     broadcast.withDeleteButton(this.deletion.button(name, id))));
             this.deletion.send(recipient, id, shown, content);
-            this.sounds.play(recipient, PlayerSetting.BROADCAST_SOUND, settings.sound());
+            this.sounds.play(recipient, PlayerSetting.BROADCAST_SOUND);
         }
         Bukkit.getConsoleSender().sendMessage(this.template(settings, broadcast, null).text().render(broadcast));
     }

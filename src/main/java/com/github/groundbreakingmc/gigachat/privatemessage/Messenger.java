@@ -98,7 +98,7 @@ final class Messenger {
         // Each side sees the message in the format they chose; the console sees the default one.
         sender.sendMessage(formats.sent().get(this.formats.of(player)).text().render(message));
         target.sendMessage(formats.received().get(this.formats.of(recipient)).text().render(message));
-        if (recipient != null) this.sounds.play(recipient, PlayerSetting.PRIVATE_MESSAGE_SOUND, settings.sound());
+        if (recipient != null) this.sounds.play(recipient, PlayerSetting.PRIVATE_MESSAGE_SOUND);
 
         this.notifySpies(message, settings);
         // A message from or to the console is already in the console.

@@ -13,5 +13,2000 @@ time-units:
   minutes: m
   seconds: s
 
+# What %gigachat_sound_pm_name% (and _mention_name, _broadcast_name) calls the sound chosen
+# with /chatsound. A sound missing here shows its key, such as block.note_block.pling.
+# Sounds this server does not have are listed in the console at startup.
+sound-names:
+  - { sound: ambient.basalt_deltas.additions, name: "Basalt Deltas sounds" }
+  - { sound: ambient.basalt_deltas.loop, name: "Basalt Deltas ambience" }
+  - { sound: ambient.basalt_deltas.mood, name: "Basalt Deltas mood sound" }
+  - { sound: ambient.cave, name: "Cave noise" }
+  - { sound: ambient.crimson_forest.additions, name: "Crimson Forest sounds" }
+  - { sound: ambient.crimson_forest.loop, name: "Crimson Forest ambience" }
+  - { sound: ambient.crimson_forest.mood, name: "Crimson Forest mood sound" }
+  - { sound: ambient.nether_wastes.additions, name: "Nether Wastes sounds" }
+  - { sound: ambient.nether_wastes.loop, name: "Nether Wastes ambience" }
+  - { sound: ambient.nether_wastes.mood, name: "Nether Wastes mood sound" }
+  - { sound: ambient.soul_sand_valley.additions, name: "Soul Sand Valley sounds" }
+  - { sound: ambient.soul_sand_valley.loop, name: "Soul Sand Valley ambience" }
+  - { sound: ambient.soul_sand_valley.mood, name: "Soul Sand Valley mood sound" }
+  - { sound: ambient.underwater.enter, name: "Diving underwater" }
+  - { sound: ambient.underwater.exit, name: "Surfacing" }
+  - { sound: ambient.underwater.loop, name: "Underwater" }
+  - { sound: ambient.underwater.loop.additions, name: "Underwater sounds" }
+  - { sound: ambient.underwater.loop.additions.rare, name: "Underwater sounds, rare" }
+  - { sound: ambient.underwater.loop.additions.ultra_rare, name: "Underwater sounds, very rare" }
+  - { sound: ambient.warped_forest.additions, name: "Warped Forest sounds" }
+  - { sound: ambient.warped_forest.loop, name: "Warped Forest ambience" }
+  - { sound: ambient.warped_forest.mood, name: "Warped Forest mood sound" }
+  - { sound: block.amethyst_block.break, name: "Block of Amethyst broken" }
+  - { sound: block.amethyst_block.chime, name: "Amethyst chimes" }
+  - { sound: block.amethyst_block.fall, name: "Something falls on Block of Amethyst" }
+  - { sound: block.amethyst_block.hit, name: "Breaking Block of Amethyst" }
+  - { sound: block.amethyst_block.place, name: "Block of Amethyst placed" }
+  - { sound: block.amethyst_block.resonate, name: "Amethyst resonates" }
+  - { sound: block.amethyst_block.step, name: "Footsteps on Block of Amethyst" }
+  - { sound: block.amethyst_cluster.break, name: "Amethyst Cluster broken" }
+  - { sound: block.amethyst_cluster.fall, name: "Something falls on Amethyst Cluster" }
+  - { sound: block.amethyst_cluster.hit, name: "Breaking Amethyst Cluster" }
+  - { sound: block.amethyst_cluster.place, name: "Amethyst Cluster placed" }
+  - { sound: block.amethyst_cluster.step, name: "Footsteps on Amethyst Cluster" }
+  - { sound: block.ancient_debris.break, name: "Ancient Debris broken" }
+  - { sound: block.ancient_debris.fall, name: "Something falls on Ancient Debris" }
+  - { sound: block.ancient_debris.hit, name: "Breaking Ancient Debris" }
+  - { sound: block.ancient_debris.place, name: "Ancient Debris placed" }
+  - { sound: block.ancient_debris.step, name: "Footsteps on Ancient Debris" }
+  - { sound: block.anvil.break, name: "Anvil broken" }
+  - { sound: block.anvil.destroy, name: "Anvil destroyed" }
+  - { sound: block.anvil.fall, name: "Something falls on Anvil" }
+  - { sound: block.anvil.hit, name: "Breaking Anvil" }
+  - { sound: block.anvil.land, name: "Anvil landed" }
+  - { sound: block.anvil.place, name: "Anvil placed" }
+  - { sound: block.anvil.step, name: "Footsteps on Anvil" }
+  - { sound: block.anvil.use, name: "Anvil used" }
+  - { sound: block.azalea.break, name: "Azalea broken" }
+  - { sound: block.azalea.fall, name: "Something falls on Azalea" }
+  - { sound: block.azalea.hit, name: "Breaking Azalea" }
+  - { sound: block.azalea.place, name: "Azalea placed" }
+  - { sound: block.azalea.step, name: "Footsteps on Azalea" }
+  - { sound: block.azalea_leaves.break, name: "Azalea Leaves broken" }
+  - { sound: block.azalea_leaves.fall, name: "Something falls on Azalea Leaves" }
+  - { sound: block.azalea_leaves.hit, name: "Breaking Azalea Leaves" }
+  - { sound: block.azalea_leaves.place, name: "Azalea Leaves placed" }
+  - { sound: block.azalea_leaves.step, name: "Footsteps on Azalea Leaves" }
+  - { sound: block.bamboo.break, name: "Bamboo broken" }
+  - { sound: block.bamboo.fall, name: "Something falls on Bamboo" }
+  - { sound: block.bamboo.hit, name: "Breaking Bamboo" }
+  - { sound: block.bamboo.place, name: "Bamboo placed" }
+  - { sound: block.bamboo.step, name: "Footsteps on Bamboo" }
+  - { sound: block.bamboo_sapling.break, name: "Bamboo Shoot broken" }
+  - { sound: block.bamboo_sapling.hit, name: "Breaking Bamboo Shoot" }
+  - { sound: block.bamboo_sapling.place, name: "Bamboo Shoot placed" }
+  - { sound: block.bamboo_wood.break, name: "Bamboo Planks broken" }
+  - { sound: block.bamboo_wood.fall, name: "Something falls on Bamboo Planks" }
+  - { sound: block.bamboo_wood.hit, name: "Breaking Bamboo Planks" }
+  - { sound: block.bamboo_wood.place, name: "Bamboo Planks placed" }
+  - { sound: block.bamboo_wood.step, name: "Footsteps on Bamboo Planks" }
+  - { sound: block.bamboo_wood_button.click_off, name: "Bamboo Button released" }
+  - { sound: block.bamboo_wood_button.click_on, name: "Bamboo Button pressed" }
+  - { sound: block.bamboo_wood_door.close, name: "Bamboo Door creaks shut" }
+  - { sound: block.bamboo_wood_door.open, name: "Bamboo Door creaks open" }
+  - { sound: block.bamboo_wood_fence_gate.close, name: "Bamboo Fence Gate creaks shut" }
+  - { sound: block.bamboo_wood_fence_gate.open, name: "Bamboo Fence Gate creaks open" }
+  - { sound: block.bamboo_wood_hanging_sign.break, name: "Bamboo Hanging Sign broken" }
+  - { sound: block.bamboo_wood_hanging_sign.fall, name: "Something falls on Bamboo Hanging Sign" }
+  - { sound: block.bamboo_wood_hanging_sign.hit, name: "Breaking Bamboo Hanging Sign" }
+  - { sound: block.bamboo_wood_hanging_sign.place, name: "Bamboo Hanging Sign placed" }
+  - { sound: block.bamboo_wood_hanging_sign.step, name: "Footsteps on Bamboo Hanging Sign" }
+  - { sound: block.bamboo_wood_pressure_plate.click_off, name: "Bamboo Pressure Plate released" }
+  - { sound: block.bamboo_wood_pressure_plate.click_on, name: "Bamboo Pressure Plate pressed" }
+  - { sound: block.bamboo_wood_trapdoor.close, name: "Bamboo Trapdoor closes" }
+  - { sound: block.bamboo_wood_trapdoor.open, name: "Bamboo Trapdoor opens" }
+  - { sound: block.barrel.close, name: "Barrel closes" }
+  - { sound: block.barrel.open, name: "Barrel opens" }
+  - { sound: block.basalt.break, name: "Basalt broken" }
+  - { sound: block.basalt.fall, name: "Something falls on Basalt" }
+  - { sound: block.basalt.hit, name: "Breaking Basalt" }
+  - { sound: block.basalt.place, name: "Basalt placed" }
+  - { sound: block.basalt.step, name: "Footsteps on Basalt" }
+  - { sound: block.beacon.activate, name: "Beacon activates" }
+  - { sound: block.beacon.ambient, name: "Beacon hums" }
+  - { sound: block.beacon.deactivate, name: "Beacon deactivates" }
+  - { sound: block.beacon.power_select, name: "Beacon power selected" }
+  - { sound: block.beehive.drip, name: "Honey drips" }
+  - { sound: block.beehive.enter, name: "Bee enters hive" }
+  - { sound: block.beehive.exit, name: "Bee leaves hive" }
+  - { sound: block.beehive.shear, name: "Beehive sheared" }
+  - { sound: block.beehive.work, name: "Bees work" }
+  - { sound: block.bell.resonate, name: "Bell resonates" }
+  - { sound: block.bell.use, name: "Bell rings" }
+  - { sound: block.big_dripleaf.break, name: "Big Dripleaf broken" }
+  - { sound: block.big_dripleaf.fall, name: "Something falls on Big Dripleaf" }
+  - { sound: block.big_dripleaf.hit, name: "Breaking Big Dripleaf" }
+  - { sound: block.big_dripleaf.place, name: "Big Dripleaf placed" }
+  - { sound: block.big_dripleaf.step, name: "Footsteps on Big Dripleaf" }
+  - { sound: block.big_dripleaf.tilt_down, name: "Dripleaf tilts down" }
+  - { sound: block.big_dripleaf.tilt_up, name: "Dripleaf tilts up" }
+  - { sound: block.blastfurnace.fire_crackle, name: "Blast Furnace crackles" }
+  - { sound: block.bone_block.break, name: "Bone Block broken" }
+  - { sound: block.bone_block.fall, name: "Something falls on Bone Block" }
+  - { sound: block.bone_block.hit, name: "Breaking Bone Block" }
+  - { sound: block.bone_block.place, name: "Bone Block placed" }
+  - { sound: block.bone_block.step, name: "Footsteps on Bone Block" }
+  - { sound: block.brewing_stand.brew, name: "Brewing Stand bubbles" }
+  - { sound: block.bubble_column.bubble_pop, name: "Bubbles pop" }
+  - { sound: block.bubble_column.upwards_ambient, name: "Bubbles flow" }
+  - { sound: block.bubble_column.upwards_inside, name: "Bubbles whoosh" }
+  - { sound: block.bubble_column.whirlpool_ambient, name: "Bubbles whirl" }
+  - { sound: block.bubble_column.whirlpool_inside, name: "Bubbles zoom" }
+  - { sound: block.cactus_flower.break, name: "Cactus Flower broken" }
+  - { sound: block.cactus_flower.place, name: "Cactus Flower placed" }
+  - { sound: block.cake.add_candle, name: "Cake squishes" }
+  - { sound: block.calcite.break, name: "Calcite broken" }
+  - { sound: block.calcite.fall, name: "Something falls on Calcite" }
+  - { sound: block.calcite.hit, name: "Breaking Calcite" }
+  - { sound: block.calcite.place, name: "Calcite placed" }
+  - { sound: block.calcite.step, name: "Footsteps on Calcite" }
+  - { sound: block.campfire.crackle, name: "Campfire crackles" }
+  - { sound: block.candle.ambient, name: "Candle crackles" }
+  - { sound: block.candle.break, name: "Candle broken" }
+  - { sound: block.candle.extinguish, name: "Candle extinguishes" }
+  - { sound: block.candle.fall, name: "Something falls on Candle" }
+  - { sound: block.candle.hit, name: "Breaking Candle" }
+  - { sound: block.candle.place, name: "Candle placed" }
+  - { sound: block.candle.step, name: "Footsteps on Candle" }
+  - { sound: block.cave_vines.break, name: "Cave Vines broken" }
+  - { sound: block.cave_vines.fall, name: "Something falls on Cave Vines" }
+  - { sound: block.cave_vines.hit, name: "Breaking Cave Vines" }
+  - { sound: block.cave_vines.pick_berries, name: "Glow Berries picked" }
+  - { sound: block.cave_vines.place, name: "Cave Vines placed" }
+  - { sound: block.cave_vines.step, name: "Footsteps on Cave Vines" }
+  - { sound: block.chain.break, name: "Chain broken" }
+  - { sound: block.chain.fall, name: "Something falls on Chain" }
+  - { sound: block.chain.hit, name: "Breaking Chain" }
+  - { sound: block.chain.place, name: "Chain placed" }
+  - { sound: block.chain.step, name: "Footsteps on Chain" }
+  - { sound: block.cherry_leaves.break, name: "Cherry Leaves broken" }
+  - { sound: block.cherry_leaves.fall, name: "Something falls on Cherry Leaves" }
+  - { sound: block.cherry_leaves.hit, name: "Breaking Cherry Leaves" }
+  - { sound: block.cherry_leaves.place, name: "Cherry Leaves placed" }
+  - { sound: block.cherry_leaves.step, name: "Footsteps on Cherry Leaves" }
+  - { sound: block.cherry_sapling.break, name: "Cherry Sapling broken" }
+  - { sound: block.cherry_sapling.fall, name: "Something falls on Cherry Sapling" }
+  - { sound: block.cherry_sapling.hit, name: "Breaking Cherry Sapling" }
+  - { sound: block.cherry_sapling.place, name: "Cherry Sapling placed" }
+  - { sound: block.cherry_sapling.step, name: "Footsteps on Cherry Sapling" }
+  - { sound: block.cherry_wood.break, name: "Cherry Wood broken" }
+  - { sound: block.cherry_wood.fall, name: "Something falls on Cherry Wood" }
+  - { sound: block.cherry_wood.hit, name: "Breaking Cherry Wood" }
+  - { sound: block.cherry_wood.place, name: "Cherry Wood placed" }
+  - { sound: block.cherry_wood.step, name: "Footsteps on Cherry Wood" }
+  - { sound: block.cherry_wood_button.click_off, name: "Cherry Button released" }
+  - { sound: block.cherry_wood_button.click_on, name: "Cherry Button pressed" }
+  - { sound: block.cherry_wood_door.close, name: "Cherry Door creaks shut" }
+  - { sound: block.cherry_wood_door.open, name: "Cherry Door creaks open" }
+  - { sound: block.cherry_wood_fence_gate.close, name: "Cherry Fence Gate creaks shut" }
+  - { sound: block.cherry_wood_fence_gate.open, name: "Cherry Fence Gate creaks open" }
+  - { sound: block.cherry_wood_hanging_sign.break, name: "Cherry Hanging Sign broken" }
+  - { sound: block.cherry_wood_hanging_sign.fall, name: "Something falls on Cherry Hanging Sign" }
+  - { sound: block.cherry_wood_hanging_sign.hit, name: "Breaking Cherry Hanging Sign" }
+  - { sound: block.cherry_wood_hanging_sign.place, name: "Cherry Hanging Sign placed" }
+  - { sound: block.cherry_wood_hanging_sign.step, name: "Footsteps on Cherry Hanging Sign" }
+  - { sound: block.cherry_wood_pressure_plate.click_off, name: "Cherry Pressure Plate released" }
+  - { sound: block.cherry_wood_pressure_plate.click_on, name: "Cherry Pressure Plate pressed" }
+  - { sound: block.cherry_wood_trapdoor.close, name: "Cherry Trapdoor closes" }
+  - { sound: block.cherry_wood_trapdoor.open, name: "Cherry Trapdoor opens" }
+  - { sound: block.chest.close, name: "Chest closes" }
+  - { sound: block.chest.locked, name: "Chest locked" }
+  - { sound: block.chest.open, name: "Chest opens" }
+  - { sound: block.chiseled_bookshelf.break, name: "Chiseled Bookshelf broken" }
+  - { sound: block.chiseled_bookshelf.fall, name: "Something falls on Chiseled Bookshelf" }
+  - { sound: block.chiseled_bookshelf.hit, name: "Breaking Chiseled Bookshelf" }
+  - { sound: block.chiseled_bookshelf.insert, name: "Book placed" }
+  - { sound: block.chiseled_bookshelf.insert.enchanted, name: "Enchanted Book placed" }
+  - { sound: block.chiseled_bookshelf.pickup, name: "Book taken" }
+  - { sound: block.chiseled_bookshelf.pickup.enchanted, name: "Enchanted Book taken" }
+  - { sound: block.chiseled_bookshelf.place, name: "Chiseled Bookshelf placed" }
+  - { sound: block.chiseled_bookshelf.step, name: "Footsteps on Chiseled Bookshelf" }
+  - { sound: block.chorus_flower.death, name: "Chorus Flower withers" }
+  - { sound: block.chorus_flower.grow, name: "Chorus Flower grows" }
+  - { sound: block.cinnabar.break, name: "Cinnabar broken" }
+  - { sound: block.cinnabar.fall, name: "Something falls on Cinnabar" }
+  - { sound: block.cinnabar.hit, name: "Breaking Cinnabar" }
+  - { sound: block.cinnabar.place, name: "Cinnabar placed" }
+  - { sound: block.cinnabar.step, name: "Footsteps on Cinnabar" }
+  - { sound: block.cobweb.break, name: "Cobweb broken" }
+  - { sound: block.cobweb.fall, name: "Something falls on Cobweb" }
+  - { sound: block.cobweb.hit, name: "Breaking Cobweb" }
+  - { sound: block.cobweb.place, name: "Cobweb placed" }
+  - { sound: block.cobweb.step, name: "Footsteps on Cobweb" }
+  - { sound: block.comparator.click, name: "Comparator clicks" }
+  - { sound: block.composter.empty, name: "Composter emptied" }
+  - { sound: block.composter.fill, name: "Composter filled" }
+  - { sound: block.composter.fill_success, name: "Composter level rises" }
+  - { sound: block.composter.ready, name: "Composter composts" }
+  - { sound: block.conduit.activate, name: "Conduit activates" }
+  - { sound: block.conduit.ambient, name: "Conduit pulses" }
+  - { sound: block.conduit.ambient.short, name: "Conduit beats" }
+  - { sound: block.conduit.attack.target, name: "Conduit attacks" }
+  - { sound: block.conduit.deactivate, name: "Conduit deactivates" }
+  - { sound: block.copper.break, name: "Block of Copper broken" }
+  - { sound: block.copper.fall, name: "Something falls on Block of Copper" }
+  - { sound: block.copper.hit, name: "Breaking Block of Copper" }
+  - { sound: block.copper.place, name: "Block of Copper placed" }
+  - { sound: block.copper.step, name: "Footsteps on Block of Copper" }
+  - { sound: block.copper_bulb.break, name: "Copper Bulb broken" }
+  - { sound: block.copper_bulb.fall, name: "Something falls on Copper Bulb" }
+  - { sound: block.copper_bulb.hit, name: "Breaking Copper Bulb" }
+  - { sound: block.copper_bulb.place, name: "Copper Bulb placed" }
+  - { sound: block.copper_bulb.step, name: "Footsteps on Copper Bulb" }
+  - { sound: block.copper_bulb.turn_off, name: "Copper Bulb turns off" }
+  - { sound: block.copper_bulb.turn_on, name: "Copper Bulb turns on" }
+  - { sound: block.copper_chest.close, name: "Copper Chest closes" }
+  - { sound: block.copper_chest.open, name: "Copper Chest opens" }
+  - { sound: block.copper_chest_oxidized.close, name: "Oxidized Copper Chest closes" }
+  - { sound: block.copper_chest_oxidized.open, name: "Oxidized Copper Chest opens" }
+  - { sound: block.copper_chest_weathered.close, name: "Weathered Copper Chest closes" }
+  - { sound: block.copper_chest_weathered.open, name: "Weathered Copper Chest opens" }
+  - { sound: block.copper_door.close, name: "Copper Door closes" }
+  - { sound: block.copper_door.open, name: "Copper Door opens" }
+  - { sound: block.copper_golem_statue.break, name: "Copper Golem Statue broken" }
+  - { sound: block.copper_golem_statue.fall, name: "Something falls on Copper Golem Statue" }
+  - { sound: block.copper_golem_statue.hit, name: "Breaking Copper Golem Statue" }
+  - { sound: block.copper_golem_statue.place, name: "Copper Golem Statue placed" }
+  - { sound: block.copper_golem_statue.step, name: "Footsteps on Copper Golem Statue" }
+  - { sound: block.copper_grate.break, name: "Copper Grate broken" }
+  - { sound: block.copper_grate.fall, name: "Something falls on Copper Grate" }
+  - { sound: block.copper_grate.hit, name: "Breaking Copper Grate" }
+  - { sound: block.copper_grate.place, name: "Copper Grate placed" }
+  - { sound: block.copper_grate.step, name: "Footsteps on Copper Grate" }
+  - { sound: block.copper_trapdoor.close, name: "Copper Trapdoor closes" }
+  - { sound: block.copper_trapdoor.open, name: "Copper Trapdoor opens" }
+  - { sound: block.coral_block.break, name: "Coral Block broken" }
+  - { sound: block.coral_block.fall, name: "Something falls on Coral Block" }
+  - { sound: block.coral_block.hit, name: "Breaking Coral Block" }
+  - { sound: block.coral_block.place, name: "Coral Block placed" }
+  - { sound: block.coral_block.step, name: "Footsteps on Coral Block" }
+  - { sound: block.crafter.craft, name: "Crafter crafts" }
+  - { sound: block.crafter.fail, name: "Crafter fails crafting" }
+  - { sound: block.creaking_heart.break, name: "Creaking Heart broken" }
+  - { sound: block.creaking_heart.fall, name: "Something falls on Creaking Heart" }
+  - { sound: block.creaking_heart.hit, name: "Breaking Creaking Heart" }
+  - { sound: block.creaking_heart.hurt, name: "Creaking Heart grumbles" }
+  - { sound: block.creaking_heart.idle, name: "Creaking Heart murmurs" }
+  - { sound: block.creaking_heart.place, name: "Creaking Heart placed" }
+  - { sound: block.creaking_heart.spawn, name: "Creaking Heart awakens" }
+  - { sound: block.creaking_heart.step, name: "Footsteps on Creaking Heart" }
+  - { sound: block.crop.break, name: "Crops broken" }
+  - { sound: block.deadbush.idle, name: "Dry sounds" }
+  - { sound: block.decorated_pot.break, name: "Decorated Pot broken" }
+  - { sound: block.decorated_pot.fall, name: "Something falls on Decorated Pot" }
+  - { sound: block.decorated_pot.hit, name: "Breaking Decorated Pot" }
+  - { sound: block.decorated_pot.insert, name: "Decorated Pot fills" }
+  - { sound: block.decorated_pot.insert_fail, name: "Decorated Pot wobbles" }
+  - { sound: block.decorated_pot.place, name: "Decorated Pot placed" }
+  - { sound: block.decorated_pot.shatter, name: "Decorated Pot shatters" }
+  - { sound: block.decorated_pot.step, name: "Footsteps on Decorated Pot" }
+  - { sound: block.deepslate.break, name: "Deepslate broken" }
+  - { sound: block.deepslate.fall, name: "Something falls on Deepslate" }
+  - { sound: block.deepslate.hit, name: "Breaking Deepslate" }
+  - { sound: block.deepslate.place, name: "Deepslate placed" }
+  - { sound: block.deepslate.step, name: "Footsteps on Deepslate" }
+  - { sound: block.deepslate_bricks.break, name: "Deepslate Bricks broken" }
+  - { sound: block.deepslate_bricks.fall, name: "Something falls on Deepslate Bricks" }
+  - { sound: block.deepslate_bricks.hit, name: "Breaking Deepslate Bricks" }
+  - { sound: block.deepslate_bricks.place, name: "Deepslate Bricks placed" }
+  - { sound: block.deepslate_bricks.step, name: "Footsteps on Deepslate Bricks" }
+  - { sound: block.deepslate_tiles.break, name: "Deepslate Tiles broken" }
+  - { sound: block.deepslate_tiles.fall, name: "Something falls on Deepslate Tiles" }
+  - { sound: block.deepslate_tiles.hit, name: "Breaking Deepslate Tiles" }
+  - { sound: block.deepslate_tiles.place, name: "Deepslate Tiles placed" }
+  - { sound: block.deepslate_tiles.step, name: "Footsteps on Deepslate Tiles" }
+  - { sound: block.dispenser.dispense, name: "Dispenser dispenses an item" }
+  - { sound: block.dispenser.fail, name: "Dispenser failed" }
+  - { sound: block.dispenser.launch, name: "Dispenser launches an item" }
+  - { sound: block.dried_ghast.ambient, name: "Sounds of dryness" }
+  - { sound: block.dried_ghast.ambient_water, name: "Dried Ghast rehydrates" }
+  - { sound: block.dried_ghast.break, name: "Dried Ghast broken" }
+  - { sound: block.dried_ghast.fall, name: "Something falls on Dried Ghast" }
+  - { sound: block.dried_ghast.place, name: "Dried Ghast placed" }
+  - { sound: block.dried_ghast.place_in_water, name: "Dried Ghast soaks" }
+  - { sound: block.dried_ghast.step, name: "Footsteps on Dried Ghast" }
+  - { sound: block.dried_ghast.transition, name: "Dried Ghast feels better" }
+  - { sound: block.dripstone_block.break, name: "Dripstone Block broken" }
+  - { sound: block.dripstone_block.fall, name: "Something falls on Dripstone Block" }
+  - { sound: block.dripstone_block.hit, name: "Breaking Dripstone Block" }
+  - { sound: block.dripstone_block.place, name: "Dripstone Block placed" }
+  - { sound: block.dripstone_block.step, name: "Footsteps on Dripstone Block" }
+  - { sound: block.dry_grass.ambient, name: "Windy sounds" }
+  - { sound: block.enchantment_table.use, name: "Enchanting Table used" }
+  - { sound: block.end_gateway.spawn, name: "End Gateway appears" }
+  - { sound: block.end_portal.spawn, name: "End Portal opens" }
+  - { sound: block.end_portal_frame.fill, name: "Eye of Ender attaches" }
+  - { sound: block.ender_chest.close, name: "Ender Chest closes" }
+  - { sound: block.ender_chest.open, name: "Ender Chest opens" }
+  - { sound: block.eyeblossom.close, name: "Eyeblossom closes" }
+  - { sound: block.eyeblossom.close_long, name: "Eyeblossom closes slowly" }
+  - { sound: block.eyeblossom.idle, name: "Eyeblossom whispers" }
+  - { sound: block.eyeblossom.open, name: "Eyeblossom opens" }
+  - { sound: block.eyeblossom.open_long, name: "Eyeblossom opens slowly" }
+  - { sound: block.fence_gate.close, name: "Wooden Fence Gate creaks shut" }
+  - { sound: block.fence_gate.open, name: "Wooden Fence Gate creaks open" }
+  - { sound: block.fire.ambient, name: "Fire crackles" }
+  - { sound: block.fire.extinguish, name: "Fire extinguished" }
+  - { sound: block.firefly_bush.idle, name: "Fireflies buzz" }
+  - { sound: block.flowering_azalea.break, name: "Flowering Azalea broken" }
+  - { sound: block.flowering_azalea.fall, name: "Something falls on Flowering Azalea" }
+  - { sound: block.flowering_azalea.hit, name: "Breaking Flowering Azalea" }
+  - { sound: block.flowering_azalea.place, name: "Flowering Azalea placed" }
+  - { sound: block.flowering_azalea.step, name: "Footsteps on Flowering Azalea" }
+  - { sound: block.froglight.break, name: "Froglight broken" }
+  - { sound: block.froglight.fall, name: "Something falls on Froglight" }
+  - { sound: block.froglight.hit, name: "Breaking Froglight" }
+  - { sound: block.froglight.place, name: "Froglight placed" }
+  - { sound: block.froglight.step, name: "Footsteps on Froglight" }
+  - { sound: block.frogspawn.break, name: "Frogspawn broken" }
+  - { sound: block.frogspawn.fall, name: "Something falls on Frogspawn" }
+  - { sound: block.frogspawn.hatch, name: "Tadpole hatches" }
+  - { sound: block.frogspawn.hit, name: "Breaking Frogspawn" }
+  - { sound: block.frogspawn.place, name: "Frogspawn placed" }
+  - { sound: block.frogspawn.step, name: "Footsteps on Frogspawn" }
+  - { sound: block.fungus.break, name: "Fungus broken" }
+  - { sound: block.fungus.fall, name: "Something falls on a fungus" }
+  - { sound: block.fungus.hit, name: "Breaking Fungus" }
+  - { sound: block.fungus.place, name: "Fungus placed" }
+  - { sound: block.fungus.step, name: "Footsteps on Fungus" }
+  - { sound: block.furnace.fire_crackle, name: "Furnace crackles" }
+  - { sound: block.gilded_blackstone.break, name: "Gilded Blackstone broken" }
+  - { sound: block.gilded_blackstone.fall, name: "Something falls on Gilded Blackstone" }
+  - { sound: block.gilded_blackstone.hit, name: "Breaking Gilded Blackstone" }
+  - { sound: block.gilded_blackstone.place, name: "Gilded Blackstone placed" }
+  - { sound: block.gilded_blackstone.step, name: "Footsteps on Gilded Blackstone" }
+  - { sound: block.glass.break, name: "Glass broken" }
+  - { sound: block.glass.fall, name: "Something falls on Glass" }
+  - { sound: block.glass.hit, name: "Breaking Glass" }
+  - { sound: block.glass.place, name: "Glass placed" }
+  - { sound: block.glass.step, name: "Footsteps on Glass" }
+  - { sound: block.grass.break, name: "Grass broken" }
+  - { sound: block.grass.fall, name: "Something falls on Grass" }
+  - { sound: block.grass.hit, name: "Breaking Grass" }
+  - { sound: block.grass.place, name: "Grass placed" }
+  - { sound: block.grass.step, name: "Footsteps on Grass" }
+  - { sound: block.gravel.break, name: "Gravel broken" }
+  - { sound: block.gravel.fall, name: "Something falls on Gravel" }
+  - { sound: block.gravel.hit, name: "Breaking Gravel" }
+  - { sound: block.gravel.place, name: "Gravel placed" }
+  - { sound: block.gravel.step, name: "Footsteps on Gravel" }
+  - { sound: block.grindstone.use, name: "Grindstone used" }
+  - { sound: block.growing_plant.crop, name: "Plant cropped" }
+  - { sound: block.hanging_roots.break, name: "Hanging Roots broken" }
+  - { sound: block.hanging_roots.fall, name: "Something falls on Hanging Roots" }
+  - { sound: block.hanging_roots.hit, name: "Breaking Hanging Roots" }
+  - { sound: block.hanging_roots.place, name: "Hanging Roots placed" }
+  - { sound: block.hanging_roots.step, name: "Footsteps on Hanging Roots" }
+  - { sound: block.hanging_sign.break, name: "Hanging Sign broken" }
+  - { sound: block.hanging_sign.fall, name: "Something falls on Hanging Sign" }
+  - { sound: block.hanging_sign.hit, name: "Breaking Hanging Sign" }
+  - { sound: block.hanging_sign.place, name: "Hanging Sign placed" }
+  - { sound: block.hanging_sign.step, name: "Footsteps on Hanging Sign" }
+  - { sound: block.hanging_sign.waxed_interact_fail, name: "Waxed Hanging Sign wobbles" }
+  - { sound: block.heavy_core.break, name: "Heavy Core broken" }
+  - { sound: block.heavy_core.fall, name: "Something falls on Heavy Core" }
+  - { sound: block.heavy_core.hit, name: "Breaking Heavy Core" }
+  - { sound: block.heavy_core.place, name: "Heavy Core placed" }
+  - { sound: block.heavy_core.step, name: "Footsteps on Heavy Core" }
+  - { sound: block.honey_block.break, name: "Honey Block broken" }
+  - { sound: block.honey_block.fall, name: "Something falls on Honey Block" }
+  - { sound: block.honey_block.hit, name: "Breaking Honey Block" }
+  - { sound: block.honey_block.place, name: "Honey Block placed" }
+  - { sound: block.honey_block.slide, name: "Sliding down a honey block" }
+  - { sound: block.honey_block.step, name: "Footsteps on Honey Block" }
+  - { sound: block.iron.break, name: "Block of Iron broken" }
+  - { sound: block.iron.fall, name: "Something falls on Block of Iron" }
+  - { sound: block.iron.hit, name: "Breaking Block of Iron" }
+  - { sound: block.iron.place, name: "Block of Iron placed" }
+  - { sound: block.iron.step, name: "Footsteps on Block of Iron" }
+  - { sound: block.iron_door.close, name: "Iron Door closes" }
+  - { sound: block.iron_door.open, name: "Iron Door opens" }
+  - { sound: block.iron_trapdoor.close, name: "Iron Trapdoor closes" }
+  - { sound: block.iron_trapdoor.open, name: "Iron Trapdoor opens" }
+  - { sound: block.ladder.break, name: "Ladder broken" }
+  - { sound: block.ladder.fall, name: "Something falls on Ladder" }
+  - { sound: block.ladder.hit, name: "Breaking Ladder" }
+  - { sound: block.ladder.place, name: "Ladder placed" }
+  - { sound: block.ladder.step, name: "Footsteps on Ladder" }
+  - { sound: block.lantern.break, name: "Lantern broken" }
+  - { sound: block.lantern.fall, name: "Something falls on Lantern" }
+  - { sound: block.lantern.hit, name: "Breaking Lantern" }
+  - { sound: block.lantern.place, name: "Lantern placed" }
+  - { sound: block.lantern.step, name: "Footsteps on Lantern" }
+  - { sound: block.large_amethyst_bud.break, name: "Large Amethyst Bud broken" }
+  - { sound: block.large_amethyst_bud.place, name: "Large Amethyst Bud placed" }
+  - { sound: block.lava.ambient, name: "Lava bubbles" }
+  - { sound: block.lava.extinguish, name: "Lava hisses" }
+  - { sound: block.lava.pop, name: "Lava pops" }
+  - { sound: block.leaf_litter.break, name: "Leaf Litter broken" }
+  - { sound: block.leaf_litter.fall, name: "Something falls on Leaf Litter" }
+  - { sound: block.leaf_litter.hit, name: "Breaking Leaf Litter" }
+  - { sound: block.leaf_litter.place, name: "Leaf Litter placed" }
+  - { sound: block.leaf_litter.step, name: "Footsteps on Leaf Litter" }
+  - { sound: block.lever.click, name: "Lever clicks" }
+  - { sound: block.lily_pad.place, name: "Lily Pad placed" }
+  - { sound: block.lodestone.break, name: "Lodestone broken" }
+  - { sound: block.lodestone.fall, name: "Something falls on Lodestone" }
+  - { sound: block.lodestone.hit, name: "Breaking Lodestone" }
+  - { sound: block.lodestone.place, name: "Lodestone placed" }
+  - { sound: block.lodestone.step, name: "Footsteps on Lodestone" }
+  - { sound: block.mangrove_roots.break, name: "Mangrove Roots broken" }
+  - { sound: block.mangrove_roots.fall, name: "Something falls on Mangrove Roots" }
+  - { sound: block.mangrove_roots.hit, name: "Breaking Mangrove Roots" }
+  - { sound: block.mangrove_roots.place, name: "Mangrove Roots placed" }
+  - { sound: block.mangrove_roots.step, name: "Footsteps on Mangrove Roots" }
+  - { sound: block.medium_amethyst_bud.break, name: "Medium Amethyst Bud broken" }
+  - { sound: block.medium_amethyst_bud.place, name: "Medium Amethyst Bud placed" }
+  - { sound: block.metal.break, name: "Metal broken" }
+  - { sound: block.metal.fall, name: "Something falls on Metal" }
+  - { sound: block.metal.hit, name: "Breaking Metal" }
+  - { sound: block.metal.place, name: "Metal placed" }
+  - { sound: block.metal.step, name: "Footsteps on Metal" }
+  - { sound: block.metal_pressure_plate.click_off, name: "Metal Pressure Plate released" }
+  - { sound: block.metal_pressure_plate.click_on, name: "Metal Pressure Plate pressed" }
+  - { sound: block.moss.break, name: "Moss Block broken" }
+  - { sound: block.moss.fall, name: "Something falls on Moss Block" }
+  - { sound: block.moss.hit, name: "Breaking Moss Block" }
+  - { sound: block.moss.place, name: "Moss Block placed" }
+  - { sound: block.moss.step, name: "Footsteps on Moss Block" }
+  - { sound: block.moss_carpet.break, name: "Moss Carpet broken" }
+  - { sound: block.moss_carpet.fall, name: "Something falls on Moss Carpet" }
+  - { sound: block.moss_carpet.hit, name: "Breaking Moss Carpet" }
+  - { sound: block.moss_carpet.place, name: "Moss Carpet placed" }
+  - { sound: block.moss_carpet.step, name: "Footsteps on Moss Carpet" }
+  - { sound: block.mud.break, name: "Mud broken" }
+  - { sound: block.mud.fall, name: "Something falls on Mud" }
+  - { sound: block.mud.hit, name: "Breaking Mud" }
+  - { sound: block.mud.place, name: "Mud placed" }
+  - { sound: block.mud.step, name: "Footsteps on Mud" }
+  - { sound: block.mud_bricks.break, name: "Mud Bricks broken" }
+  - { sound: block.mud_bricks.fall, name: "Something falls on Mud Bricks" }
+  - { sound: block.mud_bricks.hit, name: "Breaking Mud Bricks" }
+  - { sound: block.mud_bricks.place, name: "Mud Bricks placed" }
+  - { sound: block.mud_bricks.step, name: "Footsteps on Mud Bricks" }
+  - { sound: block.muddy_mangrove_roots.break, name: "Muddy Mangrove Roots broken" }
+  - { sound: block.muddy_mangrove_roots.fall, name: "Something falls on Muddy Mangrove Roots" }
+  - { sound: block.muddy_mangrove_roots.hit, name: "Breaking Muddy Mangrove Roots" }
+  - { sound: block.muddy_mangrove_roots.place, name: "Muddy Mangrove Roots placed" }
+  - { sound: block.muddy_mangrove_roots.step, name: "Footsteps on Muddy Mangrove Roots" }
+  - { sound: block.nether_bricks.break, name: "Nether Bricks broken" }
+  - { sound: block.nether_bricks.fall, name: "Something falls on Nether Bricks" }
+  - { sound: block.nether_bricks.hit, name: "Breaking Nether Bricks" }
+  - { sound: block.nether_bricks.place, name: "Nether Bricks placed" }
+  - { sound: block.nether_bricks.step, name: "Footsteps on Nether Bricks" }
+  - { sound: block.nether_gold_ore.break, name: "Nether Gold Ore broken" }
+  - { sound: block.nether_gold_ore.fall, name: "Something falls on Nether Gold Ore" }
+  - { sound: block.nether_gold_ore.hit, name: "Breaking Nether Gold Ore" }
+  - { sound: block.nether_gold_ore.place, name: "Nether Gold Ore placed" }
+  - { sound: block.nether_gold_ore.step, name: "Footsteps on Nether Gold Ore" }
+  - { sound: block.nether_ore.break, name: "Nether Ore broken" }
+  - { sound: block.nether_ore.fall, name: "Something falls on Nether Ore" }
+  - { sound: block.nether_ore.hit, name: "Breaking Nether Ore" }
+  - { sound: block.nether_ore.place, name: "Nether Ore placed" }
+  - { sound: block.nether_ore.step, name: "Footsteps on Nether Ore" }
+  - { sound: block.nether_sprouts.break, name: "Nether Sprouts broken" }
+  - { sound: block.nether_sprouts.fall, name: "Something falls on Nether Sprouts" }
+  - { sound: block.nether_sprouts.hit, name: "Breaking Nether Sprouts" }
+  - { sound: block.nether_sprouts.place, name: "Nether Sprouts placed" }
+  - { sound: block.nether_sprouts.step, name: "Footsteps on Nether Sprouts" }
+  - { sound: block.nether_wart.break, name: "Nether Wart broken" }
+  - { sound: block.nether_wood.break, name: "Nether Wood broken" }
+  - { sound: block.nether_wood.fall, name: "Something falls on Nether Wood" }
+  - { sound: block.nether_wood.hit, name: "Breaking Nether Wood" }
+  - { sound: block.nether_wood.place, name: "Nether Wood placed" }
+  - { sound: block.nether_wood.step, name: "Footsteps on Nether Wood" }
+  - { sound: block.nether_wood_button.click_off, name: "Nether Wood Button released" }
+  - { sound: block.nether_wood_button.click_on, name: "Nether Wood Button pressed" }
+  - { sound: block.nether_wood_door.close, name: "Nether Wood Door creaks shut" }
+  - { sound: block.nether_wood_door.open, name: "Nether Wood Door creaks open" }
+  - { sound: block.nether_wood_fence_gate.close, name: "Nether Wood Fence Gate creaks shut" }
+  - { sound: block.nether_wood_fence_gate.open, name: "Nether Wood Fence Gate creaks open" }
+  - { sound: block.nether_wood_hanging_sign.break, name: "Nether Wood Hanging Sign broken" }
+  - { sound: block.nether_wood_hanging_sign.fall, name: "Something falls on Nether Wood Hanging Sign" }
+  - { sound: block.nether_wood_hanging_sign.hit, name: "Breaking Nether Wood Hanging Sign" }
+  - { sound: block.nether_wood_hanging_sign.place, name: "Nether Wood Hanging Sign placed" }
+  - { sound: block.nether_wood_hanging_sign.step, name: "Footsteps on Nether Wood Hanging Sign" }
+  - { sound: block.nether_wood_pressure_plate.click_off, name: "Nether Wood Pressure Plate released" }
+  - { sound: block.nether_wood_pressure_plate.click_on, name: "Nether Wood Pressure Plate pressed" }
+  - { sound: block.nether_wood_trapdoor.close, name: "Nether Wood Trapdoor closes" }
+  - { sound: block.nether_wood_trapdoor.open, name: "Nether Wood Trapdoor opens" }
+  - { sound: block.netherite_block.break, name: "Block of Netherite broken" }
+  - { sound: block.netherite_block.fall, name: "Something falls on Block of Netherite" }
+  - { sound: block.netherite_block.hit, name: "Breaking Block of Netherite" }
+  - { sound: block.netherite_block.place, name: "Block of Netherite placed" }
+  - { sound: block.netherite_block.step, name: "Footsteps on Block of Netherite" }
+  - { sound: block.netherrack.break, name: "Netherrack broken" }
+  - { sound: block.netherrack.fall, name: "Something falls on Netherrack" }
+  - { sound: block.netherrack.hit, name: "Breaking Netherrack" }
+  - { sound: block.netherrack.place, name: "Netherrack placed" }
+  - { sound: block.netherrack.step, name: "Footsteps on Netherrack" }
+  - { sound: block.note_block.banjo, name: "Note Block - Banjo" }
+  - { sound: block.note_block.basedrum, name: "Note Block - Bass Drum" }
+  - { sound: block.note_block.bass, name: "Note Block - Bass" }
+  - { sound: block.note_block.bell, name: "Note Block - Bell" }
+  - { sound: block.note_block.bit, name: "Note Block - Bit" }
+  - { sound: block.note_block.chime, name: "Note Block - Chime" }
+  - { sound: block.note_block.cow_bell, name: "Note Block - Cow Bell" }
+  - { sound: block.note_block.didgeridoo, name: "Note Block - Didgeridoo" }
+  - { sound: block.note_block.flute, name: "Note Block - Flute" }
+  - { sound: block.note_block.guitar, name: "Note Block - Guitar" }
+  - { sound: block.note_block.harp, name: "Note Block - Harp" }
+  - { sound: block.note_block.hat, name: "Note Block - Hi-hat" }
+  - { sound: block.note_block.imitate.creeper, name: "Note Block imitates Creeper" }
+  - { sound: block.note_block.imitate.ender_dragon, name: "Note Block imitates Dragon" }
+  - { sound: block.note_block.imitate.piglin, name: "Note Block imitates Piglin" }
+  - { sound: block.note_block.imitate.skeleton, name: "Note Block imitates Skeleton" }
+  - { sound: block.note_block.imitate.wither_skeleton, name: "Note Block imitates Wither Skeleton" }
+  - { sound: block.note_block.imitate.zombie, name: "Note Block imitates Zombie" }
+  - { sound: block.note_block.iron_xylophone, name: "Note Block - Iron Xylophone" }
+  - { sound: block.note_block.pling, name: "Note Block - Pling" }
+  - { sound: block.note_block.snare, name: "Note Block - Snare Drum" }
+  - { sound: block.note_block.trumpet, name: "Note Block - Trumpet" }
+  - { sound: block.note_block.trumpet_exposed, name: "Note Block - Exposed Trumpet" }
+  - { sound: block.note_block.trumpet_oxidized, name: "Note Block - Oxidized Trumpet" }
+  - { sound: block.note_block.trumpet_weathered, name: "Note Block - Weathered Trumpet" }
+  - { sound: block.note_block.xylophone, name: "Note Block - Xylophone" }
+  - { sound: block.nylium.break, name: "Nylium broken" }
+  - { sound: block.nylium.fall, name: "Something falls on Nylium" }
+  - { sound: block.nylium.hit, name: "Breaking Nylium" }
+  - { sound: block.nylium.place, name: "Nylium placed" }
+  - { sound: block.nylium.step, name: "Footsteps on Nylium" }
+  - { sound: block.packed_mud.break, name: "Packed Mud broken" }
+  - { sound: block.packed_mud.fall, name: "Something falls on Packed Mud" }
+  - { sound: block.packed_mud.hit, name: "Breaking Packed Mud" }
+  - { sound: block.packed_mud.place, name: "Packed Mud placed" }
+  - { sound: block.packed_mud.step, name: "Footsteps on Packed Mud" }
+  - { sound: block.pale_hanging_moss.idle, name: "Pale Hanging Moss rustles" }
+  - { sound: block.pink_petals.break, name: "Pink Petals broken" }
+  - { sound: block.pink_petals.fall, name: "Something falls on Pink Petals" }
+  - { sound: block.pink_petals.hit, name: "Breaking Pink Petals" }
+  - { sound: block.pink_petals.place, name: "Pink Petals placed" }
+  - { sound: block.pink_petals.step, name: "Footsteps on Pink Petals" }
+  - { sound: block.piston.contract, name: "Piston retracts" }
+  - { sound: block.piston.extend, name: "Piston extends" }
+  - { sound: block.pointed_dripstone.break, name: "Pointed Dripstone broken" }
+  - { sound: block.pointed_dripstone.drip_lava, name: "Lava drips" }
+  - { sound: block.pointed_dripstone.drip_lava_into_cauldron, name: "Lava drips into Cauldron" }
+  - { sound: block.pointed_dripstone.drip_water, name: "Water drips" }
+  - { sound: block.pointed_dripstone.drip_water_into_cauldron, name: "Water drips into Cauldron" }
+  - { sound: block.pointed_dripstone.fall, name: "Something falls on Pointed Dripstone" }
+  - { sound: block.pointed_dripstone.hit, name: "Breaking Pointed Dripstone" }
+  - { sound: block.pointed_dripstone.land, name: "Stalactite lands" }
+  - { sound: block.pointed_dripstone.place, name: "Pointed Dripstone placed" }
+  - { sound: block.pointed_dripstone.step, name: "Footsteps on Pointed Dripstone" }
+  - { sound: block.polished_deepslate.break, name: "Polished Deepslate broken" }
+  - { sound: block.polished_deepslate.fall, name: "Something falls on Polished Deepslate" }
+  - { sound: block.polished_deepslate.hit, name: "Breaking Polished Deepslate" }
+  - { sound: block.polished_deepslate.place, name: "Polished Deepslate placed" }
+  - { sound: block.polished_deepslate.step, name: "Footsteps on Polished Deepslate" }
+  - { sound: block.polished_tuff.break, name: "Polished Tuff broken" }
+  - { sound: block.polished_tuff.fall, name: "Something falls on Polished Tuff" }
+  - { sound: block.polished_tuff.hit, name: "Breaking Polished Tuff" }
+  - { sound: block.polished_tuff.place, name: "Polished Tuff placed" }
+  - { sound: block.polished_tuff.step, name: "Footsteps on Polished Tuff" }
+  - { sound: block.poplar_leaves.ambient, name: "Leaves rustling" }
+  - { sound: block.poplar_leaves.break, name: "Poplar Leaves broken" }
+  - { sound: block.poplar_leaves.fall, name: "Something falls on Poplar Leaves" }
+  - { sound: block.poplar_leaves.hit, name: "Breaking Poplar Leaves" }
+  - { sound: block.poplar_leaves.place, name: "Poplar Leaves placed" }
+  - { sound: block.poplar_leaves.step, name: "Footsteps on Poplar Leaves" }
+  - { sound: block.portal.ambient, name: "Portal whooshes" }
+  - { sound: block.portal.travel, name: "Portal noise fades" }
+  - { sound: block.portal.trigger, name: "Portal noise intensifies" }
+  - { sound: block.potent_sulfur.break, name: "Potent Sulfur broken" }
+  - { sound: block.potent_sulfur.fall, name: "Something falls on Potent Sulfur" }
+  - { sound: block.potent_sulfur.geyser_continuous_eruption, name: "Sulfur spring keeps bursting" }
+  - { sound: block.potent_sulfur.geyser_continuous_eruption_active, name: "Active sulfur spring keeps bursting" }
+  - { sound: block.potent_sulfur.geyser_eruption, name: "Sulfur spring bursts" }
+  - { sound: block.potent_sulfur.geyser_eruption_active, name: "Active sulfur spring bursts" }
+  - { sound: block.potent_sulfur.hit, name: "Breaking Potent Sulfur" }
+  - { sound: block.potent_sulfur.noxious_gas, name: "Noxious gas appears" }
+  - { sound: block.potent_sulfur.place, name: "Potent Sulfur placed" }
+  - { sound: block.potent_sulfur.step, name: "Footsteps on Potent Sulfur" }
+  - { sound: block.powder_snow.break, name: "Powder Snow broken" }
+  - { sound: block.powder_snow.fall, name: "Something falls on Powder Snow" }
+  - { sound: block.powder_snow.hit, name: "Breaking Powder Snow" }
+  - { sound: block.powder_snow.place, name: "Powder Snow placed" }
+  - { sound: block.powder_snow.step, name: "Footsteps on Powder Snow" }
+  - { sound: block.pumpkin.carve, name: "Shears carve" }
+  - { sound: block.red_shrub.break, name: "Red Shrub broken" }
+  - { sound: block.red_shrub.place, name: "Red Shrub placed" }
+  - { sound: block.redstone_torch.burnout, name: "Torch fizzes" }
+  - { sound: block.resin.break, name: "Block of Resin broken" }
+  - { sound: block.resin.fall, name: "Something falls on Block of Resin" }
+  - { sound: block.resin.place, name: "Block of Resin placed" }
+  - { sound: block.resin.step, name: "Footsteps on Block of Resin" }
+  - { sound: block.resin_bricks.break, name: "Resin Bricks broken" }
+  - { sound: block.resin_bricks.fall, name: "Something falls on Resin Bricks" }
+  - { sound: block.resin_bricks.hit, name: "Breaking Resin Bricks" }
+  - { sound: block.resin_bricks.place, name: "Resin Bricks placed" }
+  - { sound: block.resin_bricks.step, name: "Footsteps on Resin Bricks" }
+  - { sound: block.respawn_anchor.ambient, name: "Respawn Anchor whooshes" }
+  - { sound: block.respawn_anchor.charge, name: "Respawn Anchor is charged" }
+  - { sound: block.respawn_anchor.deplete, name: "Respawn Anchor depletes" }
+  - { sound: block.respawn_anchor.set_spawn, name: "Respawn Anchor sets spawn" }
+  - { sound: block.rooted_dirt.break, name: "Rooted Dirt broken" }
+  - { sound: block.rooted_dirt.fall, name: "Something falls on Rooted Dirt" }
+  - { sound: block.rooted_dirt.hit, name: "Breaking Rooted Dirt" }
+  - { sound: block.rooted_dirt.place, name: "Rooted Dirt placed" }
+  - { sound: block.rooted_dirt.step, name: "Footsteps on Rooted Dirt" }
+  - { sound: block.roots.break, name: "Roots broken" }
+  - { sound: block.roots.fall, name: "Something falls on Roots" }
+  - { sound: block.roots.hit, name: "Breaking Roots" }
+  - { sound: block.roots.place, name: "Roots placed" }
+  - { sound: block.roots.step, name: "Footsteps on Roots" }
+  - { sound: block.sand.break, name: "Sand broken" }
+  - { sound: block.sand.fall, name: "Something falls on Sand" }
+  - { sound: block.sand.hit, name: "Breaking Sand" }
+  - { sound: block.sand.idle, name: "Sandy sounds" }
+  - { sound: block.sand.place, name: "Sand placed" }
+  - { sound: block.sand.step, name: "Footsteps on Sand" }
+  - { sound: block.scaffolding.break, name: "Scaffolding broken" }
+  - { sound: block.scaffolding.fall, name: "Something falls on Scaffolding" }
+  - { sound: block.scaffolding.hit, name: "Breaking Scaffolding" }
+  - { sound: block.scaffolding.place, name: "Scaffolding placed" }
+  - { sound: block.scaffolding.step, name: "Footsteps on Scaffolding" }
+  - { sound: block.sculk.break, name: "Sculk broken" }
+  - { sound: block.sculk.charge, name: "Sculk bubbles" }
+  - { sound: block.sculk.fall, name: "Something falls on Sculk" }
+  - { sound: block.sculk.hit, name: "Breaking Sculk" }
+  - { sound: block.sculk.place, name: "Sculk placed" }
+  - { sound: block.sculk.spread, name: "Sculk spreads" }
+  - { sound: block.sculk.step, name: "Footsteps on Sculk" }
+  - { sound: block.sculk_catalyst.bloom, name: "Sculk Catalyst blooms" }
+  - { sound: block.sculk_catalyst.break, name: "Sculk Catalyst broken" }
+  - { sound: block.sculk_catalyst.fall, name: "Something falls on Sculk Catalyst" }
+  - { sound: block.sculk_catalyst.hit, name: "Breaking Sculk Catalyst" }
+  - { sound: block.sculk_catalyst.place, name: "Sculk Catalyst placed" }
+  - { sound: block.sculk_catalyst.step, name: "Footsteps on Sculk Catalyst" }
+  - { sound: block.sculk_sensor.break, name: "Sculk Sensor broken" }
+  - { sound: block.sculk_sensor.clicking, name: "Sculk Sensor clicks" }
+  - { sound: block.sculk_sensor.clicking_stop, name: "Sculk Sensor stops clicking" }
+  - { sound: block.sculk_sensor.fall, name: "Something falls on Sculk Sensor" }
+  - { sound: block.sculk_sensor.hit, name: "Breaking Sculk Sensor" }
+  - { sound: block.sculk_sensor.place, name: "Sculk Sensor placed" }
+  - { sound: block.sculk_sensor.step, name: "Footsteps on Sculk Sensor" }
+  - { sound: block.sculk_shrieker.break, name: "Sculk Shrieker broken" }
+  - { sound: block.sculk_shrieker.fall, name: "Something falls on Sculk Shrieker" }
+  - { sound: block.sculk_shrieker.hit, name: "Breaking Sculk Shrieker" }
+  - { sound: block.sculk_shrieker.place, name: "Sculk Shrieker placed" }
+  - { sound: block.sculk_shrieker.shriek, name: "Sculk Shrieker shrieks" }
+  - { sound: block.sculk_shrieker.step, name: "Footsteps on Sculk Shrieker" }
+  - { sound: block.sculk_vein.break, name: "Sculk Vein broken" }
+  - { sound: block.sculk_vein.fall, name: "Something falls on Sculk Vein" }
+  - { sound: block.sculk_vein.hit, name: "Breaking Sculk Vein" }
+  - { sound: block.sculk_vein.place, name: "Sculk Vein placed" }
+  - { sound: block.sculk_vein.step, name: "Footsteps on Sculk Vein" }
+  - { sound: block.shelf.activate, name: "Shelf activates" }
+  - { sound: block.shelf.break, name: "Shelf broken" }
+  - { sound: block.shelf.deactivate, name: "Shelf deactivates" }
+  - { sound: block.shelf.fall, name: "Something falls on Shelf" }
+  - { sound: block.shelf.hit, name: "Breaking Shelf" }
+  - { sound: block.shelf.multi_swap, name: "Items swap" }
+  - { sound: block.shelf.place, name: "Shelf placed" }
+  - { sound: block.shelf.place_item, name: "Item placed" }
+  - { sound: block.shelf.single_swap, name: "Item swaps" }
+  - { sound: block.shelf.step, name: "Footsteps on Shelf" }
+  - { sound: block.shelf.take_item, name: "Item taken" }
+  - { sound: block.shelf_mushroom.bounce, name: "Something bounces on a Shelf Mushroom" }
+  - { sound: block.shelf_mushroom.break, name: "Shelf Mushroom broken" }
+  - { sound: block.shelf_mushroom.fall, name: "Something falls on Shelf Mushroom" }
+  - { sound: block.shelf_mushroom.place, name: "Shelf Mushroom placed" }
+  - { sound: block.shelf_mushroom.step, name: "Footsteps on Shelf Mushroom" }
+  - { sound: block.shroomlight.break, name: "Shroomlight broken" }
+  - { sound: block.shroomlight.fall, name: "Something falls on Shroomlight" }
+  - { sound: block.shroomlight.hit, name: "Breaking Shroomlight" }
+  - { sound: block.shroomlight.place, name: "Shroomlight placed" }
+  - { sound: block.shroomlight.step, name: "Footsteps on Shroomlight" }
+  - { sound: block.shulker_box.close, name: "Shulker box closes" }
+  - { sound: block.shulker_box.open, name: "Shulker box opens" }
+  - { sound: block.sign.waxed_interact_fail, name: "Waxed Sign wobbles" }
+  - { sound: block.slime_block.break, name: "Slime Block broken" }
+  - { sound: block.slime_block.fall, name: "Something falls on Slime Block" }
+  - { sound: block.slime_block.hit, name: "Breaking Slime Block" }
+  - { sound: block.slime_block.place, name: "Slime Block placed" }
+  - { sound: block.slime_block.step, name: "Footsteps on Slime Block" }
+  - { sound: block.small_amethyst_bud.break, name: "Small Amethyst Bud broken" }
+  - { sound: block.small_amethyst_bud.place, name: "Small Amethyst Bud placed" }
+  - { sound: block.small_dripleaf.break, name: "Small Dripleaf broken" }
+  - { sound: block.small_dripleaf.fall, name: "Something falls on Small Dripleaf" }
+  - { sound: block.small_dripleaf.hit, name: "Breaking Small Dripleaf" }
+  - { sound: block.small_dripleaf.place, name: "Small Dripleaf placed" }
+  - { sound: block.small_dripleaf.step, name: "Footsteps on Small Dripleaf" }
+  - { sound: block.smithing_table.use, name: "Smithing Table used" }
+  - { sound: block.smoker.smoke, name: "Smoker smokes" }
+  - { sound: block.sniffer_egg.crack, name: "Sniffer Egg cracks" }
+  - { sound: block.sniffer_egg.hatch, name: "Sniffer Egg hatches" }
+  - { sound: block.sniffer_egg.plop, name: "Sniffer plops" }
+  - { sound: block.snow.break, name: "Snow broken" }
+  - { sound: block.snow.fall, name: "Something falls on Snow" }
+  - { sound: block.snow.hit, name: "Breaking Snow" }
+  - { sound: block.snow.place, name: "Snow placed" }
+  - { sound: block.snow.step, name: "Footsteps on Snow" }
+  - { sound: block.soul_sand.break, name: "Soul Sand broken" }
+  - { sound: block.soul_sand.fall, name: "Something falls on Soul Sand" }
+  - { sound: block.soul_sand.hit, name: "Breaking Soul Sand" }
+  - { sound: block.soul_sand.place, name: "Soul Sand placed" }
+  - { sound: block.soul_sand.step, name: "Footsteps on Soul Sand" }
+  - { sound: block.soul_soil.break, name: "Soul Soil broken" }
+  - { sound: block.soul_soil.fall, name: "Something falls on Soul Soil" }
+  - { sound: block.soul_soil.hit, name: "Breaking Soul Soil" }
+  - { sound: block.soul_soil.place, name: "Soul Soil placed" }
+  - { sound: block.soul_soil.step, name: "Footsteps on Soul Soil" }
+  - { sound: block.spawner.break, name: "Monster Spawner broken" }
+  - { sound: block.spawner.fall, name: "Something falls on Monster Spawner" }
+  - { sound: block.spawner.hit, name: "Breaking Monster Spawner" }
+  - { sound: block.spawner.place, name: "Monster Spawner placed" }
+  - { sound: block.spawner.step, name: "Footsteps on Monster Spawner" }
+  - { sound: block.sponge.absorb, name: "Sponge sucks" }
+  - { sound: block.sponge.break, name: "Sponge broken" }
+  - { sound: block.sponge.fall, name: "Something falls on Sponge" }
+  - { sound: block.sponge.hit, name: "Breaking Sponge" }
+  - { sound: block.sponge.place, name: "Sponge placed" }
+  - { sound: block.sponge.step, name: "Footsteps on Sponge" }
+  - { sound: block.spore_blossom.break, name: "Spore Blossom broken" }
+  - { sound: block.spore_blossom.fall, name: "Something falls on Spore Blossom" }
+  - { sound: block.spore_blossom.hit, name: "Breaking Spore Blossom" }
+  - { sound: block.spore_blossom.place, name: "Spore Blossom placed" }
+  - { sound: block.spore_blossom.step, name: "Footsteps on Spore Blossom" }
+  - { sound: block.stem.break, name: "Stem broken" }
+  - { sound: block.stem.fall, name: "Something falls on Stem" }
+  - { sound: block.stem.hit, name: "Breaking Stem" }
+  - { sound: block.stem.place, name: "Stem placed" }
+  - { sound: block.stem.step, name: "Footsteps on Stem" }
+  - { sound: block.stone.break, name: "Stone broken" }
+  - { sound: block.stone.fall, name: "Something falls on Stone" }
+  - { sound: block.stone.hit, name: "Breaking Stone" }
+  - { sound: block.stone.place, name: "Stone placed" }
+  - { sound: block.stone.step, name: "Footsteps on Stone" }
+  - { sound: block.stone_button.click_off, name: "Stone Button released" }
+  - { sound: block.stone_button.click_on, name: "Stone Button pressed" }
+  - { sound: block.stone_pressure_plate.click_off, name: "Stone Pressure Plate released" }
+  - { sound: block.stone_pressure_plate.click_on, name: "Stone Pressure Plate pressed" }
+  - { sound: block.straw_bed.break, name: "Straw Bed broken" }
+  - { sound: block.straw_bed.break_leave, name: "Straw Bed loses straw" }
+  - { sound: block.straw_bed.fall, name: "Something falls on Straw Bed" }
+  - { sound: block.straw_bed.hit, name: "Breaking Straw Bed" }
+  - { sound: block.straw_bed.place, name: "Straw Bed placed" }
+  - { sound: block.straw_bed.step, name: "Footsteps on Straw Bed" }
+  - { sound: block.sulfur.break, name: "Sulfur broken" }
+  - { sound: block.sulfur.fall, name: "Something falls on Sulfur" }
+  - { sound: block.sulfur.hit, name: "Breaking Sulfur" }
+  - { sound: block.sulfur.place, name: "Sulfur placed" }
+  - { sound: block.sulfur.step, name: "Footsteps on Sulfur" }
+  - { sound: block.sulfur_spike.break, name: "Sulfur Spike broken" }
+  - { sound: block.sulfur_spike.fall, name: "Something falls on Sulfur Spike" }
+  - { sound: block.sulfur_spike.hit, name: "Breaking Sulfur Spike" }
+  - { sound: block.sulfur_spike.land, name: "Sulfur Spike lands" }
+  - { sound: block.sulfur_spike.place, name: "Sulfur Spike placed" }
+  - { sound: block.sulfur_spike.step, name: "Footsteps on Sulfur Spike" }
+  - { sound: block.suspicious_gravel.break, name: "Suspicious Gravel broken" }
+  - { sound: block.suspicious_gravel.fall, name: "Something falls on Suspicious Gravel" }
+  - { sound: block.suspicious_gravel.hit, name: "Breaking Suspicious Gravel" }
+  - { sound: block.suspicious_gravel.place, name: "Suspicious Gravel placed" }
+  - { sound: block.suspicious_gravel.step, name: "Footsteps on Suspicious Gravel" }
+  - { sound: block.suspicious_sand.break, name: "Suspicious Sand broken" }
+  - { sound: block.suspicious_sand.fall, name: "Something falls on Suspicious Sand" }
+  - { sound: block.suspicious_sand.hit, name: "Breaking Suspicious Sand" }
+  - { sound: block.suspicious_sand.place, name: "Suspicious Sand placed" }
+  - { sound: block.suspicious_sand.step, name: "Footsteps on Suspicious Sand" }
+  - { sound: block.sweet_berry_bush.break, name: "Sweet Berry Bush broken" }
+  - { sound: block.sweet_berry_bush.pick_berries, name: "Sweet Berries picked" }
+  - { sound: block.sweet_berry_bush.place, name: "Sweet Berry Bush placed" }
+  - { sound: block.trial_spawner.about_to_spawn_item, name: "Ominous item prepares" }
+  - { sound: block.trial_spawner.ambient, name: "Trial Spawner crackles" }
+  - { sound: block.trial_spawner.ambient_ominous, name: "Ominous crackling" }
+  - { sound: block.trial_spawner.break, name: "Trial Spawner broken" }
+  - { sound: block.trial_spawner.close_shutter, name: "Trial Spawner closes" }
+  - { sound: block.trial_spawner.detect_player, name: "Trial Spawner charges up" }
+  - { sound: block.trial_spawner.eject_item, name: "Trial Spawner ejects items" }
+  - { sound: block.trial_spawner.fall, name: "Something falls on Trial Spawner" }
+  - { sound: block.trial_spawner.hit, name: "Breaking Trial Spawner" }
+  - { sound: block.trial_spawner.ominous_activate, name: "Omen engulfs Trial Spawner" }
+  - { sound: block.trial_spawner.open_shutter, name: "Trial Spawner opens" }
+  - { sound: block.trial_spawner.place, name: "Trial Spawner placed" }
+  - { sound: block.trial_spawner.spawn_item, name: "Ominous item drops" }
+  - { sound: block.trial_spawner.spawn_item_begin, name: "Ominous item appears" }
+  - { sound: block.trial_spawner.spawn_mob, name: "Trial Spawner spawns a mob" }
+  - { sound: block.trial_spawner.step, name: "Footsteps on Trial Spawner" }
+  - { sound: block.tripwire.attach, name: "Tripwire attaches" }
+  - { sound: block.tripwire.click_off, name: "Tripwire released" }
+  - { sound: block.tripwire.click_on, name: "Tripwire triggered" }
+  - { sound: block.tripwire.detach, name: "Tripwire detaches" }
+  - { sound: block.tuff.break, name: "Tuff broken" }
+  - { sound: block.tuff.fall, name: "Something falls on Tuff" }
+  - { sound: block.tuff.hit, name: "Breaking Tuff" }
+  - { sound: block.tuff.place, name: "Tuff placed" }
+  - { sound: block.tuff.step, name: "Footsteps on Tuff" }
+  - { sound: block.tuff_bricks.break, name: "Tuff Bricks broken" }
+  - { sound: block.tuff_bricks.fall, name: "Something falls on Tuff Bricks" }
+  - { sound: block.tuff_bricks.hit, name: "Breaking Tuff Bricks" }
+  - { sound: block.tuff_bricks.place, name: "Tuff Bricks placed" }
+  - { sound: block.tuff_bricks.step, name: "Footsteps on Tuff Bricks" }
+  - { sound: block.vault.activate, name: "Vault ignites" }
+  - { sound: block.vault.ambient, name: "Vault crackles" }
+  - { sound: block.vault.break, name: "Vault broken" }
+  - { sound: block.vault.close_shutter, name: "Vault closes" }
+  - { sound: block.vault.deactivate, name: "Vault extinguishes" }
+  - { sound: block.vault.eject_item, name: "Vault ejects item" }
+  - { sound: block.vault.fall, name: "Something falls on Vault" }
+  - { sound: block.vault.hit, name: "Breaking Vault" }
+  - { sound: block.vault.insert_item, name: "Vault unlocks" }
+  - { sound: block.vault.insert_item_fail, name: "Vault rejects item" }
+  - { sound: block.vault.open_shutter, name: "Vault opens" }
+  - { sound: block.vault.place, name: "Vault placed" }
+  - { sound: block.vault.reject_rewarded_player, name: "Vault rejects player" }
+  - { sound: block.vault.step, name: "Footsteps on Vault" }
+  - { sound: block.vine.break, name: "Vines broken" }
+  - { sound: block.vine.fall, name: "Something falls on Vines" }
+  - { sound: block.vine.hit, name: "Breaking Vines" }
+  - { sound: block.vine.place, name: "Vines placed" }
+  - { sound: block.vine.step, name: "Footsteps on Vines" }
+  - { sound: block.wart_block.break, name: "Nether Wart Block broken" }
+  - { sound: block.wart_block.fall, name: "Something falls on Nether Wart Block" }
+  - { sound: block.wart_block.hit, name: "Breaking Nether Wart Block" }
+  - { sound: block.wart_block.place, name: "Nether Wart Block placed" }
+  - { sound: block.wart_block.step, name: "Footsteps on Nether Wart Block" }
+  - { sound: block.water.ambient, name: "Water flows" }
+  - { sound: block.weeping_vines.break, name: "Weeping Vines broken" }
+  - { sound: block.weeping_vines.fall, name: "Something falls on Weeping Vines" }
+  - { sound: block.weeping_vines.hit, name: "Breaking Weeping Vines" }
+  - { sound: block.weeping_vines.place, name: "Weeping Vines placed" }
+  - { sound: block.weeping_vines.step, name: "Footsteps on Weeping Vines" }
+  - { sound: block.wet_grass.break, name: "Wet Grass broken" }
+  - { sound: block.wet_grass.fall, name: "Something falls on Wet Grass" }
+  - { sound: block.wet_grass.hit, name: "Breaking Wet Grass" }
+  - { sound: block.wet_grass.place, name: "Wet Grass placed" }
+  - { sound: block.wet_grass.step, name: "Footsteps on Wet Grass" }
+  - { sound: block.wet_sponge.break, name: "Wet Sponge broken" }
+  - { sound: block.wet_sponge.dries, name: "Sponge dries" }
+  - { sound: block.wet_sponge.fall, name: "Something falls on Wet Sponge" }
+  - { sound: block.wet_sponge.hit, name: "Breaking Wet Sponge" }
+  - { sound: block.wet_sponge.place, name: "Wet Sponge placed" }
+  - { sound: block.wet_sponge.step, name: "Footsteps on Wet Sponge" }
+  - { sound: block.wood.break, name: "Wood broken" }
+  - { sound: block.wood.fall, name: "Something falls on Wood" }
+  - { sound: block.wood.hit, name: "Breaking Wood" }
+  - { sound: block.wood.place, name: "Wood placed" }
+  - { sound: block.wood.step, name: "Footsteps on Wood" }
+  - { sound: block.wooden_button.click_off, name: "Wooden Button released" }
+  - { sound: block.wooden_button.click_on, name: "Wooden Button pressed" }
+  - { sound: block.wooden_door.close, name: "Wooden Door creaks shut" }
+  - { sound: block.wooden_door.open, name: "Wooden Door creaks open" }
+  - { sound: block.wooden_pressure_plate.click_off, name: "Wooden Pressure Plate released" }
+  - { sound: block.wooden_pressure_plate.click_on, name: "Wooden Pressure Plate pressed" }
+  - { sound: block.wooden_trapdoor.close, name: "Wooden Trapdoor closes" }
+  - { sound: block.wooden_trapdoor.open, name: "Wooden Trapdoor opens" }
+  - { sound: block.wool.break, name: "Wool broken" }
+  - { sound: block.wool.fall, name: "Something falls on Wool" }
+  - { sound: block.wool.hit, name: "Breaking Wool" }
+  - { sound: block.wool.place, name: "Wool placed" }
+  - { sound: block.wool.step, name: "Footsteps on Wool" }
+  - { sound: enchant.thorns.hit, name: "Thorns prick" }
+  - { sound: entity.allay.ambient_with_item, name: "Allay seeks" }
+  - { sound: entity.allay.ambient_without_item, name: "Allay yearns" }
+  - { sound: entity.allay.death, name: "Allay dies" }
+  - { sound: entity.allay.hurt, name: "Allay hurts" }
+  - { sound: entity.allay.item_given, name: "Allay chortles" }
+  - { sound: entity.allay.item_taken, name: "Allay allays" }
+  - { sound: entity.allay.item_thrown, name: "Allay tosses" }
+  - { sound: entity.armadillo.ambient, name: "Armadillo grunts" }
+  - { sound: entity.armadillo.brush, name: "Scute is brushed off" }
+  - { sound: entity.armadillo.death, name: "Armadillo dies" }
+  - { sound: entity.armadillo.eat, name: "Armadillo eats" }
+  - { sound: entity.armadillo.hurt, name: "Armadillo hurts" }
+  - { sound: entity.armadillo.hurt_reduced, name: "Armadillo shields itself" }
+  - { sound: entity.armadillo.land, name: "Armadillo lands" }
+  - { sound: entity.armadillo.peek, name: "Armadillo peeks" }
+  - { sound: entity.armadillo.roll, name: "Armadillo rolls up" }
+  - { sound: entity.armadillo.scute_drop, name: "Armadillo sheds scute" }
+  - { sound: entity.armadillo.step, name: "Armadillo steps" }
+  - { sound: entity.armadillo.unroll_finish, name: "Armadillo unrolls" }
+  - { sound: entity.armadillo.unroll_start, name: "Armadillo starts unrolling" }
+  - { sound: entity.armor_stand.break, name: "Armor Stand broken" }
+  - { sound: entity.armor_stand.fall, name: "Something fell" }
+  - { sound: entity.armor_stand.hit, name: "Breaking Armor Stand" }
+  - { sound: entity.armor_stand.place, name: "Armor Stand placed" }
+  - { sound: entity.arrow.hit, name: "Arrow hits" }
+  - { sound: entity.arrow.hit_player, name: "Player hit" }
+  - { sound: entity.arrow.shoot, name: "Arrow fired" }
+  - { sound: entity.axolotl.attack, name: "Axolotl attacks" }
+  - { sound: entity.axolotl.death, name: "Axolotl dies" }
+  - { sound: entity.axolotl.hurt, name: "Axolotl hurts" }
+  - { sound: entity.axolotl.idle_air, name: "Axolotl chirps on land" }
+  - { sound: entity.axolotl.idle_water, name: "Axolotl chirps" }
+  - { sound: entity.axolotl.splash, name: "Axolotl splashes" }
+  - { sound: entity.axolotl.swim, name: "Axolotl swims" }
+  - { sound: entity.baby_cat.ambient, name: "Kitten meows" }
+  - { sound: entity.baby_cat.beg_for_food, name: "Kitten begs" }
+  - { sound: entity.baby_cat.death, name: "Kitten dies" }
+  - { sound: entity.baby_cat.eat, name: "Kitten eats" }
+  - { sound: entity.baby_cat.hiss, name: "Kitten hisses" }
+  - { sound: entity.baby_cat.hurt, name: "Kitten hurts" }
+  - { sound: entity.baby_cat.purr, name: "Kitten purrs" }
+  - { sound: entity.baby_cat.purreow, name: "Kitten purrs and meows" }
+  - { sound: entity.baby_cat.stray_ambient, name: "Stray Kitten meows" }
+  - { sound: entity.baby_chicken.ambient, name: "Chick peeps" }
+  - { sound: entity.baby_chicken.death, name: "Chick dies" }
+  - { sound: entity.baby_chicken.hurt, name: "Chick hurts" }
+  - { sound: entity.baby_chicken.step, name: "Chick steps" }
+  - { sound: entity.baby_horse.ambient, name: "Foal neighs" }
+  - { sound: entity.baby_horse.angry, name: "Foal neighs angrily" }
+  - { sound: entity.baby_horse.breathe, name: "Foal breathes" }
+  - { sound: entity.baby_horse.death, name: "Foal dies" }
+  - { sound: entity.baby_horse.eat, name: "Foal eats" }
+  - { sound: entity.baby_horse.hurt, name: "Foal hurts" }
+  - { sound: entity.baby_horse.land, name: "Foal lands" }
+  - { sound: entity.baby_horse.step, name: "Foal steps" }
+  - { sound: entity.baby_nautilus.ambient, name: "Baby Nautilus chitters" }
+  - { sound: entity.baby_nautilus.ambient_land, name: "Baby Nautilus chitters on land" }
+  - { sound: entity.baby_nautilus.death, name: "Baby Nautilus dies" }
+  - { sound: entity.baby_nautilus.death_land, name: "Baby Nautilus dies on land" }
+  - { sound: entity.baby_nautilus.eat, name: "Baby Nautilus eats" }
+  - { sound: entity.baby_nautilus.hurt, name: "Baby Nautilus hurts" }
+  - { sound: entity.baby_nautilus.hurt_land, name: "Baby Nautilus hurts on land" }
+  - { sound: entity.baby_nautilus.swim, name: "Baby Nautilus swims" }
+  - { sound: entity.baby_pig.ambient, name: "Baby Pig oinks" }
+  - { sound: entity.baby_pig.death, name: "Baby Pig dies" }
+  - { sound: entity.baby_pig.eat, name: "Baby Pig eats" }
+  - { sound: entity.baby_pig.hurt, name: "Baby Pig hurts" }
+  - { sound: entity.baby_pig.step, name: "Piglet steps" }
+  - { sound: entity.baby_wolf.ambient, name: "Puppy yips" }
+  - { sound: entity.baby_wolf.death, name: "Puppy dies" }
+  - { sound: entity.baby_wolf.growl, name: "Puppy growls" }
+  - { sound: entity.baby_wolf.hurt, name: "Puppy hurts" }
+  - { sound: entity.baby_wolf.pant, name: "Puppy pants" }
+  - { sound: entity.baby_wolf.step, name: "Wolf Pup steps" }
+  - { sound: entity.baby_wolf.whine, name: "Puppy whines" }
+  - { sound: entity.bat.ambient, name: "Bat screeches" }
+  - { sound: entity.bat.death, name: "Bat dies" }
+  - { sound: entity.bat.hurt, name: "Bat hurts" }
+  - { sound: entity.bat.loop, name: "Bat flies" }
+  - { sound: entity.bat.takeoff, name: "Bat takes off" }
+  - { sound: entity.bee.death, name: "Bee dies" }
+  - { sound: entity.bee.hurt, name: "Bee hurts" }
+  - { sound: entity.bee.loop, name: "Bee buzzes" }
+  - { sound: entity.bee.loop_aggressive, name: "Bee buzzes angrily" }
+  - { sound: entity.bee.pollinate, name: "Bee buzzes happily" }
+  - { sound: entity.bee.sting, name: "Bee stings" }
+  - { sound: entity.blaze.ambient, name: "Blaze breathes" }
+  - { sound: entity.blaze.burn, name: "Blaze crackles" }
+  - { sound: entity.blaze.death, name: "Blaze dies" }
+  - { sound: entity.blaze.hurt, name: "Blaze hurts" }
+  - { sound: entity.blaze.shoot, name: "Blaze shoots" }
+  - { sound: entity.boat.paddle_land, name: "Rowing on land" }
+  - { sound: entity.boat.paddle_water, name: "Rowing" }
+  - { sound: entity.bogged.ambient, name: "Bogged rattles" }
+  - { sound: entity.bogged.death, name: "Bogged dies" }
+  - { sound: entity.bogged.hurt, name: "Bogged hurts" }
+  - { sound: entity.bogged.shear, name: "Bogged sheared" }
+  - { sound: entity.bogged.step, name: "Bogged steps" }
+  - { sound: entity.breeze.charge, name: "Breeze charges" }
+  - { sound: entity.breeze.death, name: "Breeze dies" }
+  - { sound: entity.breeze.deflect, name: "Breeze deflects" }
+  - { sound: entity.breeze.hurt, name: "Breeze hurts" }
+  - { sound: entity.breeze.idle_air, name: "Breeze flies" }
+  - { sound: entity.breeze.idle_ground, name: "Breeze whirs" }
+  - { sound: entity.breeze.inhale, name: "Breeze inhales" }
+  - { sound: entity.breeze.jump, name: "Breeze jumps" }
+  - { sound: entity.breeze.land, name: "Breeze lands" }
+  - { sound: entity.breeze.shoot, name: "Breeze shoots" }
+  - { sound: entity.breeze.slide, name: "Breeze slides" }
+  - { sound: entity.breeze.whirl, name: "Breeze whirls" }
+  - { sound: entity.breeze.wind_burst, name: "Breeze Wind Charge bursts" }
+  - { sound: entity.camel.ambient, name: "Camel grunts" }
+  - { sound: entity.camel.dash, name: "Camel yeets" }
+  - { sound: entity.camel.dash_ready, name: "Camel recovers" }
+  - { sound: entity.camel.death, name: "Camel dies" }
+  - { sound: entity.camel.eat, name: "Camel eats" }
+  - { sound: entity.camel.hurt, name: "Camel hurts" }
+  - { sound: entity.camel.saddle, name: "Camel saddled" }
+  - { sound: entity.camel.sit, name: "Camel sits down" }
+  - { sound: entity.camel.stand, name: "Camel stands up" }
+  - { sound: entity.camel.step, name: "Camel steps" }
+  - { sound: entity.camel.step_sand, name: "Camel steps on sand" }
+  - { sound: entity.camel_husk.ambient, name: "Camel Husk grumphs" }
+  - { sound: entity.camel_husk.dash, name: "Camel Husk yeets" }
+  - { sound: entity.camel_husk.dash_ready, name: "Camel Husk recovers" }
+  - { sound: entity.camel_husk.death, name: "Camel Husk dies" }
+  - { sound: entity.camel_husk.eat, name: "Camel Husk eats" }
+  - { sound: entity.camel_husk.hurt, name: "Camel Husk hurts" }
+  - { sound: entity.camel_husk.saddle, name: "Camel Husk saddled" }
+  - { sound: entity.camel_husk.sit, name: "Camel Husk sits down" }
+  - { sound: entity.camel_husk.stand, name: "Camel Husk stands up" }
+  - { sound: entity.camel_husk.step, name: "Camel Husk steps" }
+  - { sound: entity.camel_husk.step_sand, name: "Camel Husk steps on sand" }
+  - { sound: entity.cat.ambient, name: "Cat meows" }
+  - { sound: entity.cat.beg_for_food, name: "Cat begs" }
+  - { sound: entity.cat.death, name: "Cat dies" }
+  - { sound: entity.cat.eat, name: "Cat eats" }
+  - { sound: entity.cat.hiss, name: "Cat hisses" }
+  - { sound: entity.cat.hurt, name: "Cat hurts" }
+  - { sound: entity.cat.purr, name: "Cat purrs" }
+  - { sound: entity.cat.purreow, name: "Cat purrs and meows" }
+  - { sound: entity.cat.stray_ambient, name: "Stray Cat meows" }
+  - { sound: entity.cat_royal.ambient, name: "Royal Cat meows" }
+  - { sound: entity.cat_royal.beg_for_food, name: "Royal Cat begs" }
+  - { sound: entity.cat_royal.death, name: "Royal Cat dies" }
+  - { sound: entity.cat_royal.eat, name: "Royal Cat eats" }
+  - { sound: entity.cat_royal.hiss, name: "Royal Cat hisses" }
+  - { sound: entity.cat_royal.hurt, name: "Royal Cat hurts" }
+  - { sound: entity.cat_royal.purr, name: "Royal Cat purrs" }
+  - { sound: entity.cat_royal.purreow, name: "Royal Cat purrs and meows" }
+  - { sound: entity.cat_royal.stray_ambient, name: "Stray Royal Cat meows" }
+  - { sound: entity.chicken.ambient, name: "Chicken clucks" }
+  - { sound: entity.chicken.death, name: "Chicken dies" }
+  - { sound: entity.chicken.egg, name: "Chicken plops" }
+  - { sound: entity.chicken.hurt, name: "Chicken hurts" }
+  - { sound: entity.chicken.step, name: "Chicken steps" }
+  - { sound: entity.chicken_picky.ambient, name: "Picky Chicken clucks" }
+  - { sound: entity.chicken_picky.death, name: "Picky Chicken dies" }
+  - { sound: entity.chicken_picky.hurt, name: "Picky Chicken hurts" }
+  - { sound: entity.cod.ambient, name: "Cod swims" }
+  - { sound: entity.cod.death, name: "Cod dies" }
+  - { sound: entity.cod.flop, name: "Cod flops" }
+  - { sound: entity.cod.hurt, name: "Cod hurts" }
+  - { sound: entity.copper_golem.death, name: "Copper Golem dies" }
+  - { sound: entity.copper_golem.hurt, name: "Copper Golem hurts" }
+  - { sound: entity.copper_golem.item_drop, name: "Copper Golem is placing an item" }
+  - { sound: entity.copper_golem.item_no_drop, name: "Copper Golem can't place item" }
+  - { sound: entity.copper_golem.no_item_get, name: "Copper Golem is picking up an item" }
+  - { sound: entity.copper_golem.no_item_no_get, name: "Copper Golem can't pick up an item" }
+  - { sound: entity.copper_golem.shear, name: "Copper Golem sheared" }
+  - { sound: entity.copper_golem.spawn, name: "Copper Golem appears" }
+  - { sound: entity.copper_golem.spin, name: "Copper Golem's head spins" }
+  - { sound: entity.copper_golem.step, name: "Copper Golem steps" }
+  - { sound: entity.copper_golem_become_statue, name: "Copper Golem is petrified" }
+  - { sound: entity.copper_golem_oxidized.death, name: "Oxidized Copper Golem dies" }
+  - { sound: entity.copper_golem_oxidized.hurt, name: "Oxidized Copper Golem hurts" }
+  - { sound: entity.copper_golem_oxidized.spin, name: "Oxidized Copper Golem's head spins" }
+  - { sound: entity.copper_golem_oxidized.step, name: "Oxidized Copper Golem steps" }
+  - { sound: entity.copper_golem_weathered.death, name: "Weathered Copper Golem dies" }
+  - { sound: entity.copper_golem_weathered.hurt, name: "Weathered Copper Golem hurts" }
+  - { sound: entity.copper_golem_weathered.spin, name: "Weathered Copper Golem's head spins" }
+  - { sound: entity.copper_golem_weathered.step, name: "Weathered Copper Golem steps" }
+  - { sound: entity.cow.ambient, name: "Cow moos" }
+  - { sound: entity.cow.death, name: "Cow dies" }
+  - { sound: entity.cow.hurt, name: "Cow hurts" }
+  - { sound: entity.cow.milk, name: "Cow gets milked" }
+  - { sound: entity.cow.step, name: "Cow steps" }
+  - { sound: entity.cow_moody.ambient, name: "Moody Cow moos" }
+  - { sound: entity.cow_moody.death, name: "Moody Cow dies" }
+  - { sound: entity.cow_moody.hurt, name: "Moody Cow hurts" }
+  - { sound: entity.cow_moody.step, name: "Moody Cow steps" }
+  - { sound: entity.creaking.activate, name: "Creaking watches" }
+  - { sound: entity.creaking.ambient, name: "Creaking creaks" }
+  - { sound: entity.creaking.attack, name: "Creaking attacks" }
+  - { sound: entity.creaking.deactivate, name: "Creaking calms" }
+  - { sound: entity.creaking.death, name: "Creaking crumbles" }
+  - { sound: entity.creaking.freeze, name: "Creaking stops" }
+  - { sound: entity.creaking.spawn, name: "Creaking manifests" }
+  - { sound: entity.creaking.step, name: "Creaking steps" }
+  - { sound: entity.creaking.sway, name: "Creaking is hit" }
+  - { sound: entity.creaking.twitch, name: "Creaking twitches" }
+  - { sound: entity.creaking.unfreeze, name: "Creaking moves" }
+  - { sound: entity.creeper.death, name: "Creeper dies" }
+  - { sound: entity.creeper.hurt, name: "Creeper hurts" }
+  - { sound: entity.creeper.primed, name: "Creeper hisses" }
+  - { sound: entity.cushion.break, name: "Cushion breaks" }
+  - { sound: entity.cushion.get_up, name: "Gets up from Cushion" }
+  - { sound: entity.cushion.place, name: "Cushion placed" }
+  - { sound: entity.cushion.sit, name: "Sits on Cushion" }
+  - { sound: entity.dolphin.ambient, name: "Dolphin chirps" }
+  - { sound: entity.dolphin.ambient_water, name: "Dolphin whistles" }
+  - { sound: entity.dolphin.attack, name: "Dolphin attacks" }
+  - { sound: entity.dolphin.death, name: "Dolphin dies" }
+  - { sound: entity.dolphin.eat, name: "Dolphin eats" }
+  - { sound: entity.dolphin.hurt, name: "Dolphin hurts" }
+  - { sound: entity.dolphin.jump, name: "Dolphin jumps" }
+  - { sound: entity.dolphin.play, name: "Dolphin plays" }
+  - { sound: entity.dolphin.splash, name: "Dolphin splashes" }
+  - { sound: entity.dolphin.swim, name: "Dolphin swims" }
+  - { sound: entity.donkey.ambient, name: "Donkey hee-haws" }
+  - { sound: entity.donkey.angry, name: "Donkey neighs" }
+  - { sound: entity.donkey.chest, name: "Donkey Chest equips" }
+  - { sound: entity.donkey.death, name: "Donkey dies" }
+  - { sound: entity.donkey.eat, name: "Donkey eats" }
+  - { sound: entity.donkey.hurt, name: "Donkey hurts" }
+  - { sound: entity.donkey.jump, name: "Donkey jumps" }
+  - { sound: entity.dragon_fireball.explode, name: "Dragon Fireball explodes" }
+  - { sound: entity.drowned.ambient, name: "Drowned gurgles" }
+  - { sound: entity.drowned.ambient_water, name: "Drowned gurgles underwater" }
+  - { sound: entity.drowned.death, name: "Drowned dies" }
+  - { sound: entity.drowned.death_water, name: "Drowned dies underwater" }
+  - { sound: entity.drowned.hurt, name: "Drowned hurts" }
+  - { sound: entity.drowned.hurt_water, name: "Drowned hurts underwater" }
+  - { sound: entity.drowned.shoot, name: "Drowned throws Trident" }
+  - { sound: entity.drowned.step, name: "Drowned steps" }
+  - { sound: entity.drowned.swim, name: "Drowned swims" }
+  - { sound: entity.egg.throw, name: "Egg flies" }
+  - { sound: entity.elder_guardian.ambient, name: "Elder Guardian moans" }
+  - { sound: entity.elder_guardian.ambient_land, name: "Elder Guardian flaps" }
+  - { sound: entity.elder_guardian.curse, name: "Elder Guardian curses" }
+  - { sound: entity.elder_guardian.death, name: "Elder Guardian dies" }
+  - { sound: entity.elder_guardian.death_land, name: "Elder Guardian dies on land" }
+  - { sound: entity.elder_guardian.flop, name: "Elder Guardian flops" }
+  - { sound: entity.elder_guardian.hurt, name: "Elder Guardian hurts" }
+  - { sound: entity.elder_guardian.hurt_land, name: "Elder Guardian hurts on land" }
+  - { sound: entity.ender_dragon.ambient, name: "Dragon roars" }
+  - { sound: entity.ender_dragon.death, name: "Dragon dies" }
+  - { sound: entity.ender_dragon.flap, name: "Dragon flaps" }
+  - { sound: entity.ender_dragon.growl, name: "Dragon growls" }
+  - { sound: entity.ender_dragon.hurt, name: "Dragon hurts" }
+  - { sound: entity.ender_dragon.shoot, name: "Dragon shoots" }
+  - { sound: entity.ender_eye.death, name: "Eye of Ender falls" }
+  - { sound: entity.ender_eye.launch, name: "Eye of Ender shoots" }
+  - { sound: entity.ender_pearl.throw, name: "Ender Pearl flies" }
+  - { sound: entity.enderman.ambient, name: "Enderman vwoops" }
+  - { sound: entity.enderman.death, name: "Enderman dies" }
+  - { sound: entity.enderman.hurt, name: "Enderman hurts" }
+  - { sound: entity.enderman.scream, name: "Enderman screams" }
+  - { sound: entity.enderman.stare, name: "Enderman cries out" }
+  - { sound: entity.enderman.teleport, name: "Enderman teleports" }
+  - { sound: entity.endermite.ambient, name: "Endermite scuttles" }
+  - { sound: entity.endermite.death, name: "Endermite dies" }
+  - { sound: entity.endermite.hurt, name: "Endermite hurts" }
+  - { sound: entity.endermite.step, name: "Endermite steps" }
+  - { sound: entity.evoker.ambient, name: "Evoker murmurs" }
+  - { sound: entity.evoker.cast_spell, name: "Evoker casts spell" }
+  - { sound: entity.evoker.celebrate, name: "Evoker cheers" }
+  - { sound: entity.evoker.death, name: "Evoker dies" }
+  - { sound: entity.evoker.hurt, name: "Evoker hurts" }
+  - { sound: entity.evoker.prepare_attack, name: "Evoker prepares attack" }
+  - { sound: entity.evoker.prepare_summon, name: "Evoker prepares summoning" }
+  - { sound: entity.evoker.prepare_wololo, name: "Evoker prepares charming" }
+  - { sound: entity.evoker_fangs.attack, name: "Fangs snap" }
+  - { sound: entity.experience_bottle.throw, name: "Bottle o' Enchanting thrown" }
+  - { sound: entity.experience_orb.pickup, name: "Experience gained" }
+  - { sound: entity.firework_rocket.blast, name: "Firework blasts" }
+  - { sound: entity.firework_rocket.blast_far, name: "Firework blasts far away" }
+  - { sound: entity.firework_rocket.large_blast, name: "Large Firework blasts" }
+  - { sound: entity.firework_rocket.large_blast_far, name: "Large Firework blasts far away" }
+  - { sound: entity.firework_rocket.launch, name: "Firework launches" }
+  - { sound: entity.firework_rocket.shoot, name: "Firework shot from Crossbow" }
+  - { sound: entity.firework_rocket.twinkle, name: "Firework twinkles" }
+  - { sound: entity.firework_rocket.twinkle_far, name: "Firework twinkles far away" }
+  - { sound: entity.fish.swim, name: "Splashes" }
+  - { sound: entity.fishing_bobber.retrieve, name: "Bobber retrieved" }
+  - { sound: entity.fishing_bobber.splash, name: "Fishing Bobber splashes" }
+  - { sound: entity.fishing_bobber.throw, name: "Bobber thrown" }
+  - { sound: entity.fox.aggro, name: "Fox angers" }
+  - { sound: entity.fox.ambient, name: "Fox squeaks" }
+  - { sound: entity.fox.bite, name: "Fox bites" }
+  - { sound: entity.fox.death, name: "Fox dies" }
+  - { sound: entity.fox.eat, name: "Fox eats" }
+  - { sound: entity.fox.hurt, name: "Fox hurts" }
+  - { sound: entity.fox.screech, name: "Fox screeches" }
+  - { sound: entity.fox.sleep, name: "Fox snores" }
+  - { sound: entity.fox.sniff, name: "Fox sniffs" }
+  - { sound: entity.fox.spit, name: "Fox spits" }
+  - { sound: entity.fox.teleport, name: "Fox teleports" }
+  - { sound: entity.frog.ambient, name: "Frog croaks" }
+  - { sound: entity.frog.death, name: "Frog dies" }
+  - { sound: entity.frog.eat, name: "Frog eats" }
+  - { sound: entity.frog.hurt, name: "Frog hurts" }
+  - { sound: entity.frog.lay_spawn, name: "Frog lays spawn" }
+  - { sound: entity.frog.long_jump, name: "Frog jumps" }
+  - { sound: entity.frog.step, name: "Frog steps" }
+  - { sound: entity.frog.tongue, name: "Frog tongue" }
+  - { sound: entity.generic.big_fall, name: "Something falls hard" }
+  - { sound: entity.generic.burn, name: "Burning" }
+  - { sound: entity.generic.death, name: "Something dies" }
+  - { sound: entity.generic.drink, name: "Sipping" }
+  - { sound: entity.generic.eat, name: "Eating" }
+  - { sound: entity.generic.explode, name: "Explosion" }
+  - { sound: entity.generic.extinguish_fire, name: "Fire extinguishes" }
+  - { sound: entity.generic.hurt, name: "Something hurts" }
+  - { sound: entity.generic.small_fall, name: "Something trips" }
+  - { sound: entity.generic.splash, name: "Something splashes" }
+  - { sound: entity.generic.swim, name: "Something swims" }
+  - { sound: entity.ghast.ambient, name: "Ghast cries" }
+  - { sound: entity.ghast.death, name: "Ghast dies" }
+  - { sound: entity.ghast.hurt, name: "Ghast hurts" }
+  - { sound: entity.ghast.scream, name: "Ghast screams" }
+  - { sound: entity.ghast.shoot, name: "Ghast shoots" }
+  - { sound: entity.ghast.warn, name: "Ghast warns" }
+  - { sound: entity.ghastling.ambient, name: "Ghastling coos" }
+  - { sound: entity.ghastling.death, name: "Ghastling dies" }
+  - { sound: entity.ghastling.hurt, name: "Ghastling hurts" }
+  - { sound: entity.ghastling.spawn, name: "Ghastling appears" }
+  - { sound: entity.glow_item_frame.add_item, name: "Glow Item Frame fills" }
+  - { sound: entity.glow_item_frame.break, name: "Glow Item Frame broken" }
+  - { sound: entity.glow_item_frame.place, name: "Glow Item Frame placed" }
+  - { sound: entity.glow_item_frame.remove_item, name: "Glow Item Frame empties" }
+  - { sound: entity.glow_item_frame.rotate_item, name: "Glow Item Frame clicks" }
+  - { sound: entity.glow_squid.ambient, name: "Glow Squid swims" }
+  - { sound: entity.glow_squid.death, name: "Glow Squid dies" }
+  - { sound: entity.glow_squid.hurt, name: "Glow Squid hurts" }
+  - { sound: entity.glow_squid.squirt, name: "Glow Squid shoots ink" }
+  - { sound: entity.goat.ambient, name: "Goat bleats" }
+  - { sound: entity.goat.death, name: "Goat dies" }
+  - { sound: entity.goat.eat, name: "Goat eats" }
+  - { sound: entity.goat.horn_break, name: "Goat Horn breaks off" }
+  - { sound: entity.goat.hurt, name: "Goat hurts" }
+  - { sound: entity.goat.long_jump, name: "Goat leaps" }
+  - { sound: entity.goat.milk, name: "Goat gets milked" }
+  - { sound: entity.goat.prepare_ram, name: "Goat stomps" }
+  - { sound: entity.goat.ram_impact, name: "Goat rams" }
+  - { sound: entity.goat.screaming.ambient, name: "Goat bellows" }
+  - { sound: entity.goat.screaming.death, name: "Screaming Goat dies" }
+  - { sound: entity.goat.screaming.eat, name: "Screaming Goat eats" }
+  - { sound: entity.goat.screaming.hurt, name: "Screaming Goat hurts" }
+  - { sound: entity.goat.screaming.long_jump, name: "Screaming Goat leaps" }
+  - { sound: entity.goat.screaming.milk, name: "Screaming Goat gets milked" }
+  - { sound: entity.goat.screaming.prepare_ram, name: "Screaming Goat stomps" }
+  - { sound: entity.goat.screaming.ram_impact, name: "Screaming Goat rams" }
+  - { sound: entity.goat.step, name: "Goat steps" }
+  - { sound: entity.guardian.ambient, name: "Guardian moans" }
+  - { sound: entity.guardian.ambient_land, name: "Guardian flaps" }
+  - { sound: entity.guardian.attack, name: "Guardian shoots" }
+  - { sound: entity.guardian.death, name: "Guardian dies" }
+  - { sound: entity.guardian.death_land, name: "Guardian dies on land" }
+  - { sound: entity.guardian.flop, name: "Guardian flops" }
+  - { sound: entity.guardian.hurt, name: "Guardian hurts" }
+  - { sound: entity.guardian.hurt_land, name: "Guardian hurts on land" }
+  - { sound: entity.happy_ghast.ambient, name: "Happy Ghast croons" }
+  - { sound: entity.happy_ghast.death, name: "Happy Ghast dies" }
+  - { sound: entity.happy_ghast.equip, name: "Harness equips" }
+  - { sound: entity.happy_ghast.harness_goggles_down, name: "Happy Ghast is ready" }
+  - { sound: entity.happy_ghast.harness_goggles_up, name: "Happy Ghast stops" }
+  - { sound: entity.happy_ghast.hurt, name: "Happy Ghast hurts" }
+  - { sound: entity.happy_ghast.riding, name: "Wind rushes past on Happy Ghast" }
+  - { sound: entity.happy_ghast.unequip, name: "Harness unequips" }
+  - { sound: entity.hoglin.ambient, name: "Hoglin growls" }
+  - { sound: entity.hoglin.angry, name: "Hoglin growls angrily" }
+  - { sound: entity.hoglin.attack, name: "Hoglin attacks" }
+  - { sound: entity.hoglin.converted_to_zombified, name: "Hoglin converts to Zoglin" }
+  - { sound: entity.hoglin.death, name: "Hoglin dies" }
+  - { sound: entity.hoglin.hurt, name: "Hoglin hurts" }
+  - { sound: entity.hoglin.retreat, name: "Hoglin retreats" }
+  - { sound: entity.hoglin.step, name: "Hoglin steps" }
+  - { sound: entity.horse.ambient, name: "Horse neighs" }
+  - { sound: entity.horse.angry, name: "Horse neighs angrily" }
+  - { sound: entity.horse.armor, name: "Horse armor equips" }
+  - { sound: entity.horse.breathe, name: "Horse breathes" }
+  - { sound: entity.horse.death, name: "Horse dies" }
+  - { sound: entity.horse.eat, name: "Horse eats" }
+  - { sound: entity.horse.gallop, name: "Horse gallops" }
+  - { sound: entity.horse.hurt, name: "Horse hurts" }
+  - { sound: entity.horse.jump, name: "Horse jumps" }
+  - { sound: entity.horse.land, name: "Horse lands" }
+  - { sound: entity.horse.saddle, name: "Horse saddled" }
+  - { sound: entity.horse.step, name: "Horse steps" }
+  - { sound: entity.horse.step_wood, name: "Horse steps on wood" }
+  - { sound: entity.hostile.big_fall, name: "Hostile mob falls hard" }
+  - { sound: entity.hostile.death, name: "Hostile mob dies" }
+  - { sound: entity.hostile.hurt, name: "Hostile mob hurts" }
+  - { sound: entity.hostile.small_fall, name: "Hostile mob trips" }
+  - { sound: entity.hostile.splash, name: "Hostile mob splashes" }
+  - { sound: entity.hostile.swim, name: "Hostile mob swims" }
+  - { sound: entity.husk.ambient, name: "Husk groans" }
+  - { sound: entity.husk.converted_to_zombie, name: "Husk converts to Zombie" }
+  - { sound: entity.husk.death, name: "Husk dies" }
+  - { sound: entity.husk.hurt, name: "Husk hurts" }
+  - { sound: entity.husk.step, name: "Husk steps" }
+  - { sound: entity.illusioner.ambient, name: "Illusioner murmurs" }
+  - { sound: entity.illusioner.cast_spell, name: "Illusioner casts spell" }
+  - { sound: entity.illusioner.death, name: "Illusioner dies" }
+  - { sound: entity.illusioner.hurt, name: "Illusioner hurts" }
+  - { sound: entity.illusioner.mirror_move, name: "Illusioner displaces" }
+  - { sound: entity.illusioner.prepare_blindness, name: "Illusioner prepares blindness" }
+  - { sound: entity.illusioner.prepare_mirror, name: "Illusioner prepares mirror image" }
+  - { sound: entity.iron_golem.attack, name: "Iron Golem attacks" }
+  - { sound: entity.iron_golem.damage, name: "Iron Golem breaks" }
+  - { sound: entity.iron_golem.death, name: "Iron Golem dies" }
+  - { sound: entity.iron_golem.hurt, name: "Iron Golem hurts" }
+  - { sound: entity.iron_golem.repair, name: "Iron Golem repaired" }
+  - { sound: entity.iron_golem.step, name: "Iron Golem steps" }
+  - { sound: entity.item.break, name: "Item breaks" }
+  - { sound: entity.item.pickup, name: "Item plops" }
+  - { sound: entity.item_frame.add_item, name: "Item Frame fills" }
+  - { sound: entity.item_frame.break, name: "Item Frame broken" }
+  - { sound: entity.item_frame.place, name: "Item Frame placed" }
+  - { sound: entity.item_frame.remove_item, name: "Item Frame empties" }
+  - { sound: entity.item_frame.rotate_item, name: "Item Frame clicks" }
+  - { sound: entity.lightning_bolt.impact, name: "Lightning strikes" }
+  - { sound: entity.lightning_bolt.thunder, name: "Thunder roars" }
+  - { sound: entity.lingering_potion.throw, name: "Lingering Potion thrown" }
+  - { sound: entity.llama.ambient, name: "Llama bleats" }
+  - { sound: entity.llama.angry, name: "Llama bleats angrily" }
+  - { sound: entity.llama.chest, name: "Llama Chest equips" }
+  - { sound: entity.llama.death, name: "Llama dies" }
+  - { sound: entity.llama.eat, name: "Llama eats" }
+  - { sound: entity.llama.hurt, name: "Llama hurts" }
+  - { sound: entity.llama.spit, name: "Llama spits" }
+  - { sound: entity.llama.step, name: "Llama steps" }
+  - { sound: entity.llama.swag, name: "Llama is decorated" }
+  - { sound: entity.magma_cube.death, name: "Magma Cube dies" }
+  - { sound: entity.magma_cube.death_small, name: "Small Magma Cube dies" }
+  - { sound: entity.magma_cube.hurt, name: "Magma Cube hurts" }
+  - { sound: entity.magma_cube.hurt_small, name: "Small Magma Cube hurts" }
+  - { sound: entity.magma_cube.jump, name: "Magma Cube jumps" }
+  - { sound: entity.magma_cube.squish, name: "Magma Cube squishes" }
+  - { sound: entity.magma_cube.squish_small, name: "Small Magma Cube squishes" }
+  - { sound: entity.minecart.inside, name: "Minecart ride" }
+  - { sound: entity.minecart.inside.underwater, name: "Minecart ride underwater" }
+  - { sound: entity.minecart.riding, name: "Minecart rolls" }
+  - { sound: entity.mooshroom.convert, name: "Mooshroom transforms" }
+  - { sound: entity.mooshroom.eat, name: "Mooshroom eats" }
+  - { sound: entity.mooshroom.milk, name: "Mooshroom gets milked" }
+  - { sound: entity.mooshroom.shear, name: "Mooshroom sheared" }
+  - { sound: entity.mooshroom.suspicious_milk, name: "Mooshroom gets milked suspiciously" }
+  - { sound: entity.mule.ambient, name: "Mule hee-haws" }
+  - { sound: entity.mule.angry, name: "Mule neighs" }
+  - { sound: entity.mule.chest, name: "Mule Chest equips" }
+  - { sound: entity.mule.death, name: "Mule dies" }
+  - { sound: entity.mule.eat, name: "Mule eats" }
+  - { sound: entity.mule.hurt, name: "Mule hurts" }
+  - { sound: entity.mule.jump, name: "Mule jumps" }
+  - { sound: entity.nautilus.ambient, name: "Nautilus clacks" }
+  - { sound: entity.nautilus.ambient_land, name: "Nautilus clacks on land" }
+  - { sound: entity.nautilus.dash, name: "Nautilus jets" }
+  - { sound: entity.nautilus.dash_land, name: "Nautilus jets on land" }
+  - { sound: entity.nautilus.dash_ready, name: "Nautilus recovers" }
+  - { sound: entity.nautilus.dash_ready_land, name: "Nautilus recovers on land" }
+  - { sound: entity.nautilus.death, name: "Nautilus dies" }
+  - { sound: entity.nautilus.death_land, name: "Nautilus dies on land" }
+  - { sound: entity.nautilus.eat, name: "Nautilus eats" }
+  - { sound: entity.nautilus.hurt, name: "Nautilus hurts" }
+  - { sound: entity.nautilus.hurt_land, name: "Nautilus hurts on land" }
+  - { sound: entity.nautilus.riding, name: "Nautilus bubbles" }
+  - { sound: entity.nautilus.swim, name: "Nautilus swims" }
+  - { sound: entity.ocelot.ambient, name: "Ocelot meows" }
+  - { sound: entity.ocelot.death, name: "Ocelot dies" }
+  - { sound: entity.ocelot.hurt, name: "Ocelot hurts" }
+  - { sound: entity.painting.break, name: "Painting broken" }
+  - { sound: entity.painting.place, name: "Painting placed" }
+  - { sound: entity.panda.aggressive_ambient, name: "Panda huffs" }
+  - { sound: entity.panda.ambient, name: "Panda pants" }
+  - { sound: entity.panda.bite, name: "Panda bites" }
+  - { sound: entity.panda.cant_breed, name: "Panda bleats" }
+  - { sound: entity.panda.death, name: "Panda dies" }
+  - { sound: entity.panda.eat, name: "Panda eats" }
+  - { sound: entity.panda.hurt, name: "Panda hurts" }
+  - { sound: entity.panda.pre_sneeze, name: "Panda's nose tickles" }
+  - { sound: entity.panda.sneeze, name: "Panda sneezes" }
+  - { sound: entity.panda.step, name: "Panda steps" }
+  - { sound: entity.panda.worried_ambient, name: "Panda whimpers" }
+  - { sound: entity.parched.ambient, name: "Parched crackles" }
+  - { sound: entity.parched.death, name: "Parched dies" }
+  - { sound: entity.parched.hurt, name: "Parched hurts" }
+  - { sound: entity.parched.step, name: "Parched steps" }
+  - { sound: entity.parrot.ambient, name: "Parrot talks" }
+  - { sound: entity.parrot.death, name: "Parrot dies" }
+  - { sound: entity.parrot.eat, name: "Parrot eats" }
+  - { sound: entity.parrot.fly, name: "Parrot flutters" }
+  - { sound: entity.parrot.hurt, name: "Parrot hurts" }
+  - { sound: entity.parrot.imitate.blaze, name: "Parrot breathes" }
+  - { sound: entity.parrot.imitate.bogged, name: "Parrot imitates Bogged" }
+  - { sound: entity.parrot.imitate.breeze, name: "Parrot whirs" }
+  - { sound: entity.parrot.imitate.camel_husk, name: "Parrot grumphs" }
+  - { sound: entity.parrot.imitate.creaking, name: "Parrot creaks" }
+  - { sound: entity.parrot.imitate.creeper, name: "Parrot imitates Creeper" }
+  - { sound: entity.parrot.imitate.drowned, name: "Parrot gurgles" }
+  - { sound: entity.parrot.imitate.elder_guardian, name: "Parrot imitates Elder Guardian" }
+  - { sound: entity.parrot.imitate.ender_dragon, name: "Parrot roars" }
+  - { sound: entity.parrot.imitate.endermite, name: "Parrot scuttles" }
+  - { sound: entity.parrot.imitate.evoker, name: "Parrot imitates Evoker" }
+  - { sound: entity.parrot.imitate.ghast, name: "Parrot cries" }
+  - { sound: entity.parrot.imitate.guardian, name: "Parrot imitates Guardian" }
+  - { sound: entity.parrot.imitate.hoglin, name: "Parrot imitates Hoglin" }
+  - { sound: entity.parrot.imitate.husk, name: "Parrot imitates Husk" }
+  - { sound: entity.parrot.imitate.illusioner, name: "Parrot imitates Illusioner" }
+  - { sound: entity.parrot.imitate.magma_cube, name: "Parrot imitates Magma Cube" }
+  - { sound: entity.parrot.imitate.parched, name: "Parrot crackles" }
+  - { sound: entity.parrot.imitate.phantom, name: "Parrot screeches" }
+  - { sound: entity.parrot.imitate.piglin, name: "Parrot imitates Piglin" }
+  - { sound: entity.parrot.imitate.piglin_brute, name: "Parrot imitates Piglin Brute" }
+  - { sound: entity.parrot.imitate.pillager, name: "Parrot imitates Pillager" }
+  - { sound: entity.parrot.imitate.ravager, name: "Parrot grunts" }
+  - { sound: entity.parrot.imitate.shulker, name: "Parrot lurks" }
+  - { sound: entity.parrot.imitate.silverfish, name: "Parrot imitates Silverfish" }
+  - { sound: entity.parrot.imitate.skeleton, name: "Parrot imitates Skeleton" }
+  - { sound: entity.parrot.imitate.slime, name: "Parrot imitates Slime" }
+  - { sound: entity.parrot.imitate.spider, name: "Parrot imitates Spider" }
+  - { sound: entity.parrot.imitate.stray, name: "Parrot imitates Stray" }
+  - { sound: entity.parrot.imitate.vex, name: "Parrot vexes" }
+  - { sound: entity.parrot.imitate.vindicator, name: "Parrot mutters" }
+  - { sound: entity.parrot.imitate.warden, name: "Parrot whines" }
+  - { sound: entity.parrot.imitate.witch, name: "Parrot giggles" }
+  - { sound: entity.parrot.imitate.wither, name: "Parrot angers" }
+  - { sound: entity.parrot.imitate.wither_skeleton, name: "Parrot imitates Wither Skeleton" }
+  - { sound: entity.parrot.imitate.zoglin, name: "Parrot imitates Zoglin" }
+  - { sound: entity.parrot.imitate.zombie, name: "Parrot imitates Zombie" }
+  - { sound: entity.parrot.imitate.zombie_horse, name: "Parrot imitates Zombie Horse" }
+  - { sound: entity.parrot.imitate.zombie_nautilus, name: "Parrot gargles" }
+  - { sound: entity.parrot.imitate.zombie_villager, name: "Parrot imitates Zombie Villager" }
+  - { sound: entity.parrot.step, name: "Parrot steps" }
+  - { sound: entity.phantom.ambient, name: "Phantom screeches" }
+  - { sound: entity.phantom.bite, name: "Phantom bites" }
+  - { sound: entity.phantom.death, name: "Phantom dies" }
+  - { sound: entity.phantom.flap, name: "Phantom flaps" }
+  - { sound: entity.phantom.hurt, name: "Phantom hurts" }
+  - { sound: entity.phantom.swoop, name: "Phantom swoops" }
+  - { sound: entity.pig.ambient, name: "Pig oinks" }
+  - { sound: entity.pig.death, name: "Pig dies" }
+  - { sound: entity.pig.eat, name: "Pig eats" }
+  - { sound: entity.pig.hurt, name: "Pig hurts" }
+  - { sound: entity.pig.saddle, name: "Pig saddled" }
+  - { sound: entity.pig.step, name: "Pig steps" }
+  - { sound: entity.pig_big.ambient, name: "Big Pig oinks" }
+  - { sound: entity.pig_big.death, name: "Big Pig dies" }
+  - { sound: entity.pig_big.eat, name: "Big Pig eats" }
+  - { sound: entity.pig_big.hurt, name: "Big Pig hurts" }
+  - { sound: entity.pig_mini.ambient, name: "Mini Pig oinks" }
+  - { sound: entity.pig_mini.death, name: "Mini Pig dies" }
+  - { sound: entity.pig_mini.eat, name: "Mini Pig eats" }
+  - { sound: entity.pig_mini.hurt, name: "Mini Pig hurts" }
+  - { sound: entity.piglin.admiring_item, name: "Piglin admires item" }
+  - { sound: entity.piglin.ambient, name: "Piglin snorts" }
+  - { sound: entity.piglin.angry, name: "Piglin snorts angrily" }
+  - { sound: entity.piglin.celebrate, name: "Piglin celebrates" }
+  - { sound: entity.piglin.converted_to_zombified, name: "Piglin converts to Zombified Piglin" }
+  - { sound: entity.piglin.death, name: "Piglin dies" }
+  - { sound: entity.piglin.hurt, name: "Piglin hurts" }
+  - { sound: entity.piglin.jealous, name: "Piglin snorts enviously" }
+  - { sound: entity.piglin.retreat, name: "Piglin retreats" }
+  - { sound: entity.piglin.step, name: "Piglin steps" }
+  - { sound: entity.piglin_brute.ambient, name: "Piglin Brute snorts" }
+  - { sound: entity.piglin_brute.angry, name: "Piglin Brute snorts angrily" }
+  - { sound: entity.piglin_brute.converted_to_zombified, name: "Piglin Brute converts to Zombified Piglin" }
+  - { sound: entity.piglin_brute.death, name: "Piglin Brute dies" }
+  - { sound: entity.piglin_brute.hurt, name: "Piglin Brute hurts" }
+  - { sound: entity.piglin_brute.step, name: "Piglin Brute steps" }
+  - { sound: entity.pillager.ambient, name: "Pillager murmurs" }
+  - { sound: entity.pillager.celebrate, name: "Pillager cheers" }
+  - { sound: entity.pillager.death, name: "Pillager dies" }
+  - { sound: entity.pillager.hurt, name: "Pillager hurts" }
+  - { sound: entity.player.attack.crit, name: "Critical attack" }
+  - { sound: entity.player.attack.knockback, name: "Knockback attack" }
+  - { sound: entity.player.attack.nodamage, name: "Attack without damage" }
+  - { sound: entity.player.attack.strong, name: "Strong attack" }
+  - { sound: entity.player.attack.sweep, name: "Sweeping attack" }
+  - { sound: entity.player.attack.weak, name: "Weak attack" }
+  - { sound: entity.player.big_fall, name: "Player falls hard" }
+  - { sound: entity.player.breath, name: "Player breathes" }
+  - { sound: entity.player.burp, name: "Burp" }
+  - { sound: entity.player.death, name: "Player dies" }
+  - { sound: entity.player.hurt, name: "Player hurts" }
+  - { sound: entity.player.hurt_drown, name: "Player drowning" }
+  - { sound: entity.player.hurt_freeze, name: "Player freezes" }
+  - { sound: entity.player.hurt_on_fire, name: "Player burns" }
+  - { sound: entity.player.hurt_sweet_berry_bush, name: "Player pricked by Sweet Berry Bush" }
+  - { sound: entity.player.levelup, name: "Player dings" }
+  - { sound: entity.player.small_fall, name: "Player trips" }
+  - { sound: entity.player.splash, name: "Player splashes" }
+  - { sound: entity.player.splash.high_speed, name: "Player splashes at speed" }
+  - { sound: entity.player.swim, name: "Player swims" }
+  - { sound: entity.player.teleport, name: "Player teleports" }
+  - { sound: entity.polar_bear.ambient, name: "Polar Bear groans" }
+  - { sound: entity.polar_bear.ambient_baby, name: "Baby Polar Bear hums" }
+  - { sound: entity.polar_bear.death, name: "Polar Bear dies" }
+  - { sound: entity.polar_bear.hurt, name: "Polar Bear hurts" }
+  - { sound: entity.polar_bear.step, name: "Polar Bear steps" }
+  - { sound: entity.polar_bear.warning, name: "Polar Bear roars" }
+  - { sound: entity.puffer_fish.blow_out, name: "Pufferfish deflates" }
+  - { sound: entity.puffer_fish.blow_up, name: "Pufferfish inflates" }
+  - { sound: entity.puffer_fish.death, name: "Pufferfish dies" }
+  - { sound: entity.puffer_fish.flop, name: "Pufferfish flops" }
+  - { sound: entity.puffer_fish.hurt, name: "Pufferfish hurts" }
+  - { sound: entity.puffer_fish.sting, name: "Pufferfish stings" }
+  - { sound: entity.rabbit.ambient, name: "Rabbit squeaks" }
+  - { sound: entity.rabbit.attack, name: "Rabbit attacks" }
+  - { sound: entity.rabbit.death, name: "Rabbit dies" }
+  - { sound: entity.rabbit.hurt, name: "Rabbit hurts" }
+  - { sound: entity.rabbit.jump, name: "Rabbit hops" }
+  - { sound: entity.ravager.ambient, name: "Ravager grunts" }
+  - { sound: entity.ravager.attack, name: "Ravager bites" }
+  - { sound: entity.ravager.celebrate, name: "Ravager cheers" }
+  - { sound: entity.ravager.death, name: "Ravager dies" }
+  - { sound: entity.ravager.hurt, name: "Ravager hurts" }
+  - { sound: entity.ravager.roar, name: "Ravager roars" }
+  - { sound: entity.ravager.step, name: "Ravager steps" }
+  - { sound: entity.ravager.stunned, name: "Ravager stunned" }
+  - { sound: entity.salmon.ambient, name: "Salmon swims" }
+  - { sound: entity.salmon.death, name: "Salmon dies" }
+  - { sound: entity.salmon.flop, name: "Salmon flops" }
+  - { sound: entity.salmon.hurt, name: "Salmon hurts" }
+  - { sound: entity.sheep.ambient, name: "Sheep baahs" }
+  - { sound: entity.sheep.death, name: "Sheep dies" }
+  - { sound: entity.sheep.hurt, name: "Sheep hurts" }
+  - { sound: entity.sheep.shear, name: "Sheep sheared" }
+  - { sound: entity.sheep.step, name: "Sheep steps" }
+  - { sound: entity.shulker.ambient, name: "Shulker lurks" }
+  - { sound: entity.shulker.close, name: "Shulker closes" }
+  - { sound: entity.shulker.death, name: "Shulker dies" }
+  - { sound: entity.shulker.hurt, name: "Shulker hurts" }
+  - { sound: entity.shulker.hurt_closed, name: "Closed Shulker hurts" }
+  - { sound: entity.shulker.open, name: "Shulker opens" }
+  - { sound: entity.shulker.shoot, name: "Shulker shoots" }
+  - { sound: entity.shulker.teleport, name: "Shulker teleports" }
+  - { sound: entity.shulker_bullet.hit, name: "Shulker Bullet explodes" }
+  - { sound: entity.shulker_bullet.hurt, name: "Shulker Bullet breaks" }
+  - { sound: entity.silverfish.ambient, name: "Silverfish hisses" }
+  - { sound: entity.silverfish.death, name: "Silverfish dies" }
+  - { sound: entity.silverfish.hurt, name: "Silverfish hurts" }
+  - { sound: entity.silverfish.step, name: "Silverfish steps" }
+  - { sound: entity.skeleton.ambient, name: "Skeleton rattles" }
+  - { sound: entity.skeleton.converted_to_stray, name: "Skeleton converts to Stray" }
+  - { sound: entity.skeleton.death, name: "Skeleton dies" }
+  - { sound: entity.skeleton.hurt, name: "Skeleton hurts" }
+  - { sound: entity.skeleton.shoot, name: "Skeleton shoots" }
+  - { sound: entity.skeleton.step, name: "Skeleton steps" }
+  - { sound: entity.skeleton_horse.ambient, name: "Skeleton Horse cries" }
+  - { sound: entity.skeleton_horse.ambient_water, name: "Skeleton Horse cries underwater" }
+  - { sound: entity.skeleton_horse.death, name: "Skeleton Horse dies" }
+  - { sound: entity.skeleton_horse.gallop_water, name: "Skeleton Horse gallops underwater" }
+  - { sound: entity.skeleton_horse.hurt, name: "Skeleton Horse hurts" }
+  - { sound: entity.skeleton_horse.jump_water, name: "Skeleton Horse jumps" }
+  - { sound: entity.skeleton_horse.step_water, name: "Skeleton Horse steps underwater" }
+  - { sound: entity.skeleton_horse.swim, name: "Skeleton Horse swims" }
+  - { sound: entity.slime.attack, name: "Slime attacks" }
+  - { sound: entity.slime.death, name: "Slime dies" }
+  - { sound: entity.slime.death_small, name: "Small Slime dies" }
+  - { sound: entity.slime.hurt, name: "Slime hurts" }
+  - { sound: entity.slime.hurt_small, name: "Small Slime hurts" }
+  - { sound: entity.slime.jump, name: "Slime jumps" }
+  - { sound: entity.slime.jump_small, name: "Small Slime jumps" }
+  - { sound: entity.slime.squish, name: "Slime squishes" }
+  - { sound: entity.slime.squish_small, name: "Small Slime squishes" }
+  - { sound: entity.small_sulfur_cube.death, name: "Small Sulfur Cube dies" }
+  - { sound: entity.small_sulfur_cube.eat, name: "Small Sulfur Cube puts on mass" }
+  - { sound: entity.small_sulfur_cube.hurt, name: "Small Sulfur Cube hurts" }
+  - { sound: entity.small_sulfur_cube.jump, name: "Small Sulfur Cube bounces" }
+  - { sound: entity.small_sulfur_cube.squish, name: "Small Sulfur Cube squishes" }
+  - { sound: entity.sniffer.death, name: "Sniffer dies" }
+  - { sound: entity.sniffer.digging, name: "Sniffer digs" }
+  - { sound: entity.sniffer.digging_stop, name: "Sniffer stands up" }
+  - { sound: entity.sniffer.drop_seed, name: "Sniffer drops seed" }
+  - { sound: entity.sniffer.eat, name: "Sniffer eats" }
+  - { sound: entity.sniffer.happy, name: "Sniffer delights" }
+  - { sound: entity.sniffer.hurt, name: "Sniffer hurts" }
+  - { sound: entity.sniffer.idle, name: "Sniffer grunts" }
+  - { sound: entity.sniffer.scenting, name: "Sniffer scents" }
+  - { sound: entity.sniffer.searching, name: "Sniffer searches" }
+  - { sound: entity.sniffer.sniffing, name: "Sniffer sniffs" }
+  - { sound: entity.sniffer.step, name: "Sniffer steps" }
+  - { sound: entity.snow_golem.ambient, name: "Snow Golem" }
+  - { sound: entity.snow_golem.death, name: "Snow Golem dies" }
+  - { sound: entity.snow_golem.hurt, name: "Snow Golem hurts" }
+  - { sound: entity.snow_golem.shear, name: "Snow Golem sheared" }
+  - { sound: entity.snow_golem.shoot, name: "Snow Golem throws a Snowball" }
+  - { sound: entity.snowball.throw, name: "Snowball flies" }
+  - { sound: entity.spider.ambient, name: "Spider hisses" }
+  - { sound: entity.spider.death, name: "Spider dies" }
+  - { sound: entity.spider.hurt, name: "Spider hurts" }
+  - { sound: entity.spider.step, name: "Spider steps" }
+  - { sound: entity.splash_potion.break, name: "Splash Potion shatters" }
+  - { sound: entity.splash_potion.throw, name: "Splash Potion thrown" }
+  - { sound: entity.squid.ambient, name: "Squid swims" }
+  - { sound: entity.squid.death, name: "Squid dies" }
+  - { sound: entity.squid.hurt, name: "Squid hurts" }
+  - { sound: entity.squid.squirt, name: "Squid shoots ink" }
+  - { sound: entity.stray.ambient, name: "Stray rattles" }
+  - { sound: entity.stray.death, name: "Stray dies" }
+  - { sound: entity.stray.hurt, name: "Stray hurts" }
+  - { sound: entity.stray.step, name: "Stray steps" }
+  - { sound: entity.strider.ambient, name: "Strider chirps" }
+  - { sound: entity.strider.death, name: "Strider dies" }
+  - { sound: entity.strider.eat, name: "Strider eats" }
+  - { sound: entity.strider.happy, name: "Strider warbles" }
+  - { sound: entity.strider.hurt, name: "Strider hurts" }
+  - { sound: entity.strider.retreat, name: "Strider retreats" }
+  - { sound: entity.strider.saddle, name: "Strider saddled" }
+  - { sound: entity.strider.step, name: "Strider steps" }
+  - { sound: entity.strider.step_lava, name: "Strider steps on lava" }
+  - { sound: entity.sulfur_cube.absorb, name: "Sulfur Cube full" }
+  - { sound: entity.sulfur_cube.bounce, name: "Sulfur Cube bounces off" }
+  - { sound: entity.sulfur_cube.bouncy.hit, name: "Bouncy Sulfur Cube hit" }
+  - { sound: entity.sulfur_cube.bouncy.push, name: "Bouncy Sulfur Cube pushed" }
+  - { sound: entity.sulfur_cube.death, name: "Sulfur Cube dies" }
+  - { sound: entity.sulfur_cube.eject, name: "Block removed" }
+  - { sound: entity.sulfur_cube.explosive.hit, name: "Explosive Sulfur Cube hit" }
+  - { sound: entity.sulfur_cube.explosive.push, name: "Explosive Sulfur Cube pushed" }
+  - { sound: entity.sulfur_cube.fast_flat.hit, name: "Fast Flat Sulfur Cube hit" }
+  - { sound: entity.sulfur_cube.fast_flat.push, name: "Fast Flat Sulfur Cube pushed" }
+  - { sound: entity.sulfur_cube.fast_sliding.hit, name: "Fast Sliding Sulfur Cube hit" }
+  - { sound: entity.sulfur_cube.fast_sliding.push, name: "Fast Sliding Sulfur Cube pushed" }
+  - { sound: entity.sulfur_cube.high_resistance.hit, name: "Sturdy Sulfur Cube hit" }
+  - { sound: entity.sulfur_cube.high_resistance.push, name: "Sturdy Sulfur Cube pushed" }
+  - { sound: entity.sulfur_cube.hot.hit, name: "Hot Sulfur Cube hit" }
+  - { sound: entity.sulfur_cube.hot.push, name: "Hot Sulfur Cube pushed" }
+  - { sound: entity.sulfur_cube.hurt, name: "Sulfur Cube hurts" }
+  - { sound: entity.sulfur_cube.jump, name: "Sulfur Cube jumps" }
+  - { sound: entity.sulfur_cube.light.hit, name: "Light Sulfur Cube hit" }
+  - { sound: entity.sulfur_cube.light.push, name: "Light Sulfur Cube pushed" }
+  - { sound: entity.sulfur_cube.regular.hit, name: "Regular Sulfur Cube hit" }
+  - { sound: entity.sulfur_cube.regular.push, name: "Regular Sulfur Cube pushed" }
+  - { sound: entity.sulfur_cube.slow_bouncy.hit, name: "Slow Bouncy Sulfur Cube hit" }
+  - { sound: entity.sulfur_cube.slow_bouncy.push, name: "Slow Bouncy Sulfur Cube pushed" }
+  - { sound: entity.sulfur_cube.slow_flat.hit, name: "Slow Flat Sulfur Cube hit" }
+  - { sound: entity.sulfur_cube.slow_flat.push, name: "Slow Flat Sulfur Cube pushed" }
+  - { sound: entity.sulfur_cube.slow_sliding.hit, name: "Slow Sliding Sulfur Cube hit" }
+  - { sound: entity.sulfur_cube.slow_sliding.push, name: "Slow Sliding Sulfur Cube pushed" }
+  - { sound: entity.sulfur_cube.squish, name: "Sulfur Cube squishes" }
+  - { sound: entity.sulfur_cube.sticky.hit, name: "Sticky Sulfur Cube hit" }
+  - { sound: entity.sulfur_cube.sticky.push, name: "Sticky Sulfur Cube pushed" }
+  - { sound: entity.tadpole.death, name: "Tadpole dies" }
+  - { sound: entity.tadpole.flop, name: "Tadpole flops" }
+  - { sound: entity.tadpole.grow_up, name: "Tadpole grows up" }
+  - { sound: entity.tadpole.hurt, name: "Tadpole hurts" }
+  - { sound: entity.tnt.primed, name: "TNT fizzes" }
+  - { sound: entity.tropical_fish.ambient, name: "Tropical Fish swims" }
+  - { sound: entity.tropical_fish.death, name: "Tropical Fish dies" }
+  - { sound: entity.tropical_fish.flop, name: "Tropical Fish flops" }
+  - { sound: entity.tropical_fish.hurt, name: "Tropical Fish hurts" }
+  - { sound: entity.turtle.ambient_land, name: "Turtle chirps" }
+  - { sound: entity.turtle.death, name: "Turtle dies" }
+  - { sound: entity.turtle.death_baby, name: "Baby Turtle dies" }
+  - { sound: entity.turtle.egg_break, name: "Turtle Egg breaks" }
+  - { sound: entity.turtle.egg_crack, name: "Turtle Egg cracks" }
+  - { sound: entity.turtle.egg_hatch, name: "Turtle Egg hatches" }
+  - { sound: entity.turtle.hurt, name: "Turtle hurts" }
+  - { sound: entity.turtle.hurt_baby, name: "Baby Turtle hurts" }
+  - { sound: entity.turtle.lay_egg, name: "Turtle lays egg" }
+  - { sound: entity.turtle.shamble, name: "Turtle shambles" }
+  - { sound: entity.turtle.shamble_baby, name: "Baby Turtle shambles" }
+  - { sound: entity.turtle.swim, name: "Turtle swims" }
+  - { sound: entity.vex.ambient, name: "Vex vexes" }
+  - { sound: entity.vex.charge, name: "Vex shrieks" }
+  - { sound: entity.vex.death, name: "Vex dies" }
+  - { sound: entity.vex.hurt, name: "Vex hurts" }
+  - { sound: entity.villager.ambient, name: "Villager mumbles" }
+  - { sound: entity.villager.celebrate, name: "Villager cheers" }
+  - { sound: entity.villager.death, name: "Villager dies" }
+  - { sound: entity.villager.hurt, name: "Villager hurts" }
+  - { sound: entity.villager.no, name: "Villager disagrees" }
+  - { sound: entity.villager.trade, name: "Villager trades" }
+  - { sound: entity.villager.work_armorer, name: "Armorer works" }
+  - { sound: entity.villager.work_butcher, name: "Butcher works" }
+  - { sound: entity.villager.work_cartographer, name: "Cartographer works" }
+  - { sound: entity.villager.work_cleric, name: "Cleric works" }
+  - { sound: entity.villager.work_farmer, name: "Farmer works" }
+  - { sound: entity.villager.work_fisherman, name: "Fisherman works" }
+  - { sound: entity.villager.work_fletcher, name: "Fletcher works" }
+  - { sound: entity.villager.work_leatherworker, name: "Leatherworker works" }
+  - { sound: entity.villager.work_librarian, name: "Librarian works" }
+  - { sound: entity.villager.work_mason, name: "Mason works" }
+  - { sound: entity.villager.work_shepherd, name: "Shepherd works" }
+  - { sound: entity.villager.work_toolsmith, name: "Toolsmith works" }
+  - { sound: entity.villager.work_weaponsmith, name: "Weaponsmith works" }
+  - { sound: entity.villager.yes, name: "Villager agrees" }
+  - { sound: entity.vindicator.ambient, name: "Vindicator mutters" }
+  - { sound: entity.vindicator.celebrate, name: "Vindicator cheers" }
+  - { sound: entity.vindicator.death, name: "Vindicator dies" }
+  - { sound: entity.vindicator.hurt, name: "Vindicator hurts" }
+  - { sound: entity.wandering_trader.ambient, name: "Wandering Trader mumbles" }
+  - { sound: entity.wandering_trader.death, name: "Wandering Trader dies" }
+  - { sound: entity.wandering_trader.disappeared, name: "Wandering Trader disappears" }
+  - { sound: entity.wandering_trader.drink_milk, name: "Wandering Trader drinks milk" }
+  - { sound: entity.wandering_trader.drink_potion, name: "Wandering Trader drinks potion" }
+  - { sound: entity.wandering_trader.hurt, name: "Wandering Trader hurts" }
+  - { sound: entity.wandering_trader.no, name: "Wandering Trader disagrees" }
+  - { sound: entity.wandering_trader.reappeared, name: "Wandering Trader appears" }
+  - { sound: entity.wandering_trader.trade, name: "Wandering Trader trades" }
+  - { sound: entity.wandering_trader.yes, name: "Wandering Trader agrees" }
+  - { sound: entity.warden.agitated, name: "Warden groans angrily" }
+  - { sound: entity.warden.ambient, name: "Warden whines" }
+  - { sound: entity.warden.angry, name: "Warden rages" }
+  - { sound: entity.warden.attack_impact, name: "Warden lands hit" }
+  - { sound: entity.warden.death, name: "Warden dies" }
+  - { sound: entity.warden.dig, name: "Warden digs" }
+  - { sound: entity.warden.emerge, name: "Warden emerges" }
+  - { sound: entity.warden.heartbeat, name: "Warden's heart beats" }
+  - { sound: entity.warden.hurt, name: "Warden hurts" }
+  - { sound: entity.warden.listening, name: "Warden takes notice" }
+  - { sound: entity.warden.listening_angry, name: "Warden takes notice angrily" }
+  - { sound: entity.warden.nearby_close, name: "Warden approaches" }
+  - { sound: entity.warden.nearby_closer, name: "Warden advances" }
+  - { sound: entity.warden.nearby_closest, name: "Warden draws close" }
+  - { sound: entity.warden.roar, name: "Warden roars" }
+  - { sound: entity.warden.sniff, name: "Warden sniffs" }
+  - { sound: entity.warden.sonic_boom, name: "Warden booms" }
+  - { sound: entity.warden.sonic_charge, name: "Warden charges" }
+  - { sound: entity.warden.step, name: "Warden steps" }
+  - { sound: entity.warden.tendril_clicks, name: "Warden's tendrils click" }
+  - { sound: entity.wind_charge.throw, name: "Wind Charge flies" }
+  - { sound: entity.wind_charge.wind_burst, name: "Wind Charge bursts" }
+  - { sound: entity.witch.ambient, name: "Witch giggles" }
+  - { sound: entity.witch.celebrate, name: "Witch cheers" }
+  - { sound: entity.witch.death, name: "Witch dies" }
+  - { sound: entity.witch.drink, name: "Witch drinks" }
+  - { sound: entity.witch.hurt, name: "Witch hurts" }
+  - { sound: entity.witch.throw, name: "Witch throws" }
+  - { sound: entity.wither.ambient, name: "Wither angers" }
+  - { sound: entity.wither.break_block, name: "Wither breaks blocks" }
+  - { sound: entity.wither.death, name: "Wither dies" }
+  - { sound: entity.wither.hurt, name: "Wither hurts" }
+  - { sound: entity.wither.shoot, name: "Wither attacks" }
+  - { sound: entity.wither.spawn, name: "Wither released" }
+  - { sound: entity.wither_skeleton.ambient, name: "Wither Skeleton rattles" }
+  - { sound: entity.wither_skeleton.death, name: "Wither Skeleton dies" }
+  - { sound: entity.wither_skeleton.hurt, name: "Wither Skeleton hurts" }
+  - { sound: entity.wither_skeleton.step, name: "Wither Skeleton steps" }
+  - { sound: entity.wolf.ambient, name: "Wolf barks" }
+  - { sound: entity.wolf.death, name: "Wolf dies" }
+  - { sound: entity.wolf.growl, name: "Wolf growls" }
+  - { sound: entity.wolf.hurt, name: "Wolf hurts" }
+  - { sound: entity.wolf.pant, name: "Wolf pants" }
+  - { sound: entity.wolf.shake, name: "Wolf shakes" }
+  - { sound: entity.wolf.step, name: "Wolf steps" }
+  - { sound: entity.wolf.whine, name: "Wolf whines" }
+  - { sound: entity.wolf_angry.ambient, name: "Angry Wolf barks" }
+  - { sound: entity.wolf_angry.death, name: "Angry Wolf dies" }
+  - { sound: entity.wolf_angry.growl, name: "Angry Wolf growls" }
+  - { sound: entity.wolf_angry.hurt, name: "Angry Wolf hurts" }
+  - { sound: entity.wolf_angry.pant, name: "Angry Wolf pants" }
+  - { sound: entity.wolf_angry.whine, name: "Angry Wolf whines" }
+  - { sound: entity.wolf_big.ambient, name: "Big Wolf barks" }
+  - { sound: entity.wolf_big.death, name: "Big Wolf dies" }
+  - { sound: entity.wolf_big.growl, name: "Big Wolf growls" }
+  - { sound: entity.wolf_big.hurt, name: "Big Wolf hurts" }
+  - { sound: entity.wolf_big.pant, name: "Big Wolf pants" }
+  - { sound: entity.wolf_big.whine, name: "Big Wolf whines" }
+  - { sound: entity.wolf_cute.ambient, name: "Cute Wolf barks" }
+  - { sound: entity.wolf_cute.death, name: "Cute Wolf dies" }
+  - { sound: entity.wolf_cute.growl, name: "Cute Wolf growls" }
+  - { sound: entity.wolf_cute.hurt, name: "Cute Wolf hurts" }
+  - { sound: entity.wolf_cute.pant, name: "Cute Wolf pants" }
+  - { sound: entity.wolf_cute.whine, name: "Cute Wolf whines" }
+  - { sound: entity.wolf_grumpy.ambient, name: "Grumpy Wolf barks" }
+  - { sound: entity.wolf_grumpy.death, name: "Grumpy Wolf dies" }
+  - { sound: entity.wolf_grumpy.growl, name: "Grumpy Wolf growls" }
+  - { sound: entity.wolf_grumpy.hurt, name: "Grumpy Wolf hurts" }
+  - { sound: entity.wolf_grumpy.pant, name: "Grumpy Wolf pants" }
+  - { sound: entity.wolf_grumpy.whine, name: "Grumpy Wolf whines" }
+  - { sound: entity.wolf_puglin.ambient, name: "Puglin Wolf barks" }
+  - { sound: entity.wolf_puglin.death, name: "Puglin Wolf dies" }
+  - { sound: entity.wolf_puglin.growl, name: "Puglin Wolf growls" }
+  - { sound: entity.wolf_puglin.hurt, name: "Puglin Wolf hurts" }
+  - { sound: entity.wolf_puglin.pant, name: "Puglin Wolf pants" }
+  - { sound: entity.wolf_puglin.whine, name: "Puglin Wolf whines" }
+  - { sound: entity.wolf_sad.ambient, name: "Sad Wolf barks" }
+  - { sound: entity.wolf_sad.death, name: "Sad Wolf dies" }
+  - { sound: entity.wolf_sad.growl, name: "Sad Wolf growls" }
+  - { sound: entity.wolf_sad.hurt, name: "Sad Wolf hurts" }
+  - { sound: entity.wolf_sad.pant, name: "Sad Wolf pants" }
+  - { sound: entity.wolf_sad.whine, name: "Sad Wolf whines" }
+  - { sound: entity.zoglin.ambient, name: "Zoglin growls" }
+  - { sound: entity.zoglin.angry, name: "Zoglin growls angrily" }
+  - { sound: entity.zoglin.attack, name: "Zoglin attacks" }
+  - { sound: entity.zoglin.death, name: "Zoglin dies" }
+  - { sound: entity.zoglin.hurt, name: "Zoglin hurts" }
+  - { sound: entity.zoglin.step, name: "Zoglin steps" }
+  - { sound: entity.zombie.ambient, name: "Zombie groans" }
+  - { sound: entity.zombie.attack_iron_door, name: "Zombie bangs on Iron Door" }
+  - { sound: entity.zombie.attack_wooden_door, name: "Door shakes" }
+  - { sound: entity.zombie.break_wooden_door, name: "Door breaks" }
+  - { sound: entity.zombie.converted_to_drowned, name: "Zombie converts to Drowned" }
+  - { sound: entity.zombie.death, name: "Zombie dies" }
+  - { sound: entity.zombie.destroy_egg, name: "Turtle Egg stomped" }
+  - { sound: entity.zombie.hurt, name: "Zombie hurts" }
+  - { sound: entity.zombie.infect, name: "Zombie infects" }
+  - { sound: entity.zombie.step, name: "Zombie steps" }
+  - { sound: entity.zombie_horse.ambient, name: "Zombie Horse cries" }
+  - { sound: entity.zombie_horse.angry, name: "Zombie Horse neighs" }
+  - { sound: entity.zombie_horse.death, name: "Zombie Horse dies" }
+  - { sound: entity.zombie_horse.eat, name: "Zombie Horse eats" }
+  - { sound: entity.zombie_horse.hurt, name: "Zombie Horse hurts" }
+  - { sound: entity.zombie_nautilus.ambient, name: "Zombie Nautilus burbles" }
+  - { sound: entity.zombie_nautilus.ambient_land, name: "Zombie Nautilus burbles on land" }
+  - { sound: entity.zombie_nautilus.dash, name: "Zombie Nautilus jets" }
+  - { sound: entity.zombie_nautilus.dash_land, name: "Zombie Nautilus jets on land" }
+  - { sound: entity.zombie_nautilus.dash_ready, name: "Zombie Nautilus recovers" }
+  - { sound: entity.zombie_nautilus.dash_ready_land, name: "Zombie Nautilus recovers on land" }
+  - { sound: entity.zombie_nautilus.death, name: "Zombie Nautilus dies" }
+  - { sound: entity.zombie_nautilus.death_land, name: "Zombie Nautilus dies on land" }
+  - { sound: entity.zombie_nautilus.eat, name: "Zombie Nautilus eats" }
+  - { sound: entity.zombie_nautilus.hurt, name: "Zombie Nautilus hurts" }
+  - { sound: entity.zombie_nautilus.hurt_land, name: "Zombie Nautilus hurts on land" }
+  - { sound: entity.zombie_nautilus.swim, name: "Zombie Nautilus swims" }
+  - { sound: entity.zombie_villager.ambient, name: "Zombie Villager groans" }
+  - { sound: entity.zombie_villager.converted, name: "Zombie Villager vociferates" }
+  - { sound: entity.zombie_villager.cure, name: "Zombie Villager snuffles" }
+  - { sound: entity.zombie_villager.death, name: "Zombie Villager dies" }
+  - { sound: entity.zombie_villager.hurt, name: "Zombie Villager hurts" }
+  - { sound: entity.zombie_villager.step, name: "Zombie Villager steps" }
+  - { sound: entity.zombified_piglin.ambient, name: "Zombified Piglin grunts" }
+  - { sound: entity.zombified_piglin.angry, name: "Zombified Piglin grunts angrily" }
+  - { sound: entity.zombified_piglin.death, name: "Zombified Piglin dies" }
+  - { sound: entity.zombified_piglin.hurt, name: "Zombified Piglin hurts" }
+  - { sound: event.mob_effect.bad_omen, name: "Omen takes hold" }
+  - { sound: event.mob_effect.raid_omen, name: "Raid looms nearby" }
+  - { sound: event.mob_effect.trial_omen, name: "Ominous trial looms nearby" }
+  - { sound: event.raid.horn, name: "Ominous horn blares" }
+  - { sound: item.armor.equip_chain, name: "Chain armor jingles" }
+  - { sound: item.armor.equip_copper, name: "Copper armor clonks" }
+  - { sound: item.armor.equip_diamond, name: "Diamond armor clangs" }
+  - { sound: item.armor.equip_elytra, name: "Elytra rustle" }
+  - { sound: item.armor.equip_generic, name: "Gear equips" }
+  - { sound: item.armor.equip_gold, name: "Gold armor clinks" }
+  - { sound: item.armor.equip_iron, name: "Iron armor clanks" }
+  - { sound: item.armor.equip_leather, name: "Leather armor rustles" }
+  - { sound: item.armor.equip_nautilus, name: "Nautilus Armor equips" }
+  - { sound: item.armor.equip_netherite, name: "Netherite armor clanks" }
+  - { sound: item.armor.equip_turtle, name: "Turtle Shell thunks" }
+  - { sound: item.armor.equip_wolf, name: "Wolf Armor is fastened" }
+  - { sound: item.armor.unequip_nautilus, name: "Nautilus Armor unequips" }
+  - { sound: item.armor.unequip_wolf, name: "Wolf Armor snips away" }
+  - { sound: item.axe.scrape, name: "Axe scrapes" }
+  - { sound: item.axe.strip, name: "Axe strips" }
+  - { sound: item.axe.wax_off, name: "Wax off" }
+  - { sound: item.bone_meal.use, name: "Bone Meal crinkles" }
+  - { sound: item.book.page_turn, name: "Page rustles" }
+  - { sound: item.book.put, name: "Book thumps" }
+  - { sound: item.bottle.empty, name: "Bottle empties" }
+  - { sound: item.bottle.fill, name: "Bottle fills" }
+  - { sound: item.bottle.fill_dragonbreath, name: "Bottle fills with Dragon's Breath" }
+  - { sound: item.brush.brushing.generic, name: "Brushing" }
+  - { sound: item.brush.brushing.gravel, name: "Brushing Gravel" }
+  - { sound: item.brush.brushing.gravel.complete, name: "Brushing Gravel completed" }
+  - { sound: item.brush.brushing.sand, name: "Brushing Sand" }
+  - { sound: item.brush.brushing.sand.complete, name: "Brushing Sand completed" }
+  - { sound: item.bucket.empty, name: "Water poured from Bucket" }
+  - { sound: item.bucket.empty_axolotl, name: "Axolotl released from Bucket" }
+  - { sound: item.bucket.empty_fish, name: "Fish released from Bucket" }
+  - { sound: item.bucket.empty_lava, name: "Lava poured from Bucket" }
+  - { sound: item.bucket.empty_powder_snow, name: "Powder Snow poured from Bucket" }
+  - { sound: item.bucket.empty_sulfur_cube, name: "Sulfur Cube released from Bucket" }
+  - { sound: item.bucket.empty_tadpole, name: "Tadpole released from Bucket" }
+  - { sound: item.bucket.fill, name: "Bucket fills with Water" }
+  - { sound: item.bucket.fill_axolotl, name: "Axolotl scooped" }
+  - { sound: item.bucket.fill_fish, name: "Fish captured" }
+  - { sound: item.bucket.fill_lava, name: "Bucket fills with Lava" }
+  - { sound: item.bucket.fill_powder_snow, name: "Bucket fills with Powder Snow" }
+  - { sound: item.bucket.fill_sulfur_cube, name: "Sulfur Cube scooped" }
+  - { sound: item.bucket.fill_tadpole, name: "Tadpole captured" }
+  - { sound: item.bundle.drop_contents, name: "Bundle empties" }
+  - { sound: item.bundle.insert, name: "Item packed" }
+  - { sound: item.bundle.insert_fail, name: "Bundle full" }
+  - { sound: item.bundle.remove_one, name: "Item unpacked" }
+  - { sound: item.chorus_fruit.teleport, name: "Chorus Fruit teleports" }
+  - { sound: item.crop.plant, name: "Crops placed" }
+  - { sound: item.crossbow.hit, name: "Crossbow arrow hits" }
+  - { sound: item.crossbow.loading_end, name: "Crossbow loads" }
+  - { sound: item.crossbow.loading_middle, name: "Crossbow loading" }
+  - { sound: item.crossbow.loading_start, name: "Crossbow starts loading" }
+  - { sound: item.crossbow.quick_charge_1, name: "Crossbow loads with Quick Charge I" }
+  - { sound: item.crossbow.quick_charge_2, name: "Crossbow loads with Quick Charge II" }
+  - { sound: item.crossbow.quick_charge_3, name: "Crossbow loads with Quick Charge III" }
+  - { sound: item.crossbow.shoot, name: "Crossbow fires" }
+  - { sound: item.dye.use, name: "Dye stains" }
+  - { sound: item.elytra.flying, name: "Wind rushes past on Elytra" }
+  - { sound: item.firecharge.use, name: "Fireball whooshes" }
+  - { sound: item.flintandsteel.use, name: "Flint and Steel click" }
+  - { sound: item.glow_ink_sac.use, name: "Glow Ink Sac splotches" }
+  - { sound: item.goat_horn.sound.0, name: "Goat Horn plays \"Ponder\"" }
+  - { sound: item.goat_horn.sound.1, name: "Goat Horn plays \"Sing\"" }
+  - { sound: item.goat_horn.sound.2, name: "Goat Horn plays \"Seek\"" }
+  - { sound: item.goat_horn.sound.3, name: "Goat Horn plays \"Feel\"" }
+  - { sound: item.goat_horn.sound.4, name: "Goat Horn plays \"Admire\"" }
+  - { sound: item.goat_horn.sound.5, name: "Goat Horn plays \"Call\"" }
+  - { sound: item.goat_horn.sound.6, name: "Goat Horn plays \"Yearn\"" }
+  - { sound: item.goat_horn.sound.7, name: "Goat Horn plays \"Dream\"" }
+  - { sound: item.golden_dandelion.unuse, name: "Golden Dandelion starts aging" }
+  - { sound: item.golden_dandelion.use, name: "Golden Dandelion halts aging" }
+  - { sound: item.hoe.till, name: "Hoe tills" }
+  - { sound: item.honey_bottle.drink, name: "Gulping" }
+  - { sound: item.honeycomb.wax_on, name: "Wax on" }
+  - { sound: item.horse_armor.unequip, name: "Horse Armor snips away" }
+  - { sound: item.ink_sac.use, name: "Ink Sac splotches" }
+  - { sound: item.lead.break, name: "Lead snaps" }
+  - { sound: item.lead.tied, name: "Lead tied" }
+  - { sound: item.lead.untied, name: "Lead untied" }
+  - { sound: item.llama_carpet.unequip, name: "Carpet snips away" }
+  - { sound: item.lodestone_compass.lock, name: "Lodestone Compass locks onto Lodestone" }
+  - { sound: item.mace.smash_air, name: "Mace smashes" }
+  - { sound: item.mace.smash_ground, name: "Mace smashes the ground" }
+  - { sound: item.mace.smash_ground_heavy, name: "Mace smashes the ground hard" }
+  - { sound: item.nautilus_saddle_equip, name: "Nautilus saddled" }
+  - { sound: item.nautilus_saddle_underwater_equip, name: "Nautilus saddled underwater" }
+  - { sound: item.nether_wart.plant, name: "Nether Wart placed" }
+  - { sound: item.ominous_bottle.dispose, name: "Ominous Bottle breaks" }
+  - { sound: item.saddle.unequip, name: "Saddle snips away" }
+  - { sound: item.shears.snip, name: "Shears snip" }
+  - { sound: item.shield.block, name: "Shield blocks" }
+  - { sound: item.shield.break, name: "Shield breaks" }
+  - { sound: item.shovel.flatten, name: "Shovel flattens" }
+  - { sound: item.spear.attack, name: "Spear jabs" }
+  - { sound: item.spear.hit, name: "Spear hits" }
+  - { sound: item.spear.lunge_1, name: "Spear lunges with Lunge I" }
+  - { sound: item.spear.lunge_2, name: "Spear lunges with Lunge II" }
+  - { sound: item.spear.lunge_3, name: "Spear lunges with Lunge III" }
+  - { sound: item.spear.use, name: "Spear readied" }
+  - { sound: item.spear_wood.attack, name: "Wooden Spear jabs" }
+  - { sound: item.spear_wood.hit, name: "Wooden Spear hits" }
+  - { sound: item.spear_wood.use, name: "Wooden Spear readied" }
+  - { sound: item.spyglass.stop_using, name: "Spyglass retracts" }
+  - { sound: item.spyglass.use, name: "Spyglass expands" }
+  - { sound: item.totem.use, name: "Totem activates" }
+  - { sound: item.trident.hit, name: "Trident stabs" }
+  - { sound: item.trident.hit_ground, name: "Trident vibrates" }
+  - { sound: item.trident.return, name: "Trident returns" }
+  - { sound: item.trident.riptide_1, name: "Trident zooms with Riptide I" }
+  - { sound: item.trident.riptide_2, name: "Trident zooms with Riptide II" }
+  - { sound: item.trident.riptide_3, name: "Trident zooms with Riptide III" }
+  - { sound: item.trident.throw, name: "Trident clangs" }
+  - { sound: item.trident.thunder, name: "Trident thunder cracks" }
+  - { sound: item.wolf_armor.break, name: "Wolf Armor breaks" }
+  - { sound: item.wolf_armor.crack, name: "Wolf Armor cracks" }
+  - { sound: item.wolf_armor.damage, name: "Wolf Armor takes damage" }
+  - { sound: item.wolf_armor.repair, name: "Wolf Armor is repaired" }
+  - { sound: music.creative, name: "Music: Creative" }
+  - { sound: music.credits, name: "Music: Credits" }
+  - { sound: music.dragon, name: "Music: Ender Dragon" }
+  - { sound: music.end, name: "Music: The End" }
+  - { sound: music.game, name: "Music: Game" }
+  - { sound: music.menu, name: "Music: Menu" }
+  - { sound: music.nether.basalt_deltas, name: "Music: Basalt Deltas" }
+  - { sound: music.nether.crimson_forest, name: "Music: Crimson Forest" }
+  - { sound: music.nether.nether_wastes, name: "Music: Nether Wastes" }
+  - { sound: music.nether.soul_sand_valley, name: "Music: Soul Sand Valley" }
+  - { sound: music.nether.warped_forest, name: "Music: Warped Forest" }
+  - { sound: music.overworld.badlands, name: "Music: Badlands" }
+  - { sound: music.overworld.bamboo_jungle, name: "Music: Bamboo Jungle" }
+  - { sound: music.overworld.cherry_grove, name: "Music: Cherry Grove" }
+  - { sound: music.overworld.deep_dark, name: "Music: Deep Dark" }
+  - { sound: music.overworld.desert, name: "Music: Desert" }
+  - { sound: music.overworld.dripstone_caves, name: "Music: Dripstone Caves" }
+  - { sound: music.overworld.flower_forest, name: "Music: Flower Forest" }
+  - { sound: music.overworld.forest, name: "Music: Forest" }
+  - { sound: music.overworld.frozen_peaks, name: "Music: Frozen Peaks" }
+  - { sound: music.overworld.grove, name: "Music: Grove" }
+  - { sound: music.overworld.jagged_peaks, name: "Music: Jagged Peaks" }
+  - { sound: music.overworld.jungle, name: "Music: Jungle" }
+  - { sound: music.overworld.lush_caves, name: "Music: Lush Caves" }
+  - { sound: music.overworld.meadow, name: "Music: Meadow" }
+  - { sound: music.overworld.old_growth_taiga, name: "Music: Old Growth Taiga" }
+  - { sound: music.overworld.snowy_slopes, name: "Music: Snowy Slopes" }
+  - { sound: music.overworld.sparse_jungle, name: "Music: Sparse Jungle" }
+  - { sound: music.overworld.stony_peaks, name: "Music: Stony Peaks" }
+  - { sound: music.overworld.sulfur_caves, name: "Music: Sulfur Caves" }
+  - { sound: music.overworld.swamp, name: "Music: Swamp" }
+  - { sound: music.under_water, name: "Music: Underwater" }
+  - { sound: music_disc.11, name: "C418 - 11" }
+  - { sound: music_disc.13, name: "C418 - 13" }
+  - { sound: music_disc.5, name: "Samuel Åberg - 5" }
+  - { sound: music_disc.blocks, name: "C418 - blocks" }
+  - { sound: music_disc.bounce, name: "fingerspit - Bounce" }
+  - { sound: music_disc.cat, name: "C418 - cat" }
+  - { sound: music_disc.chirp, name: "C418 - chirp" }
+  - { sound: music_disc.creator, name: "Lena Raine - Creator" }
+  - { sound: music_disc.creator_music_box, name: "Lena Raine - Creator, Music Box version" }
+  - { sound: music_disc.far, name: "C418 - far" }
+  - { sound: music_disc.lava_chicken, name: "Hyper Potions - Lava Chicken" }
+  - { sound: music_disc.mall, name: "C418 - mall" }
+  - { sound: music_disc.mellohi, name: "C418 - mellohi" }
+  - { sound: music_disc.otherside, name: "Lena Raine - otherside" }
+  - { sound: music_disc.pigstep, name: "Lena Raine - Pigstep" }
+  - { sound: music_disc.precipice, name: "Aaron Cherof - Precipice" }
+  - { sound: music_disc.relic, name: "Aaron Cherof - Relic" }
+  - { sound: music_disc.stal, name: "C418 - stal" }
+  - { sound: music_disc.strad, name: "C418 - strad" }
+  - { sound: music_disc.tears, name: "Amos Roddy - Tears" }
+  - { sound: music_disc.wait, name: "C418 - wait" }
+  - { sound: music_disc.ward, name: "C418 - ward" }
+  - { sound: particle.soul_escape, name: "Soul escapes" }
+  - { sound: ui.button.click, name: "Button click" }
+  - { sound: ui.cartography_table.take_result, name: "Map drawn" }
+  - { sound: ui.hud.bubble_pop, name: "Breath meter dropping" }
+  - { sound: ui.loom.select_pattern, name: "Loom pattern selected" }
+  - { sound: ui.loom.take_result, name: "Loom used" }
+  - { sound: ui.stonecutter.select_recipe, name: "Stonecutter recipe selected" }
+  - { sound: ui.stonecutter.take_result, name: "Stonecutter used" }
+  - { sound: ui.toast.challenge_complete, name: "Challenge complete" }
+  - { sound: ui.toast.in, name: "Notice appears" }
+  - { sound: ui.toast.out, name: "Notice disappears" }
+  - { sound: weather.end_flash, name: "End Flash rumbles" }
+  - { sound: weather.rain, name: "Rain" }
+  - { sound: weather.rain.above, name: "Rain overhead" }
+
 # Do not change.
 config-version: 1.0

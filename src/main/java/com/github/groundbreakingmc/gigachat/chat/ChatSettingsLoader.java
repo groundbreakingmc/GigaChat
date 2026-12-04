@@ -99,7 +99,6 @@ final class ChatSettingsLoader {
                 ? new Mentions(mentionLook(config), this.visibility, config.boolOr("mentions.require-at", true))
                 : null;
         final AfterSendAction mentionNotice = mentions == null ? null : new MentionNotice(
-                Sounds.read(config, "mentions.sound"),
                 configs.messages().strOr("chat.mention-action-bar", "").isEmpty()
                         ? null
                         : configs.messageTexts().text("chat.mention-action-bar", Texts.single("name")),
@@ -112,6 +111,7 @@ final class ChatSettingsLoader {
                 new ChannelRegistry(this.loadChannels(messages, configs, placeholders, mentionNotice)),
                 this.delivery(config),
                 mentions,
+                mentions == null ? null : Sounds.read(config, "mentions.sound"),
                 placeholders,
                 configs.body(),
                 this.deletion(configs, config),

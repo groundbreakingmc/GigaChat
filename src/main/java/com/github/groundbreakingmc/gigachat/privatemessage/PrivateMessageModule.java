@@ -8,7 +8,9 @@ import com.github.groundbreakingmc.gigachat.common.player.PlayerFlag;
 import com.github.groundbreakingmc.gigachat.common.config.SharedConfigs;
 import com.github.groundbreakingmc.gigachat.common.module.GigaModule;
 import com.github.groundbreakingmc.gigachat.common.placeholder.PlaceholderRegistry;
+import com.github.groundbreakingmc.gigachat.common.player.NotificationSounds;
 import com.github.groundbreakingmc.gigachat.common.player.PlayerDataStore;
+import com.github.groundbreakingmc.gigachat.common.player.PlayerSetting;
 import com.github.groundbreakingmc.gigachat.common.text.Integrations;
 import com.github.groundbreakingmc.mylib.command.CommandBinding;
 import org.bukkit.Bukkit;
@@ -30,6 +32,7 @@ public final class PrivateMessageModule implements GigaModule, Listener {
     private final Integrations integrations;
     private final Protection protection;
     private final ChatLock lock;
+    private final NotificationSounds sounds;
     private final Messenger messenger;
     private final CommandBinding messageCommand;
     private final CommandBinding replyCommand;
@@ -52,6 +55,7 @@ public final class PrivateMessageModule implements GigaModule, Listener {
         this.integrations = plugin.integrations();
         this.protection = plugin.protection();
         this.lock = plugin.chatLock();
+        this.sounds = plugin.sounds();
         this.messenger = new Messenger(this, plugin);
         this.messageCommand = new CommandBinding(plugin);
         this.replyCommand = new CommandBinding(plugin);
@@ -105,6 +109,7 @@ public final class PrivateMessageModule implements GigaModule, Listener {
                 this.protection, this.lock);
         return () -> {
             this.settings = loaded;
+            this.sounds.serverSound(PlayerSetting.PRIVATE_MESSAGE_SOUND, loaded.sound());
             this.toggleExecutor.messages(loaded.toggleMessages());
             this.messageCommand.bind(loaded.messageCommand(), this.messageExecutor);
             this.replyCommand.bind(loaded.replyCommand(), this.replyExecutor);
@@ -119,6 +124,7 @@ public final class PrivateMessageModule implements GigaModule, Listener {
 
     @Override
     public void disable() {
+        this.sounds.serverSound(PlayerSetting.PRIVATE_MESSAGE_SOUND, null);
         this.messageCommand.unbind();
         this.replyCommand.unbind();
         this.socialSpyCommand.unbind();

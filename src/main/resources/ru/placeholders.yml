@@ -13,5 +13,2000 @@ time-units:
   minutes: м
   seconds: с
 
+# Как %gigachat_sound_pm_name% (и _mention_name, _broadcast_name) называет звук, выбранный
+# в /chatsound. Звук, которого здесь нет, показывается ключом, например block.note_block.pling.
+# Звуки, которых нет на этом сервере, перечисляются в консоли при запуске.
+sound-names:
+  - { sound: ambient.basalt_deltas.additions, name: "Звуки базальтовых дельт" }
+  - { sound: ambient.basalt_deltas.loop, name: "Фоновый шум базальтовых дельт" }
+  - { sound: ambient.basalt_deltas.mood, name: "Мрачный звук базальтовых дельт" }
+  - { sound: ambient.cave, name: "Пещерный шум" }
+  - { sound: ambient.crimson_forest.additions, name: "Звуки багрового леса" }
+  - { sound: ambient.crimson_forest.loop, name: "Фоновый шум багрового леса" }
+  - { sound: ambient.crimson_forest.mood, name: "Мрачный звук багрового леса" }
+  - { sound: ambient.nether_wastes.additions, name: "Звуки пустошей Незера" }
+  - { sound: ambient.nether_wastes.loop, name: "Фоновый шум пустошей Незера" }
+  - { sound: ambient.nether_wastes.mood, name: "Мрачный звук пустошей Незера" }
+  - { sound: ambient.soul_sand_valley.additions, name: "Звуки долины песка душ" }
+  - { sound: ambient.soul_sand_valley.loop, name: "Фоновый шум долины песка душ" }
+  - { sound: ambient.soul_sand_valley.mood, name: "Мрачный звук долины песка душ" }
+  - { sound: ambient.underwater.enter, name: "Погружение под воду" }
+  - { sound: ambient.underwater.exit, name: "Всплытие" }
+  - { sound: ambient.underwater.loop, name: "Под водой" }
+  - { sound: ambient.underwater.loop.additions, name: "Звуки под водой" }
+  - { sound: ambient.underwater.loop.additions.rare, name: "Звуки под водой, редкие" }
+  - { sound: ambient.underwater.loop.additions.ultra_rare, name: "Звуки под водой, очень редкие" }
+  - { sound: ambient.warped_forest.additions, name: "Звуки искажённого леса" }
+  - { sound: ambient.warped_forest.loop, name: "Фоновый шум искажённого леса" }
+  - { sound: ambient.warped_forest.mood, name: "Мрачный звук искажённого леса" }
+  - { sound: block.amethyst_block.break, name: "Аметистовый блок сломан" }
+  - { sound: block.amethyst_block.chime, name: "Аметист звенит" }
+  - { sound: block.amethyst_block.fall, name: "Падение на аметистовый блок" }
+  - { sound: block.amethyst_block.hit, name: "Стук по аметистовому блоку" }
+  - { sound: block.amethyst_block.place, name: "Аметистовый блок размещён" }
+  - { sound: block.amethyst_block.resonate, name: "Аметист резонирует" }
+  - { sound: block.amethyst_block.step, name: "Шаги по аметистовому блоку" }
+  - { sound: block.amethyst_cluster.break, name: "Аметистовая друза сломана" }
+  - { sound: block.amethyst_cluster.fall, name: "Падение на аметистовую друзу" }
+  - { sound: block.amethyst_cluster.hit, name: "Стук по аметистовой друзе" }
+  - { sound: block.amethyst_cluster.place, name: "Аметистовая друза размещена" }
+  - { sound: block.amethyst_cluster.step, name: "Шаги по аметистовой друзе" }
+  - { sound: block.ancient_debris.break, name: "Древние обломки сломаны" }
+  - { sound: block.ancient_debris.fall, name: "Падение на древние обломки" }
+  - { sound: block.ancient_debris.hit, name: "Стук по древним обломкам" }
+  - { sound: block.ancient_debris.place, name: "Древние обломки размещены" }
+  - { sound: block.ancient_debris.step, name: "Шаги по древним обломкам" }
+  - { sound: block.anvil.break, name: "Наковальня сломана" }
+  - { sound: block.anvil.destroy, name: "Наковальня разрушена" }
+  - { sound: block.anvil.fall, name: "Падение на наковальню" }
+  - { sound: block.anvil.hit, name: "Стук по наковальне" }
+  - { sound: block.anvil.land, name: "Наковальня упала" }
+  - { sound: block.anvil.place, name: "Наковальня размещена" }
+  - { sound: block.anvil.step, name: "Шаги по наковальне" }
+  - { sound: block.anvil.use, name: "Наковальня использована" }
+  - { sound: block.azalea.break, name: "Азалия сломана" }
+  - { sound: block.azalea.fall, name: "Падение на азалию" }
+  - { sound: block.azalea.hit, name: "Стук по азалии" }
+  - { sound: block.azalea.place, name: "Азалия размещена" }
+  - { sound: block.azalea.step, name: "Шаги по азалии" }
+  - { sound: block.azalea_leaves.break, name: "Листья азалии сломаны" }
+  - { sound: block.azalea_leaves.fall, name: "Падение на листья азалии" }
+  - { sound: block.azalea_leaves.hit, name: "Стук по листьям азалии" }
+  - { sound: block.azalea_leaves.place, name: "Листья азалии размещены" }
+  - { sound: block.azalea_leaves.step, name: "Шаги по листьям азалии" }
+  - { sound: block.bamboo.break, name: "Бамбук сломан" }
+  - { sound: block.bamboo.fall, name: "Падение на бамбук" }
+  - { sound: block.bamboo.hit, name: "Стук по бамбуку" }
+  - { sound: block.bamboo.place, name: "Бамбук размещён" }
+  - { sound: block.bamboo.step, name: "Шаги по бамбуку" }
+  - { sound: block.bamboo_sapling.break, name: "Побег бамбука сломан" }
+  - { sound: block.bamboo_sapling.hit, name: "Стук по побегу бамбука" }
+  - { sound: block.bamboo_sapling.place, name: "Побег бамбука размещён" }
+  - { sound: block.bamboo_wood.break, name: "Бамбуковые доски сломаны" }
+  - { sound: block.bamboo_wood.fall, name: "Падение на бамбуковые доски" }
+  - { sound: block.bamboo_wood.hit, name: "Стук по бамбуковым доскам" }
+  - { sound: block.bamboo_wood.place, name: "Бамбуковые доски размещены" }
+  - { sound: block.bamboo_wood.step, name: "Шаги по бамбуковым доскам" }
+  - { sound: block.bamboo_wood_button.click_off, name: "Бамбуковая кнопка отжата" }
+  - { sound: block.bamboo_wood_button.click_on, name: "Бамбуковая кнопка нажата" }
+  - { sound: block.bamboo_wood_door.close, name: "Скрип при закрытии бамбуковой двери" }
+  - { sound: block.bamboo_wood_door.open, name: "Скрип при открытии бамбуковой двери" }
+  - { sound: block.bamboo_wood_fence_gate.close, name: "Скрип при закрытии бамбуковой калитки" }
+  - { sound: block.bamboo_wood_fence_gate.open, name: "Скрип при открытии бамбуковой калитки" }
+  - { sound: block.bamboo_wood_hanging_sign.break, name: "Бамбуковая подвесная табличка сломана" }
+  - { sound: block.bamboo_wood_hanging_sign.fall, name: "Падение на бамбуковую подвесную табличку" }
+  - { sound: block.bamboo_wood_hanging_sign.hit, name: "Стук по бамбуковой подвесной табличке" }
+  - { sound: block.bamboo_wood_hanging_sign.place, name: "Бамбуковая подвесная табличка размещена" }
+  - { sound: block.bamboo_wood_hanging_sign.step, name: "Шаги по бамбуковой подвесной табличке" }
+  - { sound: block.bamboo_wood_pressure_plate.click_off, name: "Бамбуковая нажимная плита отжата" }
+  - { sound: block.bamboo_wood_pressure_plate.click_on, name: "Бамбуковая нажимная плита нажата" }
+  - { sound: block.bamboo_wood_trapdoor.close, name: "Бамбуковый люк закрывается" }
+  - { sound: block.bamboo_wood_trapdoor.open, name: "Бамбуковый люк открывается" }
+  - { sound: block.barrel.close, name: "Бочка закрывается" }
+  - { sound: block.barrel.open, name: "Бочка открывается" }
+  - { sound: block.basalt.break, name: "Базальт сломан" }
+  - { sound: block.basalt.fall, name: "Падение на базальт" }
+  - { sound: block.basalt.hit, name: "Стук по базальту" }
+  - { sound: block.basalt.place, name: "Базальт размещён" }
+  - { sound: block.basalt.step, name: "Шаги по базальту" }
+  - { sound: block.beacon.activate, name: "Маяк включается" }
+  - { sound: block.beacon.ambient, name: "Маяк гудит" }
+  - { sound: block.beacon.deactivate, name: "Маяк выключается" }
+  - { sound: block.beacon.power_select, name: "Мощность маяка установлена" }
+  - { sound: block.beehive.drip, name: "Мёд капает" }
+  - { sound: block.beehive.enter, name: "Пчела забирается в улей" }
+  - { sound: block.beehive.exit, name: "Пчела покидает улей" }
+  - { sound: block.beehive.shear, name: "Ножницы срезают соты" }
+  - { sound: block.beehive.work, name: "Пчёлы трудятся" }
+  - { sound: block.bell.resonate, name: "Колокол резонирует" }
+  - { sound: block.bell.use, name: "Колокольный звон" }
+  - { sound: block.big_dripleaf.break, name: "Большая бросянка сломана" }
+  - { sound: block.big_dripleaf.fall, name: "Падение на большую бросянку" }
+  - { sound: block.big_dripleaf.hit, name: "Стук по большой бросянке" }
+  - { sound: block.big_dripleaf.place, name: "Большая бросянка размещена" }
+  - { sound: block.big_dripleaf.step, name: "Шаги по большой бросянке" }
+  - { sound: block.big_dripleaf.tilt_down, name: "Бросянка опускается" }
+  - { sound: block.big_dripleaf.tilt_up, name: "Бросянка поднимается" }
+  - { sound: block.blastfurnace.fire_crackle, name: "Плавильная печь разгорается" }
+  - { sound: block.bone_block.break, name: "Костный блок сломан" }
+  - { sound: block.bone_block.fall, name: "Падение на костный блок" }
+  - { sound: block.bone_block.hit, name: "Стук по костному блоку" }
+  - { sound: block.bone_block.place, name: "Костный блок размещён" }
+  - { sound: block.bone_block.step, name: "Шаги по костному блоку" }
+  - { sound: block.brewing_stand.brew, name: "Бурление зельеварки" }
+  - { sound: block.bubble_column.bubble_pop, name: "Пузыри лопаются" }
+  - { sound: block.bubble_column.upwards_ambient, name: "Пузыри плывут" }
+  - { sound: block.bubble_column.upwards_inside, name: "Пузыри шипят" }
+  - { sound: block.bubble_column.whirlpool_ambient, name: "Пузыри бурлят" }
+  - { sound: block.bubble_column.whirlpool_inside, name: "Пузыри взмывают" }
+  - { sound: block.cactus_flower.break, name: "Цветок кактуса сломан" }
+  - { sound: block.cactus_flower.place, name: "Цветок кактуса размещён" }
+  - { sound: block.cake.add_candle, name: "Свеча воткнута" }
+  - { sound: block.calcite.break, name: "Кальцит сломан" }
+  - { sound: block.calcite.fall, name: "Падение на кальцит" }
+  - { sound: block.calcite.hit, name: "Стук по кальциту" }
+  - { sound: block.calcite.place, name: "Кальцит размещён" }
+  - { sound: block.calcite.step, name: "Шаги по кальциту" }
+  - { sound: block.campfire.crackle, name: "Костёр потрескивает" }
+  - { sound: block.candle.ambient, name: "Свеча потрескивает" }
+  - { sound: block.candle.break, name: "Свеча сломана" }
+  - { sound: block.candle.extinguish, name: "Свеча гаснет" }
+  - { sound: block.candle.fall, name: "Падение на свечу" }
+  - { sound: block.candle.hit, name: "Стук по свече" }
+  - { sound: block.candle.place, name: "Свеча размещена" }
+  - { sound: block.candle.step, name: "Шаги по свече" }
+  - { sound: block.cave_vines.break, name: "Пещерная лоза сломана" }
+  - { sound: block.cave_vines.fall, name: "Падение на пещерную лозу" }
+  - { sound: block.cave_vines.hit, name: "Стук по пещерной лозе" }
+  - { sound: block.cave_vines.pick_berries, name: "Светящиеся ягоды сорваны" }
+  - { sound: block.cave_vines.place, name: "Пещерная лоза размещена" }
+  - { sound: block.cave_vines.step, name: "Шаги по пещерной лозе" }
+  - { sound: block.chain.break, name: "Цепь сломана" }
+  - { sound: block.chain.fall, name: "Падение на цепь" }
+  - { sound: block.chain.hit, name: "Стук по цепи" }
+  - { sound: block.chain.place, name: "Цепь размещена" }
+  - { sound: block.chain.step, name: "Шаги по цепи" }
+  - { sound: block.cherry_leaves.break, name: "Вишнёвые листья сломаны" }
+  - { sound: block.cherry_leaves.fall, name: "Падение на вишнёвые листья" }
+  - { sound: block.cherry_leaves.hit, name: "Стук по вишнёвым листьям" }
+  - { sound: block.cherry_leaves.place, name: "Вишнёвые листья размещены" }
+  - { sound: block.cherry_leaves.step, name: "Шаги по вишнёвым листьям" }
+  - { sound: block.cherry_sapling.break, name: "Саженец вишни сломан" }
+  - { sound: block.cherry_sapling.fall, name: "Падение на саженец вишни" }
+  - { sound: block.cherry_sapling.hit, name: "Стук по саженцу вишни" }
+  - { sound: block.cherry_sapling.place, name: "Саженец вишни размещён" }
+  - { sound: block.cherry_sapling.step, name: "Шаги по саженцу вишни" }
+  - { sound: block.cherry_wood.break, name: "Вишнёвая древесина сломана" }
+  - { sound: block.cherry_wood.fall, name: "Падение на вишнёвую древесину" }
+  - { sound: block.cherry_wood.hit, name: "Стук по вишнёвой древесине" }
+  - { sound: block.cherry_wood.place, name: "Вишнёвая древесина размещена" }
+  - { sound: block.cherry_wood.step, name: "Шаги по вишнёвой древесине" }
+  - { sound: block.cherry_wood_button.click_off, name: "Вишнёвая кнопка отжата" }
+  - { sound: block.cherry_wood_button.click_on, name: "Вишнёвая кнопка нажата" }
+  - { sound: block.cherry_wood_door.close, name: "Скрип при закрытии вишнёвой двери" }
+  - { sound: block.cherry_wood_door.open, name: "Скрип при открытии вишнёвой двери" }
+  - { sound: block.cherry_wood_fence_gate.close, name: "Скрип при закрытии вишнёвой калитки" }
+  - { sound: block.cherry_wood_fence_gate.open, name: "Скрип при открытии вишнёвой калитки" }
+  - { sound: block.cherry_wood_hanging_sign.break, name: "Вишнёвая подвесная табличка сломана" }
+  - { sound: block.cherry_wood_hanging_sign.fall, name: "Падение на вишнёвую подвесную табличку" }
+  - { sound: block.cherry_wood_hanging_sign.hit, name: "Стук по вишнёвой подвесной табличке" }
+  - { sound: block.cherry_wood_hanging_sign.place, name: "Вишнёвая подвесная табличка размещена" }
+  - { sound: block.cherry_wood_hanging_sign.step, name: "Шаги по вишнёвой подвесной табличке" }
+  - { sound: block.cherry_wood_pressure_plate.click_off, name: "Вишнёвая нажимная плита отжата" }
+  - { sound: block.cherry_wood_pressure_plate.click_on, name: "Вишнёвая нажимная плита нажата" }
+  - { sound: block.cherry_wood_trapdoor.close, name: "Вишнёвый люк закрывается" }
+  - { sound: block.cherry_wood_trapdoor.open, name: "Вишнёвый люк открывается" }
+  - { sound: block.chest.close, name: "Сундук закрывается" }
+  - { sound: block.chest.locked, name: "Сундучный замок звенит" }
+  - { sound: block.chest.open, name: "Сундук открывается" }
+  - { sound: block.chiseled_bookshelf.break, name: "Резная книжная полка сломана" }
+  - { sound: block.chiseled_bookshelf.fall, name: "Падение на резную книжную полку" }
+  - { sound: block.chiseled_bookshelf.hit, name: "Стук по резной книжной полке" }
+  - { sound: block.chiseled_bookshelf.insert, name: "Книга поставлена" }
+  - { sound: block.chiseled_bookshelf.insert.enchanted, name: "Чародейская книга поставлена" }
+  - { sound: block.chiseled_bookshelf.pickup, name: "Книга взята" }
+  - { sound: block.chiseled_bookshelf.pickup.enchanted, name: "Чародейская книга взята" }
+  - { sound: block.chiseled_bookshelf.place, name: "Резная книжная полка размещена" }
+  - { sound: block.chiseled_bookshelf.step, name: "Шаги по резной книжной полке" }
+  - { sound: block.chorus_flower.death, name: "Цветок хоруса увял" }
+  - { sound: block.chorus_flower.grow, name: "Цветок хоруса растёт" }
+  - { sound: block.cinnabar.break, name: "Киноварь сломана" }
+  - { sound: block.cinnabar.fall, name: "Падение на киноварь" }
+  - { sound: block.cinnabar.hit, name: "Стук по киновари" }
+  - { sound: block.cinnabar.place, name: "Киноварь размещена" }
+  - { sound: block.cinnabar.step, name: "Шаги по киновари" }
+  - { sound: block.cobweb.break, name: "Паутина сломана" }
+  - { sound: block.cobweb.fall, name: "Падение на паутину" }
+  - { sound: block.cobweb.hit, name: "Стук по паутине" }
+  - { sound: block.cobweb.place, name: "Паутина размещена" }
+  - { sound: block.cobweb.step, name: "Шаги по паутине" }
+  - { sound: block.comparator.click, name: "Щелчок компаратора" }
+  - { sound: block.composter.empty, name: "Компостница опустошена" }
+  - { sound: block.composter.fill, name: "Компостница наполняется" }
+  - { sound: block.composter.fill_success, name: "Уровень компостницы растёт" }
+  - { sound: block.composter.ready, name: "Компостница компостит" }
+  - { sound: block.conduit.activate, name: "Морской источник включается" }
+  - { sound: block.conduit.ambient, name: "Морской источник пульсирует" }
+  - { sound: block.conduit.ambient.short, name: "Биение морского источника" }
+  - { sound: block.conduit.attack.target, name: "Морской источник атакует" }
+  - { sound: block.conduit.deactivate, name: "Морской источник выключается" }
+  - { sound: block.copper.break, name: "Медный блок сломан" }
+  - { sound: block.copper.fall, name: "Падение на медный блок" }
+  - { sound: block.copper.hit, name: "Стук по медному блоку" }
+  - { sound: block.copper.place, name: "Медный блок размещён" }
+  - { sound: block.copper.step, name: "Шаги по медному блоку" }
+  - { sound: block.copper_bulb.break, name: "Медная лампа сломана" }
+  - { sound: block.copper_bulb.fall, name: "Падение на медную лампу" }
+  - { sound: block.copper_bulb.hit, name: "Стук по медной лампе" }
+  - { sound: block.copper_bulb.place, name: "Медная лампа размещена" }
+  - { sound: block.copper_bulb.step, name: "Шаги по медной лампе" }
+  - { sound: block.copper_bulb.turn_off, name: "Медная лампа выключается" }
+  - { sound: block.copper_bulb.turn_on, name: "Медная лампа включается" }
+  - { sound: block.copper_chest.close, name: "Медный сундук закрывается" }
+  - { sound: block.copper_chest.open, name: "Медный сундук открывается" }
+  - { sound: block.copper_chest_oxidized.close, name: "Окисленный медный сундук закрывается" }
+  - { sound: block.copper_chest_oxidized.open, name: "Окисленный медный сундук открывается" }
+  - { sound: block.copper_chest_weathered.close, name: "Выветренный медный сундук закрывается" }
+  - { sound: block.copper_chest_weathered.open, name: "Выветренный медный сундук открывается" }
+  - { sound: block.copper_door.close, name: "Медная дверь закрывается" }
+  - { sound: block.copper_door.open, name: "Медная дверь открывается" }
+  - { sound: block.copper_golem_statue.break, name: "Статуя медного голема сломана" }
+  - { sound: block.copper_golem_statue.fall, name: "Падение на статую медного голема" }
+  - { sound: block.copper_golem_statue.hit, name: "Стук по статуе медного голема" }
+  - { sound: block.copper_golem_statue.place, name: "Статуя медного голема размещена" }
+  - { sound: block.copper_golem_statue.step, name: "Шаги по статуе медного голема" }
+  - { sound: block.copper_grate.break, name: "Медная решётка сломана" }
+  - { sound: block.copper_grate.fall, name: "Падение на медную решётку" }
+  - { sound: block.copper_grate.hit, name: "Стук по медной решётке" }
+  - { sound: block.copper_grate.place, name: "Медная решётка размещена" }
+  - { sound: block.copper_grate.step, name: "Шаги по медной решётке" }
+  - { sound: block.copper_trapdoor.close, name: "Медный люк закрывается" }
+  - { sound: block.copper_trapdoor.open, name: "Медный люк открывается" }
+  - { sound: block.coral_block.break, name: "Коралловый блок сломан" }
+  - { sound: block.coral_block.fall, name: "Падение на коралловый блок" }
+  - { sound: block.coral_block.hit, name: "Стук по коралловому блоку" }
+  - { sound: block.coral_block.place, name: "Коралловый блок размещён" }
+  - { sound: block.coral_block.step, name: "Шаги по коралловому блоку" }
+  - { sound: block.crafter.craft, name: "Сборщик собрал" }
+  - { sound: block.crafter.fail, name: "Сборщик не собрал" }
+  - { sound: block.creaking_heart.break, name: "Скрипцевина сломана" }
+  - { sound: block.creaking_heart.fall, name: "Падение на скрипцевину" }
+  - { sound: block.creaking_heart.hit, name: "Стук по скрипцевине" }
+  - { sound: block.creaking_heart.hurt, name: "Скрипцевина ноет" }
+  - { sound: block.creaking_heart.idle, name: "Скрипцевина шепчет" }
+  - { sound: block.creaking_heart.place, name: "Скрипцевина размещена" }
+  - { sound: block.creaking_heart.spawn, name: "Скрипцевина пробуждается" }
+  - { sound: block.creaking_heart.step, name: "Шаги по скрипцевине" }
+  - { sound: block.crop.break, name: "Посевы сломаны" }
+  - { sound: block.deadbush.idle, name: "Шуршание" }
+  - { sound: block.decorated_pot.break, name: "Узорчатая ваза сломана" }
+  - { sound: block.decorated_pot.fall, name: "Падение на узорчатую вазу" }
+  - { sound: block.decorated_pot.hit, name: "Стук по узорчатой вазе" }
+  - { sound: block.decorated_pot.insert, name: "Узорчатая ваза заполнилась" }
+  - { sound: block.decorated_pot.insert_fail, name: "Узорчатая ваза шатается" }
+  - { sound: block.decorated_pot.place, name: "Узорчатая ваза размещена" }
+  - { sound: block.decorated_pot.shatter, name: "Узорчатая ваза разбилась" }
+  - { sound: block.decorated_pot.step, name: "Шаги по узорчатой вазе" }
+  - { sound: block.deepslate.break, name: "Глубинный сланец сломан" }
+  - { sound: block.deepslate.fall, name: "Падение на глубинный сланец" }
+  - { sound: block.deepslate.hit, name: "Стук по глубинному сланцу" }
+  - { sound: block.deepslate.place, name: "Глубинный сланец размещён" }
+  - { sound: block.deepslate.step, name: "Шаги по глубинному сланцу" }
+  - { sound: block.deepslate_bricks.break, name: "Глубинносланцевые кирпичи сломаны" }
+  - { sound: block.deepslate_bricks.fall, name: "Падение на глубинносланцевые кирпичи" }
+  - { sound: block.deepslate_bricks.hit, name: "Стук по глубинносланцевым кирпичам" }
+  - { sound: block.deepslate_bricks.place, name: "Глубинносланцевые кирпичи размещены" }
+  - { sound: block.deepslate_bricks.step, name: "Шаги по глубинносланцевым кирпичам" }
+  - { sound: block.deepslate_tiles.break, name: "Глубинносланцевый плитняк сломан" }
+  - { sound: block.deepslate_tiles.fall, name: "Падение на глубинносланцевый плитняк" }
+  - { sound: block.deepslate_tiles.hit, name: "Стук по глубинносланцевому плитняку" }
+  - { sound: block.deepslate_tiles.place, name: "Глубинносланцевый плитняк размещён" }
+  - { sound: block.deepslate_tiles.step, name: "Шаги по глубинносланцевому плитняку" }
+  - { sound: block.dispenser.dispense, name: "Раздатчик выдал предмет" }
+  - { sound: block.dispenser.fail, name: "Раздатчик даёт холостой ход" }
+  - { sound: block.dispenser.launch, name: "Раздатчик выстрелил предметом" }
+  - { sound: block.dried_ghast.ambient, name: "Высохший гаст шипит" }
+  - { sound: block.dried_ghast.ambient_water, name: "Высохший гаст впитывает влагу" }
+  - { sound: block.dried_ghast.break, name: "Высохший гаст сломан" }
+  - { sound: block.dried_ghast.fall, name: "Падение на высохший гаст" }
+  - { sound: block.dried_ghast.place, name: "Высохший гаст размещён" }
+  - { sound: block.dried_ghast.place_in_water, name: "Высохший гаст взмочен" }
+  - { sound: block.dried_ghast.step, name: "Шаги по высохшему гасту" }
+  - { sound: block.dried_ghast.transition, name: "Высохшему гасту стало лучше" }
+  - { sound: block.dripstone_block.break, name: "Натёчный камень сломан" }
+  - { sound: block.dripstone_block.fall, name: "Падение на натёчный камень" }
+  - { sound: block.dripstone_block.hit, name: "Стук по натёчному камню" }
+  - { sound: block.dripstone_block.place, name: "Натёчный камень размещён" }
+  - { sound: block.dripstone_block.step, name: "Шаги по натёчному камню" }
+  - { sound: block.dry_grass.ambient, name: "Шум ветра" }
+  - { sound: block.enchantment_table.use, name: "Чародейский стол использован" }
+  - { sound: block.end_gateway.spawn, name: "Появляются врата Края" }
+  - { sound: block.end_portal.spawn, name: "Портал Энда открывается" }
+  - { sound: block.end_portal_frame.fill, name: "Око Эндера установлено" }
+  - { sound: block.ender_chest.close, name: "Сундук Края закрывается" }
+  - { sound: block.ender_chest.open, name: "Сундук Края открывается" }
+  - { sound: block.eyeblossom.close, name: "Глазалия закрывается" }
+  - { sound: block.eyeblossom.close_long, name: "Глазалия медленно закрывается" }
+  - { sound: block.eyeblossom.idle, name: "Глазалия шелестит" }
+  - { sound: block.eyeblossom.open, name: "Глазалия раскрывается" }
+  - { sound: block.eyeblossom.open_long, name: "Глазалия медленно раскрывается" }
+  - { sound: block.fence_gate.close, name: "Скрип при закрытии деревянной калитки" }
+  - { sound: block.fence_gate.open, name: "Скрип при открытии деревянной калитки" }
+  - { sound: block.fire.ambient, name: "Огонь разгорается" }
+  - { sound: block.fire.extinguish, name: "Огонь потушен" }
+  - { sound: block.firefly_bush.idle, name: "Светлячки жужжат" }
+  - { sound: block.flowering_azalea.break, name: "Цветущая азалия сломана" }
+  - { sound: block.flowering_azalea.fall, name: "Падение на цветущую азалию" }
+  - { sound: block.flowering_azalea.hit, name: "Стук по цветущей азалии" }
+  - { sound: block.flowering_azalea.place, name: "Цветущая азалия размещена" }
+  - { sound: block.flowering_azalea.step, name: "Шаги по цветущей азалии" }
+  - { sound: block.froglight.break, name: "Квампа сломана" }
+  - { sound: block.froglight.fall, name: "Падение на квампу" }
+  - { sound: block.froglight.hit, name: "Стук по квампе" }
+  - { sound: block.froglight.place, name: "Квампа размещена" }
+  - { sound: block.froglight.step, name: "Шаги по квампе" }
+  - { sound: block.frogspawn.break, name: "Лягушачья икра сломана" }
+  - { sound: block.frogspawn.fall, name: "Падение на лягушачью икра" }
+  - { sound: block.frogspawn.hatch, name: "Головастик вылупился" }
+  - { sound: block.frogspawn.hit, name: "Стук по лягушачьей икре" }
+  - { sound: block.frogspawn.place, name: "Лягушачья икра размещена" }
+  - { sound: block.frogspawn.step, name: "Шаги по лягушачьей икре" }
+  - { sound: block.fungus.break, name: "Гриб сломан" }
+  - { sound: block.fungus.fall, name: "Падение на гриб" }
+  - { sound: block.fungus.hit, name: "Стук по грибу" }
+  - { sound: block.fungus.place, name: "Гриб размещён" }
+  - { sound: block.fungus.step, name: "Шаги по грибу" }
+  - { sound: block.furnace.fire_crackle, name: "Печь разгорается" }
+  - { sound: block.gilded_blackstone.break, name: "Золочёный чернит сломан" }
+  - { sound: block.gilded_blackstone.fall, name: "Падение на золочёный чернит" }
+  - { sound: block.gilded_blackstone.hit, name: "Стук по золочёному черниту" }
+  - { sound: block.gilded_blackstone.place, name: "Золочёный чернит размещён" }
+  - { sound: block.gilded_blackstone.step, name: "Шаги по золочёному черниту" }
+  - { sound: block.glass.break, name: "Стекло сломано" }
+  - { sound: block.glass.fall, name: "Падение на стекло" }
+  - { sound: block.glass.hit, name: "Стук по стеклу" }
+  - { sound: block.glass.place, name: "Стекло размещено" }
+  - { sound: block.glass.step, name: "Шаги по стеклу" }
+  - { sound: block.grass.break, name: "Трава сломана" }
+  - { sound: block.grass.fall, name: "Падение на траву" }
+  - { sound: block.grass.hit, name: "Стук по траве" }
+  - { sound: block.grass.place, name: "Трава размещена" }
+  - { sound: block.grass.step, name: "Шаги по траве" }
+  - { sound: block.gravel.break, name: "Гравий сломан" }
+  - { sound: block.gravel.fall, name: "Падение на гравий" }
+  - { sound: block.gravel.hit, name: "Стук по гравию" }
+  - { sound: block.gravel.place, name: "Гравий размещён" }
+  - { sound: block.gravel.step, name: "Шаги по гравию" }
+  - { sound: block.grindstone.use, name: "Точило использовано" }
+  - { sound: block.growing_plant.crop, name: "Растение обрезано" }
+  - { sound: block.hanging_roots.break, name: "Свисающие корни сломаны" }
+  - { sound: block.hanging_roots.fall, name: "Падение на свисающие корни" }
+  - { sound: block.hanging_roots.hit, name: "Стук по свисающим корням" }
+  - { sound: block.hanging_roots.place, name: "Свисающие корни размещены" }
+  - { sound: block.hanging_roots.step, name: "Шаги по свисающим корням" }
+  - { sound: block.hanging_sign.break, name: "Подвесная табличка сломана" }
+  - { sound: block.hanging_sign.fall, name: "Падение на подвесную табличку" }
+  - { sound: block.hanging_sign.hit, name: "Стук по подвесной табличке" }
+  - { sound: block.hanging_sign.place, name: "Подвесная табличка размещена" }
+  - { sound: block.hanging_sign.step, name: "Шаги по подвесной табличке" }
+  - { sound: block.hanging_sign.waxed_interact_fail, name: "Вощёная подвесная табличка шатается" }
+  - { sound: block.heavy_core.break, name: "Навершие булавы сломано" }
+  - { sound: block.heavy_core.fall, name: "Падение на навершие булавы" }
+  - { sound: block.heavy_core.hit, name: "Стук по навершию булавы" }
+  - { sound: block.heavy_core.place, name: "Навершие булавы размещено" }
+  - { sound: block.heavy_core.step, name: "Шаги по навершию булавы" }
+  - { sound: block.honey_block.break, name: "Блок мёда сломан" }
+  - { sound: block.honey_block.fall, name: "Падение на блок мёда" }
+  - { sound: block.honey_block.hit, name: "Стук по блоку мёда" }
+  - { sound: block.honey_block.place, name: "Блок мёда размещён" }
+  - { sound: block.honey_block.slide, name: "Скольжение вниз по блоку мёда" }
+  - { sound: block.honey_block.step, name: "Шаги по блоку мёда" }
+  - { sound: block.iron.break, name: "Железный блок сломан" }
+  - { sound: block.iron.fall, name: "Падение на железный блок" }
+  - { sound: block.iron.hit, name: "Стук по железному блоку" }
+  - { sound: block.iron.place, name: "Железный блок размещён" }
+  - { sound: block.iron.step, name: "Шаги по железному блоку" }
+  - { sound: block.iron_door.close, name: "Железная дверь закрывается" }
+  - { sound: block.iron_door.open, name: "Железная дверь открывается" }
+  - { sound: block.iron_trapdoor.close, name: "Железный люк закрывается" }
+  - { sound: block.iron_trapdoor.open, name: "Железный люк открывается" }
+  - { sound: block.ladder.break, name: "Лестница сломана" }
+  - { sound: block.ladder.fall, name: "Падение на лестницу" }
+  - { sound: block.ladder.hit, name: "Стук по лестнице" }
+  - { sound: block.ladder.place, name: "Лестница размещена" }
+  - { sound: block.ladder.step, name: "Шаги по лестнице" }
+  - { sound: block.lantern.break, name: "Фонарь сломан" }
+  - { sound: block.lantern.fall, name: "Падение на фонарь" }
+  - { sound: block.lantern.hit, name: "Стук по фонарю" }
+  - { sound: block.lantern.place, name: "Фонарь размещён" }
+  - { sound: block.lantern.step, name: "Шаги по фонарю" }
+  - { sound: block.large_amethyst_bud.break, name: "Большой аметистовый бутон сломан" }
+  - { sound: block.large_amethyst_bud.place, name: "Большой аметистовый бутон размещён" }
+  - { sound: block.lava.ambient, name: "Лава бурлит" }
+  - { sound: block.lava.extinguish, name: "Шипение лавы" }
+  - { sound: block.lava.pop, name: "Лава хлопает" }
+  - { sound: block.leaf_litter.break, name: "Сухие листья сломаны" }
+  - { sound: block.leaf_litter.fall, name: "Падение на сухие листья" }
+  - { sound: block.leaf_litter.hit, name: "Стук по сухим листьям" }
+  - { sound: block.leaf_litter.place, name: "Сухие листья размещены" }
+  - { sound: block.leaf_litter.step, name: "Шаги по сухим листьям" }
+  - { sound: block.lever.click, name: "Щелчок рычага" }
+  - { sound: block.lily_pad.place, name: "Кувшинка размещена" }
+  - { sound: block.lodestone.break, name: "Магнетит сломан" }
+  - { sound: block.lodestone.fall, name: "Падение на магнетит" }
+  - { sound: block.lodestone.hit, name: "Стук по магнетиту" }
+  - { sound: block.lodestone.place, name: "Магнетит размещён" }
+  - { sound: block.lodestone.step, name: "Шаги по магнетиту" }
+  - { sound: block.mangrove_roots.break, name: "Мангровые корни сломаны" }
+  - { sound: block.mangrove_roots.fall, name: "Падение на мангровые корни" }
+  - { sound: block.mangrove_roots.hit, name: "Стук по мангровым корням" }
+  - { sound: block.mangrove_roots.place, name: "Мангровые корни размещены" }
+  - { sound: block.mangrove_roots.step, name: "Шаги по мангровым корням" }
+  - { sound: block.medium_amethyst_bud.break, name: "Средний аметистовый бутон сломан" }
+  - { sound: block.medium_amethyst_bud.place, name: "Средний аметистовый бутон размещён" }
+  - { sound: block.metal.break, name: "Металл сломан" }
+  - { sound: block.metal.fall, name: "Падение на металл" }
+  - { sound: block.metal.hit, name: "Стук по металлу" }
+  - { sound: block.metal.place, name: "Металл размещён" }
+  - { sound: block.metal.step, name: "Шаги по металлу" }
+  - { sound: block.metal_pressure_plate.click_off, name: "Металлическая нажимная плита отжата" }
+  - { sound: block.metal_pressure_plate.click_on, name: "Металлическая нажимная плита нажата" }
+  - { sound: block.moss.break, name: "Блок мха сломан" }
+  - { sound: block.moss.fall, name: "Падение на блок мха" }
+  - { sound: block.moss.hit, name: "Стук по блоку мха" }
+  - { sound: block.moss.place, name: "Блок мха размещён" }
+  - { sound: block.moss.step, name: "Шаги по блоку мха" }
+  - { sound: block.moss_carpet.break, name: "Моховой ковёр сломан" }
+  - { sound: block.moss_carpet.fall, name: "Падение на моховой ковёр" }
+  - { sound: block.moss_carpet.hit, name: "Стук по моховому ковру" }
+  - { sound: block.moss_carpet.place, name: "Моховой ковёр размещён" }
+  - { sound: block.moss_carpet.step, name: "Шаги по моховому ковру" }
+  - { sound: block.mud.break, name: "Грязь сломана" }
+  - { sound: block.mud.fall, name: "Падение на грязь" }
+  - { sound: block.mud.hit, name: "Стук по грязи" }
+  - { sound: block.mud.place, name: "Грязь размещена" }
+  - { sound: block.mud.step, name: "Шаги по грязи" }
+  - { sound: block.mud_bricks.break, name: "Саманные кирпичи сломаны" }
+  - { sound: block.mud_bricks.fall, name: "Падение на саманные кирпичи" }
+  - { sound: block.mud_bricks.hit, name: "Стук по саманным кирпичам" }
+  - { sound: block.mud_bricks.place, name: "Саманные кирпичи размещены" }
+  - { sound: block.mud_bricks.step, name: "Шаги по саманным кирпичам" }
+  - { sound: block.muddy_mangrove_roots.break, name: "Грязные мангровые корни сломаны" }
+  - { sound: block.muddy_mangrove_roots.fall, name: "Падение на грязные мангровые корни" }
+  - { sound: block.muddy_mangrove_roots.hit, name: "Стук по грязным мангровым корням" }
+  - { sound: block.muddy_mangrove_roots.place, name: "Грязные мангровые корни размещены" }
+  - { sound: block.muddy_mangrove_roots.step, name: "Шаги по грязным мангровым корням" }
+  - { sound: block.nether_bricks.break, name: "Незерские кирпичи сломаны" }
+  - { sound: block.nether_bricks.fall, name: "Падение на незерские кирпичи" }
+  - { sound: block.nether_bricks.hit, name: "Стук по незерским кирпичам" }
+  - { sound: block.nether_bricks.place, name: "Незерские кирпичи размещены" }
+  - { sound: block.nether_bricks.step, name: "Шаги по незерским кирпичам" }
+  - { sound: block.nether_gold_ore.break, name: "Незерская золотая руда сломана" }
+  - { sound: block.nether_gold_ore.fall, name: "Падение на незерскую золотую руду" }
+  - { sound: block.nether_gold_ore.hit, name: "Стук по незерской золотой руде" }
+  - { sound: block.nether_gold_ore.place, name: "Незерская золотая руда размещена" }
+  - { sound: block.nether_gold_ore.step, name: "Шаги по незерской золотой руде" }
+  - { sound: block.nether_ore.break, name: "Незерская руда сломана" }
+  - { sound: block.nether_ore.fall, name: "Падение на незерскую руду" }
+  - { sound: block.nether_ore.hit, name: "Стук по незерской руде" }
+  - { sound: block.nether_ore.place, name: "Незерская руда размещена" }
+  - { sound: block.nether_ore.step, name: "Шаги по незерской руде" }
+  - { sound: block.nether_sprouts.break, name: "Незерские ростки сломаны" }
+  - { sound: block.nether_sprouts.fall, name: "Падение на незерские ростки" }
+  - { sound: block.nether_sprouts.hit, name: "Стук по незерским росткам" }
+  - { sound: block.nether_sprouts.place, name: "Незерские ростки размещены" }
+  - { sound: block.nether_sprouts.step, name: "Шаги по незерским росткам" }
+  - { sound: block.nether_wart.break, name: "Незерский нарост сломан" }
+  - { sound: block.nether_wood.break, name: "Незерская древесина сломана" }
+  - { sound: block.nether_wood.fall, name: "Падение на незерскую древесину" }
+  - { sound: block.nether_wood.hit, name: "Стук по незерской древесине" }
+  - { sound: block.nether_wood.place, name: "Незерская древесина размещена" }
+  - { sound: block.nether_wood.step, name: "Шаги по незерской древесине" }
+  - { sound: block.nether_wood_button.click_off, name: "Кнопка из незерской древесины отжата" }
+  - { sound: block.nether_wood_button.click_on, name: "Кнопка из незерской древесины нажата" }
+  - { sound: block.nether_wood_door.close, name: "Скрип при закрытии двери из незерской древесины" }
+  - { sound: block.nether_wood_door.open, name: "Скрип при открытии двери из незерской древесины" }
+  - { sound: block.nether_wood_fence_gate.close, name: "Скрип при закрытии калитки из незерской древесины" }
+  - { sound: block.nether_wood_fence_gate.open, name: "Скрип при открытии калитки из незерской древесины" }
+  - { sound: block.nether_wood_hanging_sign.break, name: "Подвесная табличка из незерской древесины сломана" }
+  - { sound: block.nether_wood_hanging_sign.fall, name: "Падение на подвесную табличку из незерской древесины" }
+  - { sound: block.nether_wood_hanging_sign.hit, name: "Стук по подвесной табличке из незерской древесины" }
+  - { sound: block.nether_wood_hanging_sign.place, name: "Подвесная табличка из незерской древесины размещена" }
+  - { sound: block.nether_wood_hanging_sign.step, name: "Шаги по подвесной табличке из незерской древесины" }
+  - { sound: block.nether_wood_pressure_plate.click_off, name: "Нажимная плита из незерской древесины отжата" }
+  - { sound: block.nether_wood_pressure_plate.click_on, name: "Нажимная плита из незерской древесины нажата" }
+  - { sound: block.nether_wood_trapdoor.close, name: "Люк из незерской древесины закрывается" }
+  - { sound: block.nether_wood_trapdoor.open, name: "Люк из незерской древесины открывается" }
+  - { sound: block.netherite_block.break, name: "Незеритовый блок сломан" }
+  - { sound: block.netherite_block.fall, name: "Падение на незеритовый блок" }
+  - { sound: block.netherite_block.hit, name: "Стук по незеритовому блоку" }
+  - { sound: block.netherite_block.place, name: "Незеритовый блок размещён" }
+  - { sound: block.netherite_block.step, name: "Шаги по незеритовому блоку" }
+  - { sound: block.netherrack.break, name: "Незерак сломан" }
+  - { sound: block.netherrack.fall, name: "Падение на незерак" }
+  - { sound: block.netherrack.hit, name: "Стук по незераку" }
+  - { sound: block.netherrack.place, name: "Незерак размещён" }
+  - { sound: block.netherrack.step, name: "Шаги по незераку" }
+  - { sound: block.note_block.banjo, name: "Нотный блок — банджо" }
+  - { sound: block.note_block.basedrum, name: "Нотный блок — бас-барабан" }
+  - { sound: block.note_block.bass, name: "Нотный блок — бас" }
+  - { sound: block.note_block.bell, name: "Нотный блок — колокольчик" }
+  - { sound: block.note_block.bit, name: "Нотный блок — бит" }
+  - { sound: block.note_block.chime, name: "Нотный блок — перезвон" }
+  - { sound: block.note_block.cow_bell, name: "Нотный блок — коровий колокольчик" }
+  - { sound: block.note_block.didgeridoo, name: "Нотный блок — диджериду" }
+  - { sound: block.note_block.flute, name: "Нотный блок — флейта" }
+  - { sound: block.note_block.guitar, name: "Нотный блок — гитара" }
+  - { sound: block.note_block.harp, name: "Нотный блок — арфа" }
+  - { sound: block.note_block.hat, name: "Нотный блок — хай-хэт" }
+  - { sound: block.note_block.imitate.creeper, name: "Нотный блок изображает крипера" }
+  - { sound: block.note_block.imitate.ender_dragon, name: "Нотный блок изображает дракона" }
+  - { sound: block.note_block.imitate.piglin, name: "Нотный блок изображает пиглина" }
+  - { sound: block.note_block.imitate.skeleton, name: "Нотный блок изображает скелета" }
+  - { sound: block.note_block.imitate.wither_skeleton, name: "Нотный блок изображает визер-скелета" }
+  - { sound: block.note_block.imitate.zombie, name: "Нотный блок изображает зомби" }
+  - { sound: block.note_block.iron_xylophone, name: "Нотный блок — вибрафон" }
+  - { sound: block.note_block.pling, name: "Нотный блок — звон" }
+  - { sound: block.note_block.snare, name: "Нотный блок — малый барабан" }
+  - { sound: block.note_block.trumpet, name: "Нотный блок — труба" }
+  - { sound: block.note_block.trumpet_exposed, name: "Нотный блок — потемневшая труба" }
+  - { sound: block.note_block.trumpet_oxidized, name: "Нотный блок — окисленная труба" }
+  - { sound: block.note_block.trumpet_weathered, name: "Нотный блок — выветренная труба" }
+  - { sound: block.note_block.xylophone, name: "Нотный блок — ксилофон" }
+  - { sound: block.nylium.break, name: "Нилий сломан" }
+  - { sound: block.nylium.fall, name: "Падение на нилий" }
+  - { sound: block.nylium.hit, name: "Стук по нилию" }
+  - { sound: block.nylium.place, name: "Нилий размещён" }
+  - { sound: block.nylium.step, name: "Шаги по нилию" }
+  - { sound: block.packed_mud.break, name: "Плотная грязь сломана" }
+  - { sound: block.packed_mud.fall, name: "Падение на плотную грязь" }
+  - { sound: block.packed_mud.hit, name: "Стук по плотной грязи" }
+  - { sound: block.packed_mud.place, name: "Плотная грязь размещена" }
+  - { sound: block.packed_mud.step, name: "Шаги по плотной грязи" }
+  - { sound: block.pale_hanging_moss.idle, name: "Бледный мох шуршит" }
+  - { sound: block.pink_petals.break, name: "Розовые лепестки сломаны" }
+  - { sound: block.pink_petals.fall, name: "Падение на розовые лепестки" }
+  - { sound: block.pink_petals.hit, name: "Стук по розовым лепесткам" }
+  - { sound: block.pink_petals.place, name: "Розовые лепестки размещены" }
+  - { sound: block.pink_petals.step, name: "Шаги по розовым лепесткам" }
+  - { sound: block.piston.contract, name: "Поршень втягивается" }
+  - { sound: block.piston.extend, name: "Поршень выдвигается" }
+  - { sound: block.pointed_dripstone.break, name: "Капельник сломан" }
+  - { sound: block.pointed_dripstone.drip_lava, name: "Лава капает" }
+  - { sound: block.pointed_dripstone.drip_lava_into_cauldron, name: "Лава капает в котёл" }
+  - { sound: block.pointed_dripstone.drip_water, name: "Вода капает" }
+  - { sound: block.pointed_dripstone.drip_water_into_cauldron, name: "Вода капает в котёл" }
+  - { sound: block.pointed_dripstone.fall, name: "Падение на капельник" }
+  - { sound: block.pointed_dripstone.hit, name: "Стук по капельнику" }
+  - { sound: block.pointed_dripstone.land, name: "Сталактит падает" }
+  - { sound: block.pointed_dripstone.place, name: "Капельник размещён" }
+  - { sound: block.pointed_dripstone.step, name: "Шаги по капельнику" }
+  - { sound: block.polished_deepslate.break, name: "Полированный глубинный сланец сломан" }
+  - { sound: block.polished_deepslate.fall, name: "Падение на полированный глубинный сланец" }
+  - { sound: block.polished_deepslate.hit, name: "Стук по полированному глубинному сланцу" }
+  - { sound: block.polished_deepslate.place, name: "Полированный глубинный сланец размещён" }
+  - { sound: block.polished_deepslate.step, name: "Шаги по полированному глубинному сланцу" }
+  - { sound: block.polished_tuff.break, name: "Полированный туф сломан" }
+  - { sound: block.polished_tuff.fall, name: "Падение на полированный туф" }
+  - { sound: block.polished_tuff.hit, name: "Стук по полированному туфу" }
+  - { sound: block.polished_tuff.place, name: "Полированный туф размещён" }
+  - { sound: block.polished_tuff.step, name: "Шаги по полированному туфу" }
+  - { sound: block.poplar_leaves.ambient, name: "Шелест листьев" }
+  - { sound: block.poplar_leaves.break, name: "Тополиные листья сломаны" }
+  - { sound: block.poplar_leaves.fall, name: "Падение на тополиные листья" }
+  - { sound: block.poplar_leaves.hit, name: "Стук по тополиным листьям" }
+  - { sound: block.poplar_leaves.place, name: "Тополиные листья размещены" }
+  - { sound: block.poplar_leaves.step, name: "Шаги по тополиным листьям" }
+  - { sound: block.portal.ambient, name: "Завывание портала" }
+  - { sound: block.portal.travel, name: "Шумы портала затихают" }
+  - { sound: block.portal.trigger, name: "Шумы портала усиливаются" }
+  - { sound: block.potent_sulfur.break, name: "Активная сера сломана" }
+  - { sound: block.potent_sulfur.fall, name: "Падение на активную серу" }
+  - { sound: block.potent_sulfur.geyser_continuous_eruption, name: "Серный источник извергается без остановки" }
+  - { sound: block.potent_sulfur.geyser_continuous_eruption_active, name: "Активный серный источник извергается без остановки" }
+  - { sound: block.potent_sulfur.geyser_eruption, name: "Серный источник извергается" }
+  - { sound: block.potent_sulfur.geyser_eruption_active, name: "Активный серный источник извергается" }
+  - { sound: block.potent_sulfur.hit, name: "Стук по активной сере" }
+  - { sound: block.potent_sulfur.noxious_gas, name: "Ядовитый газ выделяется" }
+  - { sound: block.potent_sulfur.place, name: "Активная сера размещена" }
+  - { sound: block.potent_sulfur.step, name: "Шаги по активной сере" }
+  - { sound: block.powder_snow.break, name: "Рыхлый снег сломан" }
+  - { sound: block.powder_snow.fall, name: "Падение на рыхлый снег" }
+  - { sound: block.powder_snow.hit, name: "Стук по рыхлому снегу" }
+  - { sound: block.powder_snow.place, name: "Рыхлый снег размещён" }
+  - { sound: block.powder_snow.step, name: "Шаги по рыхлому снегу" }
+  - { sound: block.pumpkin.carve, name: "Ножницы режут" }
+  - { sound: block.red_shrub.break, name: "Красный куст сломан" }
+  - { sound: block.red_shrub.place, name: "Красный куст размещён" }
+  - { sound: block.redstone_torch.burnout, name: "Шипение факела" }
+  - { sound: block.resin.break, name: "Смоляной блок сломан" }
+  - { sound: block.resin.fall, name: "Падение на смоляной блок" }
+  - { sound: block.resin.place, name: "Смоляной блок размещён" }
+  - { sound: block.resin.step, name: "Шаги по смоляному блоку" }
+  - { sound: block.resin_bricks.break, name: "Смоляные кирпичи сломаны" }
+  - { sound: block.resin_bricks.fall, name: "Падение на смоляные кирпичи" }
+  - { sound: block.resin_bricks.hit, name: "Стук по смоляным кирпичам" }
+  - { sound: block.resin_bricks.place, name: "Смоляные кирпичи размещены" }
+  - { sound: block.resin_bricks.step, name: "Шаги по смоляным кирпичам" }
+  - { sound: block.respawn_anchor.ambient, name: "Завывание якоря возрождения" }
+  - { sound: block.respawn_anchor.charge, name: "Якорь возрождения заряжен" }
+  - { sound: block.respawn_anchor.deplete, name: "Якорь возрождения истощается" }
+  - { sound: block.respawn_anchor.set_spawn, name: "Якорь возрождения активирован" }
+  - { sound: block.rooted_dirt.break, name: "Корнистая земля сломана" }
+  - { sound: block.rooted_dirt.fall, name: "Падение на корнистую землю" }
+  - { sound: block.rooted_dirt.hit, name: "Стук по корнистой земле" }
+  - { sound: block.rooted_dirt.place, name: "Корнистая земля размещена" }
+  - { sound: block.rooted_dirt.step, name: "Шаги по корнистой земле" }
+  - { sound: block.roots.break, name: "Корни сломаны" }
+  - { sound: block.roots.fall, name: "Падение на корни" }
+  - { sound: block.roots.hit, name: "Стук по корням" }
+  - { sound: block.roots.place, name: "Корни размещены" }
+  - { sound: block.roots.step, name: "Шаги по корням" }
+  - { sound: block.sand.break, name: "Песок сломан" }
+  - { sound: block.sand.fall, name: "Падение на песок" }
+  - { sound: block.sand.hit, name: "Стук по песку" }
+  - { sound: block.sand.idle, name: "Звуки песка" }
+  - { sound: block.sand.place, name: "Песок размещён" }
+  - { sound: block.sand.step, name: "Шаги по песку" }
+  - { sound: block.scaffolding.break, name: "Подмостки сломаны" }
+  - { sound: block.scaffolding.fall, name: "Падение на подмостки" }
+  - { sound: block.scaffolding.hit, name: "Стук по подмосткам" }
+  - { sound: block.scaffolding.place, name: "Подмостки размещены" }
+  - { sound: block.scaffolding.step, name: "Шаги по подмосткам" }
+  - { sound: block.sculk.break, name: "Скалк сломан" }
+  - { sound: block.sculk.charge, name: "Скалк бурлит" }
+  - { sound: block.sculk.fall, name: "Падение на скалк" }
+  - { sound: block.sculk.hit, name: "Стук по скалку" }
+  - { sound: block.sculk.place, name: "Скалк размещён" }
+  - { sound: block.sculk.spread, name: "Скалк распространяется" }
+  - { sound: block.sculk.step, name: "Шаги по скалку" }
+  - { sound: block.sculk_catalyst.bloom, name: "Скалковый катализатор расцветает" }
+  - { sound: block.sculk_catalyst.break, name: "Скалковый катализатор сломан" }
+  - { sound: block.sculk_catalyst.fall, name: "Падение на скалковый катализатор" }
+  - { sound: block.sculk_catalyst.hit, name: "Стук по скалковому катализатору" }
+  - { sound: block.sculk_catalyst.place, name: "Скалковый катализатор размещён" }
+  - { sound: block.sculk_catalyst.step, name: "Шаги по скалковому катализатору" }
+  - { sound: block.sculk_sensor.break, name: "Скалковый сенсор сломан" }
+  - { sound: block.sculk_sensor.clicking, name: "Скалковый сенсор защёлкал" }
+  - { sound: block.sculk_sensor.clicking_stop, name: "Скалковый сенсор затих" }
+  - { sound: block.sculk_sensor.fall, name: "Падение на скалковый сенсор" }
+  - { sound: block.sculk_sensor.hit, name: "Стук по скалковому сенсору" }
+  - { sound: block.sculk_sensor.place, name: "Скалковый сенсор размещён" }
+  - { sound: block.sculk_sensor.step, name: "Шаги по скалковому сенсору" }
+  - { sound: block.sculk_shrieker.break, name: "Скалковый крикун сломан" }
+  - { sound: block.sculk_shrieker.fall, name: "Падение на скалковый крикун" }
+  - { sound: block.sculk_shrieker.hit, name: "Стук по скалковому крикуну" }
+  - { sound: block.sculk_shrieker.place, name: "Скалковый крикун размещён" }
+  - { sound: block.sculk_shrieker.shriek, name: "Скалковый крикун кричит" }
+  - { sound: block.sculk_shrieker.step, name: "Шаги по скалковому крикуну" }
+  - { sound: block.sculk_vein.break, name: "Скалковая жила сломана" }
+  - { sound: block.sculk_vein.fall, name: "Падение на скалковую жилу" }
+  - { sound: block.sculk_vein.hit, name: "Стук по скалковой жиле" }
+  - { sound: block.sculk_vein.place, name: "Скалковая жила размещена" }
+  - { sound: block.sculk_vein.step, name: "Шаги по скалковой жиле" }
+  - { sound: block.shelf.activate, name: "Полка включается" }
+  - { sound: block.shelf.break, name: "Полка сломана" }
+  - { sound: block.shelf.deactivate, name: "Полка выключается" }
+  - { sound: block.shelf.fall, name: "Падение на полку" }
+  - { sound: block.shelf.hit, name: "Стук по полке" }
+  - { sound: block.shelf.multi_swap, name: "Предметы заменены" }
+  - { sound: block.shelf.place, name: "Полка размещена" }
+  - { sound: block.shelf.place_item, name: "Предмет поставлен" }
+  - { sound: block.shelf.single_swap, name: "Предмет заменён" }
+  - { sound: block.shelf.step, name: "Шаги по полке" }
+  - { sound: block.shelf.take_item, name: "Предмет взят" }
+  - { sound: block.shelf_mushroom.bounce, name: "Отскок от трутовика" }
+  - { sound: block.shelf_mushroom.break, name: "Трутовик сломан" }
+  - { sound: block.shelf_mushroom.fall, name: "Падение на трутовик" }
+  - { sound: block.shelf_mushroom.place, name: "Трутовик размещён" }
+  - { sound: block.shelf_mushroom.step, name: "Шаги по трутовику" }
+  - { sound: block.shroomlight.break, name: "Грибосвет сломан" }
+  - { sound: block.shroomlight.fall, name: "Падение на грибосвет" }
+  - { sound: block.shroomlight.hit, name: "Стук по грибосвету" }
+  - { sound: block.shroomlight.place, name: "Грибосвет размещён" }
+  - { sound: block.shroomlight.step, name: "Шаги по грибосвету" }
+  - { sound: block.shulker_box.close, name: "Шалкеровый ящик закрывается" }
+  - { sound: block.shulker_box.open, name: "Шалкеровый ящик открывается" }
+  - { sound: block.sign.waxed_interact_fail, name: "Вощёная табличка шатается" }
+  - { sound: block.slime_block.break, name: "Блок слизи сломан" }
+  - { sound: block.slime_block.fall, name: "Падение на блок слизи" }
+  - { sound: block.slime_block.hit, name: "Стук по блоку слизи" }
+  - { sound: block.slime_block.place, name: "Блок слизи размещён" }
+  - { sound: block.slime_block.step, name: "Шаги по блоку слизи" }
+  - { sound: block.small_amethyst_bud.break, name: "Малый аметистовый бутон сломан" }
+  - { sound: block.small_amethyst_bud.place, name: "Малый аметистовый бутон размещён" }
+  - { sound: block.small_dripleaf.break, name: "Маленькая бросянка сломана" }
+  - { sound: block.small_dripleaf.fall, name: "Падение на маленькую бросянку" }
+  - { sound: block.small_dripleaf.hit, name: "Стук по маленькой бросянке" }
+  - { sound: block.small_dripleaf.place, name: "Маленькая бросянка размещена" }
+  - { sound: block.small_dripleaf.step, name: "Шаги по маленькой бросянке" }
+  - { sound: block.smithing_table.use, name: "Стол кузнеца использован" }
+  - { sound: block.smoker.smoke, name: "Коптильня коптит" }
+  - { sound: block.sniffer_egg.crack, name: "Яйцо нюхача треснуло" }
+  - { sound: block.sniffer_egg.hatch, name: "Нюхачонок вылупился" }
+  - { sound: block.sniffer_egg.plop, name: "Нюхач снёс яйцо" }
+  - { sound: block.snow.break, name: "Снег сломан" }
+  - { sound: block.snow.fall, name: "Падение на снег" }
+  - { sound: block.snow.hit, name: "Стук по снегу" }
+  - { sound: block.snow.place, name: "Снег размещён" }
+  - { sound: block.snow.step, name: "Шаги по снегу" }
+  - { sound: block.soul_sand.break, name: "Песок душ сломан" }
+  - { sound: block.soul_sand.fall, name: "Падение на песок душ" }
+  - { sound: block.soul_sand.hit, name: "Стук по песку душ" }
+  - { sound: block.soul_sand.place, name: "Песок душ размещён" }
+  - { sound: block.soul_sand.step, name: "Шаги по песку душ" }
+  - { sound: block.soul_soil.break, name: "Почва душ сломана" }
+  - { sound: block.soul_soil.fall, name: "Падение на почву душ" }
+  - { sound: block.soul_soil.hit, name: "Стук по почве душ" }
+  - { sound: block.soul_soil.place, name: "Почва душ размещена" }
+  - { sound: block.soul_soil.step, name: "Шаги по почве душ" }
+  - { sound: block.spawner.break, name: "Рассадник монстров сломан" }
+  - { sound: block.spawner.fall, name: "Падение на рассадник монстров" }
+  - { sound: block.spawner.hit, name: "Стук по рассаднику монстров" }
+  - { sound: block.spawner.place, name: "Рассадник монстров размещён" }
+  - { sound: block.spawner.step, name: "Шаги по рассаднику монстров" }
+  - { sound: block.sponge.absorb, name: "Губка впитывает" }
+  - { sound: block.sponge.break, name: "Губка сломана" }
+  - { sound: block.sponge.fall, name: "Падение на губку" }
+  - { sound: block.sponge.hit, name: "Стук по губке" }
+  - { sound: block.sponge.place, name: "Губка размещена" }
+  - { sound: block.sponge.step, name: "Шаги по губке" }
+  - { sound: block.spore_blossom.break, name: "Спороцвет сломан" }
+  - { sound: block.spore_blossom.fall, name: "Падение на спороцвет" }
+  - { sound: block.spore_blossom.hit, name: "Стук по спороцвету" }
+  - { sound: block.spore_blossom.place, name: "Спороцвет размещён" }
+  - { sound: block.spore_blossom.step, name: "Шаги по спороцвету" }
+  - { sound: block.stem.break, name: "Стебель сломан" }
+  - { sound: block.stem.fall, name: "Падение на стебель" }
+  - { sound: block.stem.hit, name: "Стук по стеблю" }
+  - { sound: block.stem.place, name: "Стебель размещён" }
+  - { sound: block.stem.step, name: "Шаги по стеблю" }
+  - { sound: block.stone.break, name: "Камень сломан" }
+  - { sound: block.stone.fall, name: "Падение на камень" }
+  - { sound: block.stone.hit, name: "Стук по камню" }
+  - { sound: block.stone.place, name: "Камень размещён" }
+  - { sound: block.stone.step, name: "Шаги по камню" }
+  - { sound: block.stone_button.click_off, name: "Каменная кнопка отжата" }
+  - { sound: block.stone_button.click_on, name: "Каменная кнопка нажата" }
+  - { sound: block.stone_pressure_plate.click_off, name: "Каменная нажимная плита отжата" }
+  - { sound: block.stone_pressure_plate.click_on, name: "Каменная нажимная плита нажата" }
+  - { sound: block.straw_bed.break, name: "Соломенная кровать сломана" }
+  - { sound: block.straw_bed.break_leave, name: "С соломенной кровати осыпается солома" }
+  - { sound: block.straw_bed.fall, name: "Падение на соломенную кровать" }
+  - { sound: block.straw_bed.hit, name: "Стук по соломенной кровати" }
+  - { sound: block.straw_bed.place, name: "Соломенная кровать размещена" }
+  - { sound: block.straw_bed.step, name: "Шаги по соломенной кровати" }
+  - { sound: block.sulfur.break, name: "Сера сломана" }
+  - { sound: block.sulfur.fall, name: "Падение на серу" }
+  - { sound: block.sulfur.hit, name: "Стук по сере" }
+  - { sound: block.sulfur.place, name: "Сера размещена" }
+  - { sound: block.sulfur.step, name: "Шаги по сере" }
+  - { sound: block.sulfur_spike.break, name: "Серный шип сломан" }
+  - { sound: block.sulfur_spike.fall, name: "Падение на серный шип" }
+  - { sound: block.sulfur_spike.hit, name: "Стук по серному шипу" }
+  - { sound: block.sulfur_spike.land, name: "Серный шип падает" }
+  - { sound: block.sulfur_spike.place, name: "Серный шип размещён" }
+  - { sound: block.sulfur_spike.step, name: "Шаги по серному шипу" }
+  - { sound: block.suspicious_gravel.break, name: "Подозрительный гравий сломан" }
+  - { sound: block.suspicious_gravel.fall, name: "Падение на подозрительный гравий" }
+  - { sound: block.suspicious_gravel.hit, name: "Стук по подозрительному гравию" }
+  - { sound: block.suspicious_gravel.place, name: "Подозрительный гравий размещён" }
+  - { sound: block.suspicious_gravel.step, name: "Шаги по подозрительному гравию" }
+  - { sound: block.suspicious_sand.break, name: "Подозрительный песок сломан" }
+  - { sound: block.suspicious_sand.fall, name: "Падение на подозрительный песок" }
+  - { sound: block.suspicious_sand.hit, name: "Стук по подозрительному песку" }
+  - { sound: block.suspicious_sand.place, name: "Подозрительный песок размещён" }
+  - { sound: block.suspicious_sand.step, name: "Шаги по подозрительному песку" }
+  - { sound: block.sweet_berry_bush.break, name: "Куст сладких ягод сломан" }
+  - { sound: block.sweet_berry_bush.pick_berries, name: "Сладкие ягоды сорваны" }
+  - { sound: block.sweet_berry_bush.place, name: "Куст сладких ягод размещён" }
+  - { sound: block.trial_spawner.about_to_spawn_item, name: "Зловещий предмет подготавливается" }
+  - { sound: block.trial_spawner.ambient, name: "Рассадник испытаний потрескивает" }
+  - { sound: block.trial_spawner.ambient_ominous, name: "Зловещее потрескивание" }
+  - { sound: block.trial_spawner.break, name: "Рассадник испытаний сломан" }
+  - { sound: block.trial_spawner.close_shutter, name: "Рассадник испытаний закрывается" }
+  - { sound: block.trial_spawner.detect_player, name: "Рассадник испытаний заряжается" }
+  - { sound: block.trial_spawner.eject_item, name: "Рассадник испытаний выбрасывает предметы" }
+  - { sound: block.trial_spawner.fall, name: "Падение на рассадник испытаний" }
+  - { sound: block.trial_spawner.hit, name: "Стук по рассаднику испытаний" }
+  - { sound: block.trial_spawner.ominous_activate, name: "Знамение охватывает рассадник испытаний" }
+  - { sound: block.trial_spawner.open_shutter, name: "Рассадник испытаний открывается" }
+  - { sound: block.trial_spawner.place, name: "Рассадник испытаний размещён" }
+  - { sound: block.trial_spawner.spawn_item, name: "Зловещий предмет выпадает" }
+  - { sound: block.trial_spawner.spawn_item_begin, name: "Зловещий предмет появляется" }
+  - { sound: block.trial_spawner.spawn_mob, name: "Моб появляется" }
+  - { sound: block.trial_spawner.step, name: "Шаги по рассаднику испытаний" }
+  - { sound: block.tripwire.attach, name: "Растяжка натянута" }
+  - { sound: block.tripwire.click_off, name: "Растяжка отпущена" }
+  - { sound: block.tripwire.click_on, name: "Растяжка срабатывает" }
+  - { sound: block.tripwire.detach, name: "Растяжка снята" }
+  - { sound: block.tuff.break, name: "Туф сломан" }
+  - { sound: block.tuff.fall, name: "Падение на туф" }
+  - { sound: block.tuff.hit, name: "Стук по туфу" }
+  - { sound: block.tuff.place, name: "Туф размещён" }
+  - { sound: block.tuff.step, name: "Шаги по туфу" }
+  - { sound: block.tuff_bricks.break, name: "Туфовые кирпичи сломаны" }
+  - { sound: block.tuff_bricks.fall, name: "Падение на туфовые кирпичи" }
+  - { sound: block.tuff_bricks.hit, name: "Стук по туфовым кирпичам" }
+  - { sound: block.tuff_bricks.place, name: "Туфовые кирпичи размещены" }
+  - { sound: block.tuff_bricks.step, name: "Шаги по туфовым кирпичам" }
+  - { sound: block.vault.activate, name: "Хранилище зажигается" }
+  - { sound: block.vault.ambient, name: "Хранилище потрескивает" }
+  - { sound: block.vault.break, name: "Хранилище сломано" }
+  - { sound: block.vault.close_shutter, name: "Хранилище закрывается" }
+  - { sound: block.vault.deactivate, name: "Хранилище гаснет" }
+  - { sound: block.vault.eject_item, name: "Хранилище выбрасывает предмет" }
+  - { sound: block.vault.fall, name: "Падение на хранилище" }
+  - { sound: block.vault.hit, name: "Стук по хранилищу" }
+  - { sound: block.vault.insert_item, name: "Хранилище отпирается" }
+  - { sound: block.vault.insert_item_fail, name: "Хранилище отвергает предмет" }
+  - { sound: block.vault.open_shutter, name: "Хранилище открывается" }
+  - { sound: block.vault.place, name: "Хранилище размещено" }
+  - { sound: block.vault.reject_rewarded_player, name: "Хранилище отвергает игрока" }
+  - { sound: block.vault.step, name: "Шаги по хранилищу" }
+  - { sound: block.vine.break, name: "Лианы сломаны" }
+  - { sound: block.vine.fall, name: "Падение на лианы" }
+  - { sound: block.vine.hit, name: "Стук по лианам" }
+  - { sound: block.vine.place, name: "Лианы размещены" }
+  - { sound: block.vine.step, name: "Шаги по лианам" }
+  - { sound: block.wart_block.break, name: "Блок незерского нароста сломан" }
+  - { sound: block.wart_block.fall, name: "Падение на блок незерского нароста" }
+  - { sound: block.wart_block.hit, name: "Стук по блоку незерского нароста" }
+  - { sound: block.wart_block.place, name: "Блок незерского нароста размещён" }
+  - { sound: block.wart_block.step, name: "Шаги по блоку незерского нароста" }
+  - { sound: block.water.ambient, name: "Вода течёт" }
+  - { sound: block.weeping_vines.break, name: "Плакучая лоза сломана" }
+  - { sound: block.weeping_vines.fall, name: "Падение на плакучую лозу" }
+  - { sound: block.weeping_vines.hit, name: "Стук по плакучей лозе" }
+  - { sound: block.weeping_vines.place, name: "Плакучая лоза размещена" }
+  - { sound: block.weeping_vines.step, name: "Шаги по плакучей лозе" }
+  - { sound: block.wet_grass.break, name: "Мокрая трава сломана" }
+  - { sound: block.wet_grass.fall, name: "Падение на мокрую траву" }
+  - { sound: block.wet_grass.hit, name: "Стук по мокрой траве" }
+  - { sound: block.wet_grass.place, name: "Мокрая трава размещена" }
+  - { sound: block.wet_grass.step, name: "Шаги по мокрой траве" }
+  - { sound: block.wet_sponge.break, name: "Мокрая губка сломана" }
+  - { sound: block.wet_sponge.dries, name: "Губка высыхает" }
+  - { sound: block.wet_sponge.fall, name: "Падение на мокрую губку" }
+  - { sound: block.wet_sponge.hit, name: "Стук по мокрой губке" }
+  - { sound: block.wet_sponge.place, name: "Мокрая губка размещена" }
+  - { sound: block.wet_sponge.step, name: "Шаги по мокрой губке" }
+  - { sound: block.wood.break, name: "Древесина сломана" }
+  - { sound: block.wood.fall, name: "Падение на древесину" }
+  - { sound: block.wood.hit, name: "Стук по древесине" }
+  - { sound: block.wood.place, name: "Древесина размещена" }
+  - { sound: block.wood.step, name: "Шаги по древесине" }
+  - { sound: block.wooden_button.click_off, name: "Деревянная кнопка отжата" }
+  - { sound: block.wooden_button.click_on, name: "Деревянная кнопка нажата" }
+  - { sound: block.wooden_door.close, name: "Скрип при закрытии деревянной двери" }
+  - { sound: block.wooden_door.open, name: "Скрип при открытии деревянной двери" }
+  - { sound: block.wooden_pressure_plate.click_off, name: "Деревянная нажимная плита отжата" }
+  - { sound: block.wooden_pressure_plate.click_on, name: "Деревянная нажимная плита нажата" }
+  - { sound: block.wooden_trapdoor.close, name: "Деревянный люк закрывается" }
+  - { sound: block.wooden_trapdoor.open, name: "Деревянный люк открывается" }
+  - { sound: block.wool.break, name: "Шерсть сломана" }
+  - { sound: block.wool.fall, name: "Падение на шерсть" }
+  - { sound: block.wool.hit, name: "Стук по шерсти" }
+  - { sound: block.wool.place, name: "Шерсть размещена" }
+  - { sound: block.wool.step, name: "Шаги по шерсти" }
+  - { sound: enchant.thorns.hit, name: "Укол шипами" }
+  - { sound: entity.allay.ambient_with_item, name: "Тихоня ищет" }
+  - { sound: entity.allay.ambient_without_item, name: "Тихоня грустит" }
+  - { sound: entity.allay.death, name: "Тихоня погибает" }
+  - { sound: entity.allay.hurt, name: "Тихоня ранен" }
+  - { sound: entity.allay.item_given, name: "Тихоня хихикает" }
+  - { sound: entity.allay.item_taken, name: "Тихоня затих" }
+  - { sound: entity.allay.item_thrown, name: "Тихоня выбросил предмет" }
+  - { sound: entity.armadillo.ambient, name: "Броненосец фыркает" }
+  - { sound: entity.armadillo.brush, name: "Щиток счищен" }
+  - { sound: entity.armadillo.death, name: "Броненосец погибает" }
+  - { sound: entity.armadillo.eat, name: "Броненосец ест" }
+  - { sound: entity.armadillo.hurt, name: "Броненосец ранен" }
+  - { sound: entity.armadillo.hurt_reduced, name: "Броненосец защищается" }
+  - { sound: entity.armadillo.land, name: "Броненосец приземляется" }
+  - { sound: entity.armadillo.peek, name: "Броненосец выглядывает" }
+  - { sound: entity.armadillo.roll, name: "Броненосец сворачивается" }
+  - { sound: entity.armadillo.scute_drop, name: "Броненосец сбрасывает щиток" }
+  - { sound: entity.armadillo.step, name: "Броненосец шагает" }
+  - { sound: entity.armadillo.unroll_finish, name: "Броненосец разворачивается" }
+  - { sound: entity.armadillo.unroll_start, name: "Броненосец начинает разворачиваться" }
+  - { sound: entity.armor_stand.break, name: "Стойка для брони сломана" }
+  - { sound: entity.armor_stand.fall, name: "Падение" }
+  - { sound: entity.armor_stand.hit, name: "Стук по стойке для брони" }
+  - { sound: entity.armor_stand.place, name: "Стойка для брони размещена" }
+  - { sound: entity.arrow.hit, name: "Попадание стрелой" }
+  - { sound: entity.arrow.hit_player, name: "Попадание в игрока" }
+  - { sound: entity.arrow.shoot, name: "Выстрел из лука" }
+  - { sound: entity.axolotl.attack, name: "Аксолотль атакует" }
+  - { sound: entity.axolotl.death, name: "Аксолотль погибает" }
+  - { sound: entity.axolotl.hurt, name: "Аксолотль ранен" }
+  - { sound: entity.axolotl.idle_air, name: "Аксолотль щебечет на суше" }
+  - { sound: entity.axolotl.idle_water, name: "Аксолотль щебечет" }
+  - { sound: entity.axolotl.splash, name: "Аксолотль плещется" }
+  - { sound: entity.axolotl.swim, name: "Аксолотль плывёт" }
+  - { sound: entity.baby_cat.ambient, name: "Котёнок мяукает" }
+  - { sound: entity.baby_cat.beg_for_food, name: "Котёнок выпрашивает еду" }
+  - { sound: entity.baby_cat.death, name: "Котёнок погибает" }
+  - { sound: entity.baby_cat.eat, name: "Котёнок ест" }
+  - { sound: entity.baby_cat.hiss, name: "Котёнок шипит" }
+  - { sound: entity.baby_cat.hurt, name: "Котёнок ранен" }
+  - { sound: entity.baby_cat.purr, name: "Котёнок мурлычет" }
+  - { sound: entity.baby_cat.purreow, name: "Котёнок мурчит и мяукает" }
+  - { sound: entity.baby_cat.stray_ambient, name: "Бродячий котёнок мяукает" }
+  - { sound: entity.baby_chicken.ambient, name: "Цыплёнок пищит" }
+  - { sound: entity.baby_chicken.death, name: "Цыплёнок погибает" }
+  - { sound: entity.baby_chicken.hurt, name: "Цыплёнок ранен" }
+  - { sound: entity.baby_chicken.step, name: "Цыплёнок шагает" }
+  - { sound: entity.baby_horse.ambient, name: "Жеребёнок ржёт" }
+  - { sound: entity.baby_horse.angry, name: "Жеребёнок сердито ржёт" }
+  - { sound: entity.baby_horse.breathe, name: "Жеребёнок пыхтит" }
+  - { sound: entity.baby_horse.death, name: "Жеребёнок погибает" }
+  - { sound: entity.baby_horse.eat, name: "Жеребёнок ест" }
+  - { sound: entity.baby_horse.hurt, name: "Жеребёнок ранен" }
+  - { sound: entity.baby_horse.land, name: "Жеребёнок приземляется" }
+  - { sound: entity.baby_horse.step, name: "Жеребёнок шагает" }
+  - { sound: entity.baby_nautilus.ambient, name: "Маленький наутилус щебечет" }
+  - { sound: entity.baby_nautilus.ambient_land, name: "Маленький наутилус щебечет на суше" }
+  - { sound: entity.baby_nautilus.death, name: "Маленький наутилус погибает" }
+  - { sound: entity.baby_nautilus.death_land, name: "Маленький наутилус погибает на суше" }
+  - { sound: entity.baby_nautilus.eat, name: "Маленький наутилус ест" }
+  - { sound: entity.baby_nautilus.hurt, name: "Маленький наутилус ранен" }
+  - { sound: entity.baby_nautilus.hurt_land, name: "Маленький наутилус ранен на суше" }
+  - { sound: entity.baby_nautilus.swim, name: "Маленький наутилус плывёт" }
+  - { sound: entity.baby_pig.ambient, name: "Поросёнок хрюкает" }
+  - { sound: entity.baby_pig.death, name: "Поросёнок погибает" }
+  - { sound: entity.baby_pig.eat, name: "Поросёнок ест" }
+  - { sound: entity.baby_pig.hurt, name: "Поросёнок ранен" }
+  - { sound: entity.baby_pig.step, name: "Поросёнок шагает" }
+  - { sound: entity.baby_wolf.ambient, name: "Волчонок тявкает" }
+  - { sound: entity.baby_wolf.death, name: "Волчонок погибает" }
+  - { sound: entity.baby_wolf.growl, name: "Волчонок рычит" }
+  - { sound: entity.baby_wolf.hurt, name: "Волчонок ранен" }
+  - { sound: entity.baby_wolf.pant, name: "Волчонок фыркает" }
+  - { sound: entity.baby_wolf.step, name: "Волчонок шагает" }
+  - { sound: entity.baby_wolf.whine, name: "Волчонок скулит" }
+  - { sound: entity.bat.ambient, name: "Летучая мышь визжит" }
+  - { sound: entity.bat.death, name: "Летучая мышь погибает" }
+  - { sound: entity.bat.hurt, name: "Летучая мышь ранена" }
+  - { sound: entity.bat.loop, name: "Летучая мышь летает" }
+  - { sound: entity.bat.takeoff, name: "Летучая мышь взлетает" }
+  - { sound: entity.bee.death, name: "Пчела погибает" }
+  - { sound: entity.bee.hurt, name: "Пчела ранена" }
+  - { sound: entity.bee.loop, name: "Пчела жужжит" }
+  - { sound: entity.bee.loop_aggressive, name: "Пчела сердито жужжит" }
+  - { sound: entity.bee.pollinate, name: "Пчела радостно жужжит" }
+  - { sound: entity.bee.sting, name: "Пчела жалит" }
+  - { sound: entity.blaze.ambient, name: "Всполох вздыхает" }
+  - { sound: entity.blaze.burn, name: "Всполох потрескивает" }
+  - { sound: entity.blaze.death, name: "Всполох погибает" }
+  - { sound: entity.blaze.hurt, name: "Всполох ранен" }
+  - { sound: entity.blaze.shoot, name: "Всполох выстрелил" }
+  - { sound: entity.boat.paddle_land, name: "Вёсла гребут по суше" }
+  - { sound: entity.boat.paddle_water, name: "Вёсла гребут" }
+  - { sound: entity.bogged.ambient, name: "Болотник стучит костями" }
+  - { sound: entity.bogged.death, name: "Болотник погибает" }
+  - { sound: entity.bogged.hurt, name: "Болотник ранен" }
+  - { sound: entity.bogged.shear, name: "Болотника стригут" }
+  - { sound: entity.bogged.step, name: "Болотник шагает" }
+  - { sound: entity.breeze.charge, name: "Вихрь копит заряд" }
+  - { sound: entity.breeze.death, name: "Вихрь погибает" }
+  - { sound: entity.breeze.deflect, name: "Вихрь отражает" }
+  - { sound: entity.breeze.hurt, name: "Вихрь ранен" }
+  - { sound: entity.breeze.idle_air, name: "Вихрь летит" }
+  - { sound: entity.breeze.idle_ground, name: "Вихрь шумит" }
+  - { sound: entity.breeze.inhale, name: "Вихрь вдыхает" }
+  - { sound: entity.breeze.jump, name: "Вихрь взмывает" }
+  - { sound: entity.breeze.land, name: "Вихрь приземляется" }
+  - { sound: entity.breeze.shoot, name: "Вихрь выстрелил" }
+  - { sound: entity.breeze.slide, name: "Вихрь скользит" }
+  - { sound: entity.breeze.whirl, name: "Вихрь завертелся" }
+  - { sound: entity.breeze.wind_burst, name: "Заряд ветра вихря взрывается" }
+  - { sound: entity.camel.ambient, name: "Верблюд хрипит" }
+  - { sound: entity.camel.dash, name: "Рывок верблюда" }
+  - { sound: entity.camel.dash_ready, name: "Верблюд отдохнул" }
+  - { sound: entity.camel.death, name: "Верблюд погибает" }
+  - { sound: entity.camel.eat, name: "Верблюд ест" }
+  - { sound: entity.camel.hurt, name: "Верблюд ранен" }
+  - { sound: entity.camel.saddle, name: "Верблюд осёдлан" }
+  - { sound: entity.camel.sit, name: "Верблюд садится" }
+  - { sound: entity.camel.stand, name: "Верблюд встаёт" }
+  - { sound: entity.camel.step, name: "Верблюд шагает" }
+  - { sound: entity.camel.step_sand, name: "Верблюд шагает по песку" }
+  - { sound: entity.camel_husk.ambient, name: "Верблюд-кадавр хрипит" }
+  - { sound: entity.camel_husk.dash, name: "Рывок верблюда-кадавра" }
+  - { sound: entity.camel_husk.dash_ready, name: "Верблюд-кадавр отдохнул" }
+  - { sound: entity.camel_husk.death, name: "Верблюд-кадавр погибает" }
+  - { sound: entity.camel_husk.eat, name: "Верблюд-кадавр ест" }
+  - { sound: entity.camel_husk.hurt, name: "Верблюд-кадавр ранен" }
+  - { sound: entity.camel_husk.saddle, name: "Верблюд-кадавр осёдлан" }
+  - { sound: entity.camel_husk.sit, name: "Верблюд-кадавр садится" }
+  - { sound: entity.camel_husk.stand, name: "Верблюд-кадавр встаёт" }
+  - { sound: entity.camel_husk.step, name: "Верблюд-кадавр шагает" }
+  - { sound: entity.camel_husk.step_sand, name: "Верблюд-кадавр шагает по песку" }
+  - { sound: entity.cat.ambient, name: "Кошка мяукает" }
+  - { sound: entity.cat.beg_for_food, name: "Кошка выпрашивает еду" }
+  - { sound: entity.cat.death, name: "Кошка погибает" }
+  - { sound: entity.cat.eat, name: "Кошка ест" }
+  - { sound: entity.cat.hiss, name: "Кошка шипит" }
+  - { sound: entity.cat.hurt, name: "Кошка ранена" }
+  - { sound: entity.cat.purr, name: "Кошка мурлычет" }
+  - { sound: entity.cat.purreow, name: "Кошка мурчит и мяукает" }
+  - { sound: entity.cat.stray_ambient, name: "Бродячая кошка мяукает" }
+  - { sound: entity.cat_royal.ambient, name: "Королевская кошка мяукает" }
+  - { sound: entity.cat_royal.beg_for_food, name: "Королевская кошка выпрашивает еду" }
+  - { sound: entity.cat_royal.death, name: "Королевская кошка погибает" }
+  - { sound: entity.cat_royal.eat, name: "Королевская кошка ест" }
+  - { sound: entity.cat_royal.hiss, name: "Королевская кошка шипит" }
+  - { sound: entity.cat_royal.hurt, name: "Королевская кошка ранена" }
+  - { sound: entity.cat_royal.purr, name: "Королевская кошка мурлычет" }
+  - { sound: entity.cat_royal.purreow, name: "Королевская кошка мурчит и мяукает" }
+  - { sound: entity.cat_royal.stray_ambient, name: "Бродячая королевская кошка мяукает" }
+  - { sound: entity.chicken.ambient, name: "Курица кудахчет" }
+  - { sound: entity.chicken.death, name: "Курица погибает" }
+  - { sound: entity.chicken.egg, name: "Курица снесла яйцо" }
+  - { sound: entity.chicken.hurt, name: "Курица ранена" }
+  - { sound: entity.chicken.step, name: "Курица шагает" }
+  - { sound: entity.chicken_picky.ambient, name: "Привередливая курица кудахчет" }
+  - { sound: entity.chicken_picky.death, name: "Привередливая курица погибает" }
+  - { sound: entity.chicken_picky.hurt, name: "Привередливая курица ранена" }
+  - { sound: entity.cod.ambient, name: "Треска плавает" }
+  - { sound: entity.cod.death, name: "Треска погибает" }
+  - { sound: entity.cod.flop, name: "Треска плещется" }
+  - { sound: entity.cod.hurt, name: "Треска ранена" }
+  - { sound: entity.copper_golem.death, name: "Медный голем погибает" }
+  - { sound: entity.copper_golem.hurt, name: "Медный голем ранен" }
+  - { sound: entity.copper_golem.item_drop, name: "Медный голем кладёт предмет" }
+  - { sound: entity.copper_golem.item_no_drop, name: "Медный голем не может положить предмет" }
+  - { sound: entity.copper_golem.no_item_get, name: "Медный голем берёт предмет" }
+  - { sound: entity.copper_golem.no_item_no_get, name: "Медный голем не может взять предмет" }
+  - { sound: entity.copper_golem.shear, name: "С медного голема срезают цветок" }
+  - { sound: entity.copper_golem.spawn, name: "Медный голем появляется" }
+  - { sound: entity.copper_golem.spin, name: "Медный голем крутит головой" }
+  - { sound: entity.copper_golem.step, name: "Медный голем шагает" }
+  - { sound: entity.copper_golem_become_statue, name: "Медный голем замер" }
+  - { sound: entity.copper_golem_oxidized.death, name: "Окисленный медный голем погибает" }
+  - { sound: entity.copper_golem_oxidized.hurt, name: "Окисленный медный голем ранен" }
+  - { sound: entity.copper_golem_oxidized.spin, name: "Окисленный медный голем крутит головой" }
+  - { sound: entity.copper_golem_oxidized.step, name: "Окисленный медный голем шагает" }
+  - { sound: entity.copper_golem_weathered.death, name: "Выветренный медный голем погибает" }
+  - { sound: entity.copper_golem_weathered.hurt, name: "Выветренный медный голем ранен" }
+  - { sound: entity.copper_golem_weathered.spin, name: "Выветренный медный голем крутит головой" }
+  - { sound: entity.copper_golem_weathered.step, name: "Выветренный медный голем шагает" }
+  - { sound: entity.cow.ambient, name: "Корова мычит" }
+  - { sound: entity.cow.death, name: "Корова погибает" }
+  - { sound: entity.cow.hurt, name: "Корова ранена" }
+  - { sound: entity.cow.milk, name: "Корова подоена" }
+  - { sound: entity.cow.step, name: "Корова шагает" }
+  - { sound: entity.cow_moody.ambient, name: "Угрюмая корова мычит" }
+  - { sound: entity.cow_moody.death, name: "Угрюмая корова погибает" }
+  - { sound: entity.cow_moody.hurt, name: "Угрюмая корова ранена" }
+  - { sound: entity.cow_moody.step, name: "Угрюмая корова шагает" }
+  - { sound: entity.creaking.activate, name: "Скрипун наблюдает" }
+  - { sound: entity.creaking.ambient, name: "Скрипун скрипит" }
+  - { sound: entity.creaking.attack, name: "Скрипун атакует" }
+  - { sound: entity.creaking.deactivate, name: "Скрипун утихает" }
+  - { sound: entity.creaking.death, name: "Скрипун рассыпается" }
+  - { sound: entity.creaking.freeze, name: "Скрипун замирает" }
+  - { sound: entity.creaking.spawn, name: "Скрипун появляется" }
+  - { sound: entity.creaking.step, name: "Скрипун шагает" }
+  - { sound: entity.creaking.sway, name: "Скрипун хрустнул" }
+  - { sound: entity.creaking.twitch, name: "Скрипун дёргается" }
+  - { sound: entity.creaking.unfreeze, name: "Скрипун двигается" }
+  - { sound: entity.creeper.death, name: "Крипер погибает" }
+  - { sound: entity.creeper.hurt, name: "Крипер ранен" }
+  - { sound: entity.creeper.primed, name: "Крипер шипит" }
+  - { sound: entity.cushion.break, name: "Подушка сломана" }
+  - { sound: entity.cushion.get_up, name: "С подушки встали" }
+  - { sound: entity.cushion.place, name: "Подушка размещена" }
+  - { sound: entity.cushion.sit, name: "На подушку сели" }
+  - { sound: entity.dolphin.ambient, name: "Дельфин щебечет" }
+  - { sound: entity.dolphin.ambient_water, name: "Дельфин свистит" }
+  - { sound: entity.dolphin.attack, name: "Дельфин атакует" }
+  - { sound: entity.dolphin.death, name: "Дельфин погибает" }
+  - { sound: entity.dolphin.eat, name: "Дельфин ест" }
+  - { sound: entity.dolphin.hurt, name: "Дельфин ранен" }
+  - { sound: entity.dolphin.jump, name: "Дельфин прыгает" }
+  - { sound: entity.dolphin.play, name: "Дельфин играет" }
+  - { sound: entity.dolphin.splash, name: "Дельфин плещется" }
+  - { sound: entity.dolphin.swim, name: "Дельфин плывёт" }
+  - { sound: entity.donkey.ambient, name: "Осёл ревёт" }
+  - { sound: entity.donkey.angry, name: "Осёл ржёт" }
+  - { sound: entity.donkey.chest, name: "Сундук погружён на осла" }
+  - { sound: entity.donkey.death, name: "Осёл погибает" }
+  - { sound: entity.donkey.eat, name: "Осёл ест" }
+  - { sound: entity.donkey.hurt, name: "Осёл ранен" }
+  - { sound: entity.donkey.jump, name: "Осёл прыгает" }
+  - { sound: entity.dragon_fireball.explode, name: "Взрыв огненного шара дракона" }
+  - { sound: entity.drowned.ambient, name: "Утопленник булькает" }
+  - { sound: entity.drowned.ambient_water, name: "Утопленник булькает под водой" }
+  - { sound: entity.drowned.death, name: "Утопленник погибает" }
+  - { sound: entity.drowned.death_water, name: "Утопленник погибает под водой" }
+  - { sound: entity.drowned.hurt, name: "Утопленник ранен" }
+  - { sound: entity.drowned.hurt_water, name: "Утопленник ранен под водой" }
+  - { sound: entity.drowned.shoot, name: "Утопленник метнул трезубец" }
+  - { sound: entity.drowned.step, name: "Утопленник шагает" }
+  - { sound: entity.drowned.swim, name: "Утопленник плывёт" }
+  - { sound: entity.egg.throw, name: "Яйцо летит" }
+  - { sound: entity.elder_guardian.ambient, name: "Древний страж стонет" }
+  - { sound: entity.elder_guardian.ambient_land, name: "Древний страж извивается" }
+  - { sound: entity.elder_guardian.curse, name: "Древний страж колдует" }
+  - { sound: entity.elder_guardian.death, name: "Древний страж погибает" }
+  - { sound: entity.elder_guardian.death_land, name: "Древний страж погибает на суше" }
+  - { sound: entity.elder_guardian.flop, name: "Древний страж плещется" }
+  - { sound: entity.elder_guardian.hurt, name: "Древний страж ранен" }
+  - { sound: entity.elder_guardian.hurt_land, name: "Древний страж ранен на суше" }
+  - { sound: entity.ender_dragon.ambient, name: "Дракон рычит" }
+  - { sound: entity.ender_dragon.death, name: "Дракон погибает" }
+  - { sound: entity.ender_dragon.flap, name: "Взмах драконьих крыльев" }
+  - { sound: entity.ender_dragon.growl, name: "Рычание дракона" }
+  - { sound: entity.ender_dragon.hurt, name: "Дракон ранен" }
+  - { sound: entity.ender_dragon.shoot, name: "Дракон атакует" }
+  - { sound: entity.ender_eye.death, name: "Око Эндера падает" }
+  - { sound: entity.ender_eye.launch, name: "Око Эндера брошено" }
+  - { sound: entity.ender_pearl.throw, name: "Эндер-жемчуг летит" }
+  - { sound: entity.enderman.ambient, name: "Эндермен урчит" }
+  - { sound: entity.enderman.death, name: "Эндермен погибает" }
+  - { sound: entity.enderman.hurt, name: "Эндермен ранен" }
+  - { sound: entity.enderman.scream, name: "Эндермен кричит" }
+  - { sound: entity.enderman.stare, name: "Эндермен вскрикнул" }
+  - { sound: entity.enderman.teleport, name: "Эндермен телепортируется" }
+  - { sound: entity.endermite.ambient, name: "Эндермит шипит" }
+  - { sound: entity.endermite.death, name: "Эндермит погибает" }
+  - { sound: entity.endermite.hurt, name: "Эндермит ранен" }
+  - { sound: entity.endermite.step, name: "Эндермит шагает" }
+  - { sound: entity.evoker.ambient, name: "Заклинатель бормочет" }
+  - { sound: entity.evoker.cast_spell, name: "Заклинатель колдует" }
+  - { sound: entity.evoker.celebrate, name: "Заклинатель торжествует" }
+  - { sound: entity.evoker.death, name: "Заклинатель погибает" }
+  - { sound: entity.evoker.hurt, name: "Заклинатель ранен" }
+  - { sound: entity.evoker.prepare_attack, name: "Заклинатель готовится к атаке" }
+  - { sound: entity.evoker.prepare_summon, name: "Заклинатель готовится к призыву" }
+  - { sound: entity.evoker.prepare_wololo, name: "Заклинатель готовит чары" }
+  - { sound: entity.evoker_fangs.attack, name: "Клыки смыкаются" }
+  - { sound: entity.experience_bottle.throw, name: "Пузырёк опыта брошен" }
+  - { sound: entity.experience_orb.pickup, name: "Опыт получен" }
+  - { sound: entity.firework_rocket.blast, name: "Фейерверк взрывается" }
+  - { sound: entity.firework_rocket.blast_far, name: "Фейерверк взрывается вдалеке" }
+  - { sound: entity.firework_rocket.large_blast, name: "Большой фейерверк взрывается" }
+  - { sound: entity.firework_rocket.large_blast_far, name: "Большой фейерверк взрывается вдалеке" }
+  - { sound: entity.firework_rocket.launch, name: "Фейерверк взлетает" }
+  - { sound: entity.firework_rocket.shoot, name: "Фейерверк выпущен из арбалета" }
+  - { sound: entity.firework_rocket.twinkle, name: "Фейерверк мерцает" }
+  - { sound: entity.firework_rocket.twinkle_far, name: "Фейерверк мерцает вдалеке" }
+  - { sound: entity.fish.swim, name: "Всплеск" }
+  - { sound: entity.fishing_bobber.retrieve, name: "Поплавок вытащен" }
+  - { sound: entity.fishing_bobber.splash, name: "Всплеск от поплавка" }
+  - { sound: entity.fishing_bobber.throw, name: "Поплавок закинут" }
+  - { sound: entity.fox.aggro, name: "Лисица злится" }
+  - { sound: entity.fox.ambient, name: "Лисица пищит" }
+  - { sound: entity.fox.bite, name: "Лисица кусает" }
+  - { sound: entity.fox.death, name: "Лисица погибает" }
+  - { sound: entity.fox.eat, name: "Лисица ест" }
+  - { sound: entity.fox.hurt, name: "Лисица ранена" }
+  - { sound: entity.fox.screech, name: "Лисица визжит" }
+  - { sound: entity.fox.sleep, name: "Лисица храпит" }
+  - { sound: entity.fox.sniff, name: "Лисица принюхивается" }
+  - { sound: entity.fox.spit, name: "Лисица отплёвывается" }
+  - { sound: entity.fox.teleport, name: "Лисица телепортируется" }
+  - { sound: entity.frog.ambient, name: "Лягушка квакает" }
+  - { sound: entity.frog.death, name: "Лягушка погибает" }
+  - { sound: entity.frog.eat, name: "Лягушка ест" }
+  - { sound: entity.frog.hurt, name: "Лягушка ранена" }
+  - { sound: entity.frog.lay_spawn, name: "Лягушка откладывает икру" }
+  - { sound: entity.frog.long_jump, name: "Лягушка прыгает" }
+  - { sound: entity.frog.step, name: "Лягушка шагает" }
+  - { sound: entity.frog.tongue, name: "Язык лягушки" }
+  - { sound: entity.generic.big_fall, name: "Что-то сильно упало" }
+  - { sound: entity.generic.burn, name: "Горение" }
+  - { sound: entity.generic.death, name: "Что-то погибает" }
+  - { sound: entity.generic.drink, name: "Прихлёбывание" }
+  - { sound: entity.generic.eat, name: "Чавканье" }
+  - { sound: entity.generic.explode, name: "Взрыв" }
+  - { sound: entity.generic.extinguish_fire, name: "Огонь гаснет" }
+  - { sound: entity.generic.hurt, name: "Что-то ранено" }
+  - { sound: entity.generic.small_fall, name: "Что-то споткнулось" }
+  - { sound: entity.generic.splash, name: "Что-то плещется" }
+  - { sound: entity.generic.swim, name: "Что-то плывёт" }
+  - { sound: entity.ghast.ambient, name: "Гаст плачет" }
+  - { sound: entity.ghast.death, name: "Гаст погибает" }
+  - { sound: entity.ghast.hurt, name: "Гаст ранен" }
+  - { sound: entity.ghast.scream, name: "Гаст кричит" }
+  - { sound: entity.ghast.shoot, name: "Гаст стреляет" }
+  - { sound: entity.ghast.warn, name: "Гаст готовится выстрелить" }
+  - { sound: entity.ghastling.ambient, name: "Гастёнок воркует" }
+  - { sound: entity.ghastling.death, name: "Гастёнок погибает" }
+  - { sound: entity.ghastling.hurt, name: "Гастёнок ранен" }
+  - { sound: entity.ghastling.spawn, name: "Гастёнок появляется" }
+  - { sound: entity.glow_item_frame.add_item, name: "Светящаяся рамка заполнена" }
+  - { sound: entity.glow_item_frame.break, name: "Светящаяся рамка сломана" }
+  - { sound: entity.glow_item_frame.place, name: "Светящаяся рамка размещена" }
+  - { sound: entity.glow_item_frame.remove_item, name: "Светящаяся рамка опустошена" }
+  - { sound: entity.glow_item_frame.rotate_item, name: "Щелчок светящейся рамки" }
+  - { sound: entity.glow_squid.ambient, name: "Светящийся спрут плывёт" }
+  - { sound: entity.glow_squid.death, name: "Светящийся спрут погибает" }
+  - { sound: entity.glow_squid.hurt, name: "Светящийся спрут ранен" }
+  - { sound: entity.glow_squid.squirt, name: "Светящийся спрут выпустил чернила" }
+  - { sound: entity.goat.ambient, name: "Коза блеет" }
+  - { sound: entity.goat.death, name: "Коза погибает" }
+  - { sound: entity.goat.eat, name: "Коза ест" }
+  - { sound: entity.goat.horn_break, name: "Козий рог сломался" }
+  - { sound: entity.goat.hurt, name: "Коза ранена" }
+  - { sound: entity.goat.long_jump, name: "Коза прыгает" }
+  - { sound: entity.goat.milk, name: "Коза подоена" }
+  - { sound: entity.goat.prepare_ram, name: "Топот козы" }
+  - { sound: entity.goat.ram_impact, name: "Коза бодает" }
+  - { sound: entity.goat.screaming.ambient, name: "Коза орёт" }
+  - { sound: entity.goat.screaming.death, name: "Кричащая коза погибает" }
+  - { sound: entity.goat.screaming.eat, name: "Кричащая коза ест" }
+  - { sound: entity.goat.screaming.hurt, name: "Кричащая коза ранена" }
+  - { sound: entity.goat.screaming.long_jump, name: "Кричащая коза прыгает" }
+  - { sound: entity.goat.screaming.milk, name: "Кричащая коза подоена" }
+  - { sound: entity.goat.screaming.prepare_ram, name: "Кричащая коза топает" }
+  - { sound: entity.goat.screaming.ram_impact, name: "Кричащая коза бодает" }
+  - { sound: entity.goat.step, name: "Коза шагает" }
+  - { sound: entity.guardian.ambient, name: "Страж стонет" }
+  - { sound: entity.guardian.ambient_land, name: "Страж извивается" }
+  - { sound: entity.guardian.attack, name: "Страж стреляет" }
+  - { sound: entity.guardian.death, name: "Страж погибает" }
+  - { sound: entity.guardian.death_land, name: "Страж погибает на суше" }
+  - { sound: entity.guardian.flop, name: "Страж плещется" }
+  - { sound: entity.guardian.hurt, name: "Страж ранен" }
+  - { sound: entity.guardian.hurt_land, name: "Страж ранен на суше" }
+  - { sound: entity.happy_ghast.ambient, name: "Счастливый гаст напевает" }
+  - { sound: entity.happy_ghast.death, name: "Счастливый гаст погибает" }
+  - { sound: entity.happy_ghast.equip, name: "Упряжь надета" }
+  - { sound: entity.happy_ghast.harness_goggles_down, name: "Счастливый гаст готов" }
+  - { sound: entity.happy_ghast.harness_goggles_up, name: "Счастливый гаст останавливается" }
+  - { sound: entity.happy_ghast.hurt, name: "Счастливый гаст ранен" }
+  - { sound: entity.happy_ghast.riding, name: "Свист ветра в полёте на счастливом гасте" }
+  - { sound: entity.happy_ghast.unequip, name: "Упряжь снята" }
+  - { sound: entity.hoglin.ambient, name: "Хоглин ревёт" }
+  - { sound: entity.hoglin.angry, name: "Хоглин сердито ревёт" }
+  - { sound: entity.hoglin.attack, name: "Хоглин атакует" }
+  - { sound: entity.hoglin.converted_to_zombified, name: "Хоглин превратился в зоглина" }
+  - { sound: entity.hoglin.death, name: "Хоглин погибает" }
+  - { sound: entity.hoglin.hurt, name: "Хоглин ранен" }
+  - { sound: entity.hoglin.retreat, name: "Хоглин отступает" }
+  - { sound: entity.hoglin.step, name: "Хоглин шагает" }
+  - { sound: entity.horse.ambient, name: "Лошадь ржёт" }
+  - { sound: entity.horse.angry, name: "Лошадь сердито ржёт" }
+  - { sound: entity.horse.armor, name: "Конская броня надета" }
+  - { sound: entity.horse.breathe, name: "Лошадь пыхтит" }
+  - { sound: entity.horse.death, name: "Лошадь погибает" }
+  - { sound: entity.horse.eat, name: "Лошадь ест" }
+  - { sound: entity.horse.gallop, name: "Лошадь скачет" }
+  - { sound: entity.horse.hurt, name: "Лошадь ранена" }
+  - { sound: entity.horse.jump, name: "Лошадь прыгает" }
+  - { sound: entity.horse.land, name: "Лошадь приземляется" }
+  - { sound: entity.horse.saddle, name: "Лошадь осёдлана" }
+  - { sound: entity.horse.step, name: "Лошадь шагает" }
+  - { sound: entity.horse.step_wood, name: "Лошадь шагает по дереву" }
+  - { sound: entity.hostile.big_fall, name: "Враждебный моб сильно упал" }
+  - { sound: entity.hostile.death, name: "Враждебный моб погибает" }
+  - { sound: entity.hostile.hurt, name: "Враждебный моб ранен" }
+  - { sound: entity.hostile.small_fall, name: "Враждебный моб споткнулся" }
+  - { sound: entity.hostile.splash, name: "Враждебный моб плещется" }
+  - { sound: entity.hostile.swim, name: "Враждебный моб плывёт" }
+  - { sound: entity.husk.ambient, name: "Кадавр стонет" }
+  - { sound: entity.husk.converted_to_zombie, name: "Кадавр превратился в зомби" }
+  - { sound: entity.husk.death, name: "Кадавр погибает" }
+  - { sound: entity.husk.hurt, name: "Кадавр ранен" }
+  - { sound: entity.husk.step, name: "Кадавр шагает" }
+  - { sound: entity.illusioner.ambient, name: "Иллюзор бормочет" }
+  - { sound: entity.illusioner.cast_spell, name: "Иллюзор колдует" }
+  - { sound: entity.illusioner.death, name: "Иллюзор погибает" }
+  - { sound: entity.illusioner.hurt, name: "Иллюзор ранен" }
+  - { sound: entity.illusioner.mirror_move, name: "Иллюзор наводит иллюзию" }
+  - { sound: entity.illusioner.prepare_blindness, name: "Иллюзор готовится ослеплять" }
+  - { sound: entity.illusioner.prepare_mirror, name: "Иллюзор создаёт отражения" }
+  - { sound: entity.iron_golem.attack, name: "Железный голем атакует" }
+  - { sound: entity.iron_golem.damage, name: "Железный голем повреждён" }
+  - { sound: entity.iron_golem.death, name: "Железный голем погибает" }
+  - { sound: entity.iron_golem.hurt, name: "Железный голем ранен" }
+  - { sound: entity.iron_golem.repair, name: "Железный голем починен" }
+  - { sound: entity.iron_golem.step, name: "Железный голем шагает" }
+  - { sound: entity.item.break, name: "Предмет сломан" }
+  - { sound: entity.item.pickup, name: "Предмет подобран" }
+  - { sound: entity.item_frame.add_item, name: "Рамка заполнена" }
+  - { sound: entity.item_frame.break, name: "Рамка сломана" }
+  - { sound: entity.item_frame.place, name: "Рамка размещена" }
+  - { sound: entity.item_frame.remove_item, name: "Рамка опустошена" }
+  - { sound: entity.item_frame.rotate_item, name: "Щелчок рамки" }
+  - { sound: entity.lightning_bolt.impact, name: "Удар молнии" }
+  - { sound: entity.lightning_bolt.thunder, name: "Раскат грома" }
+  - { sound: entity.lingering_potion.throw, name: "Туманное зелье брошено" }
+  - { sound: entity.llama.ambient, name: "Лама блеет" }
+  - { sound: entity.llama.angry, name: "Лама сердито блеет" }
+  - { sound: entity.llama.chest, name: "Сундук погружён на ламу" }
+  - { sound: entity.llama.death, name: "Лама погибает" }
+  - { sound: entity.llama.eat, name: "Лама ест" }
+  - { sound: entity.llama.hurt, name: "Лама ранена" }
+  - { sound: entity.llama.spit, name: "Лама плюётся" }
+  - { sound: entity.llama.step, name: "Лама шагает" }
+  - { sound: entity.llama.swag, name: "Лама украшена" }
+  - { sound: entity.magma_cube.death, name: "Магмовый куб погибает" }
+  - { sound: entity.magma_cube.death_small, name: "Маленький магмовый куб погибает" }
+  - { sound: entity.magma_cube.hurt, name: "Магмовый куб ранен" }
+  - { sound: entity.magma_cube.hurt_small, name: "Маленький магмовый куб ранен" }
+  - { sound: entity.magma_cube.jump, name: "Магмовый куб прыгает" }
+  - { sound: entity.magma_cube.squish, name: "Магмовый куб хлюпает" }
+  - { sound: entity.magma_cube.squish_small, name: "Маленький магмовый куб хлюпает" }
+  - { sound: entity.minecart.inside, name: "Поездка в вагонетке" }
+  - { sound: entity.minecart.inside.underwater, name: "Поездка в вагонетке под водой" }
+  - { sound: entity.minecart.riding, name: "Вагонетка катится" }
+  - { sound: entity.mooshroom.convert, name: "Муушрум трансформируется" }
+  - { sound: entity.mooshroom.eat, name: "Муушрум ест" }
+  - { sound: entity.mooshroom.milk, name: "Муушрум подоен" }
+  - { sound: entity.mooshroom.shear, name: "Муушрума стригут" }
+  - { sound: entity.mooshroom.suspicious_milk, name: "Муушрум подоен загадочно" }
+  - { sound: entity.mule.ambient, name: "Мул ревёт" }
+  - { sound: entity.mule.angry, name: "Мул ржёт" }
+  - { sound: entity.mule.chest, name: "Сундук погружён на мула" }
+  - { sound: entity.mule.death, name: "Мул погибает" }
+  - { sound: entity.mule.eat, name: "Мул ест" }
+  - { sound: entity.mule.hurt, name: "Мул ранен" }
+  - { sound: entity.mule.jump, name: "Мул прыгает" }
+  - { sound: entity.nautilus.ambient, name: "Наутилус стрекочет" }
+  - { sound: entity.nautilus.ambient_land, name: "Наутилус стрекочет на суше" }
+  - { sound: entity.nautilus.dash, name: "Наутилус делает рывок" }
+  - { sound: entity.nautilus.dash_land, name: "Наутилус делает рывок на суше" }
+  - { sound: entity.nautilus.dash_ready, name: "Наутилус отдохнул" }
+  - { sound: entity.nautilus.dash_ready_land, name: "Наутилус отдохнул на суше" }
+  - { sound: entity.nautilus.death, name: "Наутилус погибает" }
+  - { sound: entity.nautilus.death_land, name: "Наутилус погибает на суше" }
+  - { sound: entity.nautilus.eat, name: "Наутилус ест" }
+  - { sound: entity.nautilus.hurt, name: "Наутилус ранен" }
+  - { sound: entity.nautilus.hurt_land, name: "Наутилус ранен на суше" }
+  - { sound: entity.nautilus.riding, name: "Наутилус выпускает пузыри" }
+  - { sound: entity.nautilus.swim, name: "Наутилус плывёт" }
+  - { sound: entity.ocelot.ambient, name: "Оцелот мяукает" }
+  - { sound: entity.ocelot.death, name: "Оцелот погибает" }
+  - { sound: entity.ocelot.hurt, name: "Оцелот ранен" }
+  - { sound: entity.painting.break, name: "Картина сломана" }
+  - { sound: entity.painting.place, name: "Картина размещена" }
+  - { sound: entity.panda.aggressive_ambient, name: "Панда пыхтит" }
+  - { sound: entity.panda.ambient, name: "Панда фыркает" }
+  - { sound: entity.panda.bite, name: "Панда кусает" }
+  - { sound: entity.panda.cant_breed, name: "Панда ноет" }
+  - { sound: entity.panda.death, name: "Панда погибает" }
+  - { sound: entity.panda.eat, name: "Панда ест" }
+  - { sound: entity.panda.hurt, name: "Панда ранена" }
+  - { sound: entity.panda.pre_sneeze, name: "Панда чешет нос" }
+  - { sound: entity.panda.sneeze, name: "Панда чихает" }
+  - { sound: entity.panda.step, name: "Панда шагает" }
+  - { sound: entity.panda.worried_ambient, name: "Панда скулит" }
+  - { sound: entity.parched.ambient, name: "Пустынник стучит костями" }
+  - { sound: entity.parched.death, name: "Пустынник погибает" }
+  - { sound: entity.parched.hurt, name: "Пустынник ранен" }
+  - { sound: entity.parched.step, name: "Пустынник шагает" }
+  - { sound: entity.parrot.ambient, name: "Попугай щебечет" }
+  - { sound: entity.parrot.death, name: "Попугай погибает" }
+  - { sound: entity.parrot.eat, name: "Попугай ест" }
+  - { sound: entity.parrot.fly, name: "Попугай порхает" }
+  - { sound: entity.parrot.hurt, name: "Попугай ранен" }
+  - { sound: entity.parrot.imitate.blaze, name: "Попугай подражает всполоху" }
+  - { sound: entity.parrot.imitate.bogged, name: "Попугай подражает болотнику" }
+  - { sound: entity.parrot.imitate.breeze, name: "Попугай подражает вихрю" }
+  - { sound: entity.parrot.imitate.camel_husk, name: "Попугай хрипит как верблюд-кадавр" }
+  - { sound: entity.parrot.imitate.creaking, name: "Попугай подражает скрипуну" }
+  - { sound: entity.parrot.imitate.creeper, name: "Попугай шипит как крипер" }
+  - { sound: entity.parrot.imitate.drowned, name: "Попугай булькает как утопленник" }
+  - { sound: entity.parrot.imitate.elder_guardian, name: "Попугай подражает древнему стражу" }
+  - { sound: entity.parrot.imitate.ender_dragon, name: "Попугай рычит как дракон" }
+  - { sound: entity.parrot.imitate.endermite, name: "Попугай шипит как эндермит" }
+  - { sound: entity.parrot.imitate.evoker, name: "Попугай бормочет как заклинатель" }
+  - { sound: entity.parrot.imitate.ghast, name: "Попугай плачет как гаст" }
+  - { sound: entity.parrot.imitate.guardian, name: "Попугай подражает стражу" }
+  - { sound: entity.parrot.imitate.hoglin, name: "Попугай ревёт как хоглин" }
+  - { sound: entity.parrot.imitate.husk, name: "Попугай стонет как кадавр" }
+  - { sound: entity.parrot.imitate.illusioner, name: "Попугай бормочет как иллюзор" }
+  - { sound: entity.parrot.imitate.magma_cube, name: "Попугай подражает магмовому кубу" }
+  - { sound: entity.parrot.imitate.parched, name: "Попугай подражает пустыннику" }
+  - { sound: entity.parrot.imitate.phantom, name: "Попугай визжит как фантом" }
+  - { sound: entity.parrot.imitate.piglin, name: "Попугай фыркает как пиглин" }
+  - { sound: entity.parrot.imitate.piglin_brute, name: "Попугай фыркает как брутальный пиглин" }
+  - { sound: entity.parrot.imitate.pillager, name: "Попугай бормочет как разбойник" }
+  - { sound: entity.parrot.imitate.ravager, name: "Попугай похрюкивает как разоритель" }
+  - { sound: entity.parrot.imitate.shulker, name: "Попугай подражает шалкеру" }
+  - { sound: entity.parrot.imitate.silverfish, name: "Попугай шипит как чешуйница" }
+  - { sound: entity.parrot.imitate.skeleton, name: "Попугай подражает скелету" }
+  - { sound: entity.parrot.imitate.slime, name: "Попугай подражает слизню" }
+  - { sound: entity.parrot.imitate.spider, name: "Попугай шипит как паук" }
+  - { sound: entity.parrot.imitate.stray, name: "Попугай подражает зимогору" }
+  - { sound: entity.parrot.imitate.vex, name: "Попугай подражает вредине" }
+  - { sound: entity.parrot.imitate.vindicator, name: "Попугай бормочет как поборник" }
+  - { sound: entity.parrot.imitate.warden, name: "Попугай стонет как хранитель" }
+  - { sound: entity.parrot.imitate.witch, name: "Попугай хихикает как ведьма" }
+  - { sound: entity.parrot.imitate.wither, name: "Попугай подражает визеру" }
+  - { sound: entity.parrot.imitate.wither_skeleton, name: "Попугай подражает визер-скелету" }
+  - { sound: entity.parrot.imitate.zoglin, name: "Попугай ревёт как зоглин" }
+  - { sound: entity.parrot.imitate.zombie, name: "Попугай стонет как зомби" }
+  - { sound: entity.parrot.imitate.zombie_horse, name: "Попугай стонет как лошадь-зомби" }
+  - { sound: entity.parrot.imitate.zombie_nautilus, name: "Попугай булькает как наутилус-зомби" }
+  - { sound: entity.parrot.imitate.zombie_villager, name: "Попугай стонет как крестьянин-зомби" }
+  - { sound: entity.parrot.step, name: "Попугай шагает" }
+  - { sound: entity.phantom.ambient, name: "Фантом визжит" }
+  - { sound: entity.phantom.bite, name: "Фантом кусает" }
+  - { sound: entity.phantom.death, name: "Фантом погибает" }
+  - { sound: entity.phantom.flap, name: "Взмах крыльев фантома" }
+  - { sound: entity.phantom.hurt, name: "Фантом ранен" }
+  - { sound: entity.phantom.swoop, name: "Фантом пикирует" }
+  - { sound: entity.pig.ambient, name: "Свинья хрюкает" }
+  - { sound: entity.pig.death, name: "Свинья погибает" }
+  - { sound: entity.pig.eat, name: "Свинья ест" }
+  - { sound: entity.pig.hurt, name: "Свинья ранена" }
+  - { sound: entity.pig.saddle, name: "Свинья осёдлана" }
+  - { sound: entity.pig.step, name: "Свинья шагает" }
+  - { sound: entity.pig_big.ambient, name: "Большая свинья хрюкает" }
+  - { sound: entity.pig_big.death, name: "Большая свинья погибает" }
+  - { sound: entity.pig_big.eat, name: "Большая свинья ест" }
+  - { sound: entity.pig_big.hurt, name: "Большая свинья ранена" }
+  - { sound: entity.pig_mini.ambient, name: "Мини-свинья хрюкает" }
+  - { sound: entity.pig_mini.death, name: "Мини-свинья погибает" }
+  - { sound: entity.pig_mini.eat, name: "Мини-свинья ест" }
+  - { sound: entity.pig_mini.hurt, name: "Мини-свинья ранена" }
+  - { sound: entity.piglin.admiring_item, name: "Пиглин любуется предметом" }
+  - { sound: entity.piglin.ambient, name: "Пиглин фыркает" }
+  - { sound: entity.piglin.angry, name: "Пиглин сердито фыркает" }
+  - { sound: entity.piglin.celebrate, name: "Пиглин празднует" }
+  - { sound: entity.piglin.converted_to_zombified, name: "Пиглин зомбифицирован" }
+  - { sound: entity.piglin.death, name: "Пиглин погибает" }
+  - { sound: entity.piglin.hurt, name: "Пиглин ранен" }
+  - { sound: entity.piglin.jealous, name: "Пиглин завистливо фыркает" }
+  - { sound: entity.piglin.retreat, name: "Пиглин отступает" }
+  - { sound: entity.piglin.step, name: "Пиглин шагает" }
+  - { sound: entity.piglin_brute.ambient, name: "Брутальный пиглин фыркает" }
+  - { sound: entity.piglin_brute.angry, name: "Брутальный пиглин сердито фыркает" }
+  - { sound: entity.piglin_brute.converted_to_zombified, name: "Брутальный пиглин зомбифицирован" }
+  - { sound: entity.piglin_brute.death, name: "Брутальный пиглин погибает" }
+  - { sound: entity.piglin_brute.hurt, name: "Брутальный пиглин ранен" }
+  - { sound: entity.piglin_brute.step, name: "Брутальный пиглин шагает" }
+  - { sound: entity.pillager.ambient, name: "Разбойник бормочет" }
+  - { sound: entity.pillager.celebrate, name: "Разбойник торжествует" }
+  - { sound: entity.pillager.death, name: "Разбойник погибает" }
+  - { sound: entity.pillager.hurt, name: "Разбойник ранен" }
+  - { sound: entity.player.attack.crit, name: "Критический удар" }
+  - { sound: entity.player.attack.knockback, name: "Отталкивающий удар" }
+  - { sound: entity.player.attack.nodamage, name: "Удар без урона" }
+  - { sound: entity.player.attack.strong, name: "Сильный удар" }
+  - { sound: entity.player.attack.sweep, name: "Разящий удар" }
+  - { sound: entity.player.attack.weak, name: "Слабый удар" }
+  - { sound: entity.player.big_fall, name: "Игрок сильно упал" }
+  - { sound: entity.player.breath, name: "Дыхание игрока" }
+  - { sound: entity.player.burp, name: "Отрыжка" }
+  - { sound: entity.player.death, name: "Игрок погибает" }
+  - { sound: entity.player.hurt, name: "Игрок ранен" }
+  - { sound: entity.player.hurt_drown, name: "Игрок тонет" }
+  - { sound: entity.player.hurt_freeze, name: "Игрок замерзает" }
+  - { sound: entity.player.hurt_on_fire, name: "Игрок горит" }
+  - { sound: entity.player.hurt_sweet_berry_bush, name: "Игрок укололся о куст сладких ягод" }
+  - { sound: entity.player.levelup, name: "Игрок достиг нового уровня" }
+  - { sound: entity.player.small_fall, name: "Игрок споткнулся" }
+  - { sound: entity.player.splash, name: "Игрок плещется" }
+  - { sound: entity.player.splash.high_speed, name: "Игрок с разгону плюхается в воду" }
+  - { sound: entity.player.swim, name: "Игрок плывёт" }
+  - { sound: entity.player.teleport, name: "Игрок телепортируется" }
+  - { sound: entity.polar_bear.ambient, name: "Белый медведь ревёт" }
+  - { sound: entity.polar_bear.ambient_baby, name: "Белый медвежонок ворчит" }
+  - { sound: entity.polar_bear.death, name: "Белый медведь погибает" }
+  - { sound: entity.polar_bear.hurt, name: "Белый медведь ранен" }
+  - { sound: entity.polar_bear.step, name: "Белый медведь шагает" }
+  - { sound: entity.polar_bear.warning, name: "Белый медведь рычит" }
+  - { sound: entity.puffer_fish.blow_out, name: "Иглобрюх сдувается" }
+  - { sound: entity.puffer_fish.blow_up, name: "Иглобрюх надувается" }
+  - { sound: entity.puffer_fish.death, name: "Иглобрюх погибает" }
+  - { sound: entity.puffer_fish.flop, name: "Иглобрюх плещется" }
+  - { sound: entity.puffer_fish.hurt, name: "Иглобрюх ранен" }
+  - { sound: entity.puffer_fish.sting, name: "Иглобрюх жалит" }
+  - { sound: entity.rabbit.ambient, name: "Кролик пищит" }
+  - { sound: entity.rabbit.attack, name: "Кролик атакует" }
+  - { sound: entity.rabbit.death, name: "Кролик погибает" }
+  - { sound: entity.rabbit.hurt, name: "Кролик ранен" }
+  - { sound: entity.rabbit.jump, name: "Кролик прыгает" }
+  - { sound: entity.ravager.ambient, name: "Разоритель похрюкивает" }
+  - { sound: entity.ravager.attack, name: "Разоритель кусает" }
+  - { sound: entity.ravager.celebrate, name: "Разоритель торжествует" }
+  - { sound: entity.ravager.death, name: "Разоритель погибает" }
+  - { sound: entity.ravager.hurt, name: "Разоритель ранен" }
+  - { sound: entity.ravager.roar, name: "Разоритель ревёт" }
+  - { sound: entity.ravager.step, name: "Разоритель шагает" }
+  - { sound: entity.ravager.stunned, name: "Разоритель оглушён" }
+  - { sound: entity.salmon.ambient, name: "Лосось плавает" }
+  - { sound: entity.salmon.death, name: "Лосось погибает" }
+  - { sound: entity.salmon.flop, name: "Лосось плещется" }
+  - { sound: entity.salmon.hurt, name: "Лосось ранен" }
+  - { sound: entity.sheep.ambient, name: "Овца блеет" }
+  - { sound: entity.sheep.death, name: "Овца погибает" }
+  - { sound: entity.sheep.hurt, name: "Овца ранена" }
+  - { sound: entity.sheep.shear, name: "Овцу стригут" }
+  - { sound: entity.sheep.step, name: "Овца шагает" }
+  - { sound: entity.shulker.ambient, name: "Шалкер прячется" }
+  - { sound: entity.shulker.close, name: "Шалкер закрывается" }
+  - { sound: entity.shulker.death, name: "Шалкер погибает" }
+  - { sound: entity.shulker.hurt, name: "Шалкер ранен" }
+  - { sound: entity.shulker.hurt_closed, name: "Закрытый шалкер ранен" }
+  - { sound: entity.shulker.open, name: "Шалкер открывается" }
+  - { sound: entity.shulker.shoot, name: "Шалкер выстрелил" }
+  - { sound: entity.shulker.teleport, name: "Шалкер телепортируется" }
+  - { sound: entity.shulker_bullet.hit, name: "Снаряд шалкера разрывается" }
+  - { sound: entity.shulker_bullet.hurt, name: "Снаряд шалкера разбит" }
+  - { sound: entity.silverfish.ambient, name: "Чешуйница шипит" }
+  - { sound: entity.silverfish.death, name: "Чешуйница погибает" }
+  - { sound: entity.silverfish.hurt, name: "Чешуйница ранена" }
+  - { sound: entity.silverfish.step, name: "Чешуйница шагает" }
+  - { sound: entity.skeleton.ambient, name: "Скелет стучит костями" }
+  - { sound: entity.skeleton.converted_to_stray, name: "Скелет превратился в зимогора" }
+  - { sound: entity.skeleton.death, name: "Скелет погибает" }
+  - { sound: entity.skeleton.hurt, name: "Скелет ранен" }
+  - { sound: entity.skeleton.shoot, name: "Скелет выстрелил" }
+  - { sound: entity.skeleton.step, name: "Скелет шагает" }
+  - { sound: entity.skeleton_horse.ambient, name: "Лошадь-скелет ревёт" }
+  - { sound: entity.skeleton_horse.ambient_water, name: "Лошадь-скелет ревёт под водой" }
+  - { sound: entity.skeleton_horse.death, name: "Лошадь-скелет погибает" }
+  - { sound: entity.skeleton_horse.gallop_water, name: "Лошадь-скелет скачет под водой" }
+  - { sound: entity.skeleton_horse.hurt, name: "Лошадь-скелет ранена" }
+  - { sound: entity.skeleton_horse.jump_water, name: "Лошадь-скелет прыгает" }
+  - { sound: entity.skeleton_horse.step_water, name: "Лошадь-скелет шагает под водой" }
+  - { sound: entity.skeleton_horse.swim, name: "Лошадь-скелет плывёт" }
+  - { sound: entity.slime.attack, name: "Слизень атакует" }
+  - { sound: entity.slime.death, name: "Слизень погибает" }
+  - { sound: entity.slime.death_small, name: "Маленький слизень погибает" }
+  - { sound: entity.slime.hurt, name: "Слизень ранен" }
+  - { sound: entity.slime.hurt_small, name: "Маленький слизень ранен" }
+  - { sound: entity.slime.jump, name: "Слизень прыгает" }
+  - { sound: entity.slime.jump_small, name: "Маленький слизень прыгает" }
+  - { sound: entity.slime.squish, name: "Слизень хлюпает" }
+  - { sound: entity.slime.squish_small, name: "Маленький слизень хлюпает" }
+  - { sound: entity.small_sulfur_cube.death, name: "Серный кубик погибает" }
+  - { sound: entity.small_sulfur_cube.eat, name: "Серный кубик набирает массу" }
+  - { sound: entity.small_sulfur_cube.hurt, name: "Серный кубик ранен" }
+  - { sound: entity.small_sulfur_cube.jump, name: "Серный кубик прыгает" }
+  - { sound: entity.small_sulfur_cube.squish, name: "Малый серный куб хлюпает" }
+  - { sound: entity.sniffer.death, name: "Нюхач погибает" }
+  - { sound: entity.sniffer.digging, name: "Нюхач роет" }
+  - { sound: entity.sniffer.digging_stop, name: "Нюхач встаёт" }
+  - { sound: entity.sniffer.drop_seed, name: "Нюхач роняет семена" }
+  - { sound: entity.sniffer.eat, name: "Нюхач ест" }
+  - { sound: entity.sniffer.happy, name: "Нюхач радуется" }
+  - { sound: entity.sniffer.hurt, name: "Нюхач ранен" }
+  - { sound: entity.sniffer.idle, name: "Нюхач мычит" }
+  - { sound: entity.sniffer.scenting, name: "Нюхач что-то учуял" }
+  - { sound: entity.sniffer.searching, name: "Нюхач ищет" }
+  - { sound: entity.sniffer.sniffing, name: "Нюхач принюхивается" }
+  - { sound: entity.sniffer.step, name: "Нюхач шагает" }
+  - { sound: entity.snow_golem.ambient, name: "Снежный голем" }
+  - { sound: entity.snow_golem.death, name: "Снежный голем погибает" }
+  - { sound: entity.snow_golem.hurt, name: "Снежный голем ранен" }
+  - { sound: entity.snow_golem.shear, name: "Со снежного голема срезают тыкву" }
+  - { sound: entity.snow_golem.shoot, name: "Снежный голем бросает снежок" }
+  - { sound: entity.snowball.throw, name: "Снежок летит" }
+  - { sound: entity.spider.ambient, name: "Паук шипит" }
+  - { sound: entity.spider.death, name: "Паук погибает" }
+  - { sound: entity.spider.hurt, name: "Паук ранен" }
+  - { sound: entity.spider.step, name: "Паук шагает" }
+  - { sound: entity.splash_potion.break, name: "Взрывное зелье разбивается" }
+  - { sound: entity.splash_potion.throw, name: "Взрывное зелье брошено" }
+  - { sound: entity.squid.ambient, name: "Спрут плывёт" }
+  - { sound: entity.squid.death, name: "Спрут погибает" }
+  - { sound: entity.squid.hurt, name: "Спрут ранен" }
+  - { sound: entity.squid.squirt, name: "Спрут выпустил чернила" }
+  - { sound: entity.stray.ambient, name: "Зимогор стучит костями" }
+  - { sound: entity.stray.death, name: "Зимогор погибает" }
+  - { sound: entity.stray.hurt, name: "Зимогор ранен" }
+  - { sound: entity.stray.step, name: "Зимогор шагает" }
+  - { sound: entity.strider.ambient, name: "Лавомерка щебечет" }
+  - { sound: entity.strider.death, name: "Лавомерка погибает" }
+  - { sound: entity.strider.eat, name: "Лавомерка ест" }
+  - { sound: entity.strider.happy, name: "Лавомерка поёт" }
+  - { sound: entity.strider.hurt, name: "Лавомерка ранена" }
+  - { sound: entity.strider.retreat, name: "Лавомерка отступает" }
+  - { sound: entity.strider.saddle, name: "Седло на лавомерке" }
+  - { sound: entity.strider.step, name: "Лавомерка шагает" }
+  - { sound: entity.strider.step_lava, name: "Лавомерка шагает по лаве" }
+  - { sound: entity.sulfur_cube.absorb, name: "Серный куб заполнен" }
+  - { sound: entity.sulfur_cube.bounce, name: "Серный куб отскакивает" }
+  - { sound: entity.sulfur_cube.bouncy.hit, name: "Прыгучий серный куб ударен" }
+  - { sound: entity.sulfur_cube.bouncy.push, name: "Прыгучий серный куб толкнут" }
+  - { sound: entity.sulfur_cube.death, name: "Серный куб погибает" }
+  - { sound: entity.sulfur_cube.eject, name: "Блок извлечён" }
+  - { sound: entity.sulfur_cube.explosive.hit, name: "Взрывной серный куб ударен" }
+  - { sound: entity.sulfur_cube.explosive.push, name: "Взрывной серный куб толкнут" }
+  - { sound: entity.sulfur_cube.fast_flat.hit, name: "Быстрый плоский серный куб ударен" }
+  - { sound: entity.sulfur_cube.fast_flat.push, name: "Быстрый плоский серный куб толкнут" }
+  - { sound: entity.sulfur_cube.fast_sliding.hit, name: "Быстрый скользящий серный куб ударен" }
+  - { sound: entity.sulfur_cube.fast_sliding.push, name: "Быстрый скользящий серный куб толкнут" }
+  - { sound: entity.sulfur_cube.high_resistance.hit, name: "Прочный серный куб ударен" }
+  - { sound: entity.sulfur_cube.high_resistance.push, name: "Прочный серный куб толкнут" }
+  - { sound: entity.sulfur_cube.hot.hit, name: "Горячий серный куб ударен" }
+  - { sound: entity.sulfur_cube.hot.push, name: "Горячий серный куб толкнут" }
+  - { sound: entity.sulfur_cube.hurt, name: "Серный куб ранен" }
+  - { sound: entity.sulfur_cube.jump, name: "Серный куб прыгает" }
+  - { sound: entity.sulfur_cube.light.hit, name: "Лёгкий серный куб ударен" }
+  - { sound: entity.sulfur_cube.light.push, name: "Лёгкий серный куб толкнут" }
+  - { sound: entity.sulfur_cube.regular.hit, name: "Обычный серный куб ударен" }
+  - { sound: entity.sulfur_cube.regular.push, name: "Обычный серный куб толкнут" }
+  - { sound: entity.sulfur_cube.slow_bouncy.hit, name: "Медленный прыгучий серный куб ударен" }
+  - { sound: entity.sulfur_cube.slow_bouncy.push, name: "Медленный прыгучий серный куб толкнут" }
+  - { sound: entity.sulfur_cube.slow_flat.hit, name: "Медленный плоский серный куб ударен" }
+  - { sound: entity.sulfur_cube.slow_flat.push, name: "Медленный плоский серный куб толкнут" }
+  - { sound: entity.sulfur_cube.slow_sliding.hit, name: "Медленный скользящий серный куб ударен" }
+  - { sound: entity.sulfur_cube.slow_sliding.push, name: "Медленный скользящий серный куб толкнут" }
+  - { sound: entity.sulfur_cube.squish, name: "Серный куб хлюпает" }
+  - { sound: entity.sulfur_cube.sticky.hit, name: "Липкий серный куб ударен" }
+  - { sound: entity.sulfur_cube.sticky.push, name: "Липкий серный куб толкнут" }
+  - { sound: entity.tadpole.death, name: "Головастик погибает" }
+  - { sound: entity.tadpole.flop, name: "Головастик плещется" }
+  - { sound: entity.tadpole.grow_up, name: "Головастик вырос" }
+  - { sound: entity.tadpole.hurt, name: "Головастик ранен" }
+  - { sound: entity.tnt.primed, name: "Шипение фитиля динамита" }
+  - { sound: entity.tropical_fish.ambient, name: "Тропическая рыба плавает" }
+  - { sound: entity.tropical_fish.death, name: "Тропическая рыба погибает" }
+  - { sound: entity.tropical_fish.flop, name: "Тропическая рыба плещется" }
+  - { sound: entity.tropical_fish.hurt, name: "Тропическая рыба ранена" }
+  - { sound: entity.turtle.ambient_land, name: "Черепаха шипит" }
+  - { sound: entity.turtle.death, name: "Черепаха погибает" }
+  - { sound: entity.turtle.death_baby, name: "Черепашонок погибает" }
+  - { sound: entity.turtle.egg_break, name: "Черепашье яйцо разбивается" }
+  - { sound: entity.turtle.egg_crack, name: "Черепашье яйцо треснуло" }
+  - { sound: entity.turtle.egg_hatch, name: "Черепашонок вылупился" }
+  - { sound: entity.turtle.hurt, name: "Черепаха ранена" }
+  - { sound: entity.turtle.hurt_baby, name: "Черепашонок ранен" }
+  - { sound: entity.turtle.lay_egg, name: "Черепаха откладывает яйцо" }
+  - { sound: entity.turtle.shamble, name: "Черепаха ковыляет" }
+  - { sound: entity.turtle.shamble_baby, name: "Черепашонок ковыляет" }
+  - { sound: entity.turtle.swim, name: "Черепаха плывёт" }
+  - { sound: entity.vex.ambient, name: "Вредина вредничает" }
+  - { sound: entity.vex.charge, name: "Вредина вопит" }
+  - { sound: entity.vex.death, name: "Вредина погибает" }
+  - { sound: entity.vex.hurt, name: "Вредина ранен" }
+  - { sound: entity.villager.ambient, name: "Крестьянин бормочет" }
+  - { sound: entity.villager.celebrate, name: "Крестьянин торжествует" }
+  - { sound: entity.villager.death, name: "Крестьянин погибает" }
+  - { sound: entity.villager.hurt, name: "Крестьянин ранен" }
+  - { sound: entity.villager.no, name: "Крестьянин недоволен" }
+  - { sound: entity.villager.trade, name: "Крестьянин торгует" }
+  - { sound: entity.villager.work_armorer, name: "Бронник работает" }
+  - { sound: entity.villager.work_butcher, name: "Мясник работает" }
+  - { sound: entity.villager.work_cartographer, name: "Картограф работает" }
+  - { sound: entity.villager.work_cleric, name: "Священник работает" }
+  - { sound: entity.villager.work_farmer, name: "Фермер работает" }
+  - { sound: entity.villager.work_fisherman, name: "Рыбак работает" }
+  - { sound: entity.villager.work_fletcher, name: "Лучник работает" }
+  - { sound: entity.villager.work_leatherworker, name: "Кожевник работает" }
+  - { sound: entity.villager.work_librarian, name: "Библиотекарь работает" }
+  - { sound: entity.villager.work_mason, name: "Каменщик работает" }
+  - { sound: entity.villager.work_shepherd, name: "Пастух работает" }
+  - { sound: entity.villager.work_toolsmith, name: "Инструментальщик работает" }
+  - { sound: entity.villager.work_weaponsmith, name: "Оружейник работает" }
+  - { sound: entity.villager.yes, name: "Крестьянин доволен" }
+  - { sound: entity.vindicator.ambient, name: "Поборник бормочет" }
+  - { sound: entity.vindicator.celebrate, name: "Поборник торжествует" }
+  - { sound: entity.vindicator.death, name: "Поборник погибает" }
+  - { sound: entity.vindicator.hurt, name: "Поборник ранен" }
+  - { sound: entity.wandering_trader.ambient, name: "Странствующий торговец бормочет" }
+  - { sound: entity.wandering_trader.death, name: "Странствующий торговец погибает" }
+  - { sound: entity.wandering_trader.disappeared, name: "Странствующий торговец исчез" }
+  - { sound: entity.wandering_trader.drink_milk, name: "Странствующий торговец пьёт молоко" }
+  - { sound: entity.wandering_trader.drink_potion, name: "Странствующий торговец пьёт зелье" }
+  - { sound: entity.wandering_trader.hurt, name: "Странствующий торговец ранен" }
+  - { sound: entity.wandering_trader.no, name: "Странствующий торговец недоволен" }
+  - { sound: entity.wandering_trader.reappeared, name: "Странствующий торговец появляется" }
+  - { sound: entity.wandering_trader.trade, name: "Странствующий торговец торгует" }
+  - { sound: entity.wandering_trader.yes, name: "Странствующий торговец доволен" }
+  - { sound: entity.warden.agitated, name: "Хранитель сердито стонет" }
+  - { sound: entity.warden.ambient, name: "Хранитель стонет" }
+  - { sound: entity.warden.angry, name: "Хранитель в ярости" }
+  - { sound: entity.warden.attack_impact, name: "Хранитель наносит удар" }
+  - { sound: entity.warden.death, name: "Хранитель погибает" }
+  - { sound: entity.warden.dig, name: "Хранитель закапывается" }
+  - { sound: entity.warden.emerge, name: "Хранитель появляется" }
+  - { sound: entity.warden.heartbeat, name: "Сердце хранителя бьётся" }
+  - { sound: entity.warden.hurt, name: "Хранитель ранен" }
+  - { sound: entity.warden.listening, name: "Хранитель прислушивается" }
+  - { sound: entity.warden.listening_angry, name: "Хранитель сердито прислушивается" }
+  - { sound: entity.warden.nearby_close, name: "Хранитель приближается" }
+  - { sound: entity.warden.nearby_closer, name: "Хранитель подходит ближе" }
+  - { sound: entity.warden.nearby_closest, name: "Хранитель совсем рядом" }
+  - { sound: entity.warden.roar, name: "Хранитель рычит" }
+  - { sound: entity.warden.sniff, name: "Хранитель принюхивается" }
+  - { sound: entity.warden.sonic_boom, name: "Хранитель наносит звуковой удар" }
+  - { sound: entity.warden.sonic_charge, name: "Хранитель копит заряд" }
+  - { sound: entity.warden.step, name: "Хранитель шагает" }
+  - { sound: entity.warden.tendril_clicks, name: "Усики хранителя щёлкают" }
+  - { sound: entity.wind_charge.throw, name: "Заряд ветра летит" }
+  - { sound: entity.wind_charge.wind_burst, name: "Заряд ветра взрывается" }
+  - { sound: entity.witch.ambient, name: "Ведьма хихикает" }
+  - { sound: entity.witch.celebrate, name: "Ведьма торжествует" }
+  - { sound: entity.witch.death, name: "Ведьма погибает" }
+  - { sound: entity.witch.drink, name: "Ведьма пьёт зелье" }
+  - { sound: entity.witch.hurt, name: "Ведьма ранена" }
+  - { sound: entity.witch.throw, name: "Ведьма бросает зелье" }
+  - { sound: entity.wither.ambient, name: "Визер злится" }
+  - { sound: entity.wither.break_block, name: "Визер ломает блоки" }
+  - { sound: entity.wither.death, name: "Визер погибает" }
+  - { sound: entity.wither.hurt, name: "Визер ранен" }
+  - { sound: entity.wither.shoot, name: "Визер атакует" }
+  - { sound: entity.wither.spawn, name: "Визер выпущен" }
+  - { sound: entity.wither_skeleton.ambient, name: "Визер-скелет стучит костями" }
+  - { sound: entity.wither_skeleton.death, name: "Визер-скелет погибает" }
+  - { sound: entity.wither_skeleton.hurt, name: "Визер-скелет ранен" }
+  - { sound: entity.wither_skeleton.step, name: "Визер-скелет шагает" }
+  - { sound: entity.wolf.ambient, name: "Волк лает" }
+  - { sound: entity.wolf.death, name: "Волк погибает" }
+  - { sound: entity.wolf.growl, name: "Волк рычит" }
+  - { sound: entity.wolf.hurt, name: "Волк ранен" }
+  - { sound: entity.wolf.pant, name: "Волк фыркает" }
+  - { sound: entity.wolf.shake, name: "Волк отряхивается" }
+  - { sound: entity.wolf.step, name: "Волк шагает" }
+  - { sound: entity.wolf.whine, name: "Волк скулит" }
+  - { sound: entity.wolf_angry.ambient, name: "Злой волк лает" }
+  - { sound: entity.wolf_angry.death, name: "Злой волк погибает" }
+  - { sound: entity.wolf_angry.growl, name: "Злой волк рычит" }
+  - { sound: entity.wolf_angry.hurt, name: "Злой волк ранен" }
+  - { sound: entity.wolf_angry.pant, name: "Злой волк фыркает" }
+  - { sound: entity.wolf_angry.whine, name: "Злой волк скулит" }
+  - { sound: entity.wolf_big.ambient, name: "Большой волк лает" }
+  - { sound: entity.wolf_big.death, name: "Большой волк погибает" }
+  - { sound: entity.wolf_big.growl, name: "Большой волк рычит" }
+  - { sound: entity.wolf_big.hurt, name: "Большой волк ранен" }
+  - { sound: entity.wolf_big.pant, name: "Большой волк фыркает" }
+  - { sound: entity.wolf_big.whine, name: "Большой волк скулит" }
+  - { sound: entity.wolf_cute.ambient, name: "Милый волк лает" }
+  - { sound: entity.wolf_cute.death, name: "Милый волк погибает" }
+  - { sound: entity.wolf_cute.growl, name: "Милый волк рычит" }
+  - { sound: entity.wolf_cute.hurt, name: "Милый волк ранен" }
+  - { sound: entity.wolf_cute.pant, name: "Милый волк фыркает" }
+  - { sound: entity.wolf_cute.whine, name: "Милый волк скулит" }
+  - { sound: entity.wolf_grumpy.ambient, name: "Ворчливый волк лает" }
+  - { sound: entity.wolf_grumpy.death, name: "Ворчливый волк погибает" }
+  - { sound: entity.wolf_grumpy.growl, name: "Ворчливый волк рычит" }
+  - { sound: entity.wolf_grumpy.hurt, name: "Ворчливый волк ранен" }
+  - { sound: entity.wolf_grumpy.pant, name: "Ворчливый волк фыркает" }
+  - { sound: entity.wolf_grumpy.whine, name: "Ворчливый волк скулит" }
+  - { sound: entity.wolf_puglin.ambient, name: "Волк-мопс лает" }
+  - { sound: entity.wolf_puglin.death, name: "Волк-мопс погибает" }
+  - { sound: entity.wolf_puglin.growl, name: "Волк-мопс рычит" }
+  - { sound: entity.wolf_puglin.hurt, name: "Волк-мопс ранен" }
+  - { sound: entity.wolf_puglin.pant, name: "Волк-мопс фыркает" }
+  - { sound: entity.wolf_puglin.whine, name: "Волк-мопс скулит" }
+  - { sound: entity.wolf_sad.ambient, name: "Грустный волк лает" }
+  - { sound: entity.wolf_sad.death, name: "Грустный волк погибает" }
+  - { sound: entity.wolf_sad.growl, name: "Грустный волк рычит" }
+  - { sound: entity.wolf_sad.hurt, name: "Грустный волк ранен" }
+  - { sound: entity.wolf_sad.pant, name: "Грустный волк фыркает" }
+  - { sound: entity.wolf_sad.whine, name: "Грустный волк скулит" }
+  - { sound: entity.zoglin.ambient, name: "Зоглин ревёт" }
+  - { sound: entity.zoglin.angry, name: "Зоглин сердито ревёт" }
+  - { sound: entity.zoglin.attack, name: "Зоглин атакует" }
+  - { sound: entity.zoglin.death, name: "Зоглин погибает" }
+  - { sound: entity.zoglin.hurt, name: "Зоглин ранен" }
+  - { sound: entity.zoglin.step, name: "Зоглин шагает" }
+  - { sound: entity.zombie.ambient, name: "Зомби стонет" }
+  - { sound: entity.zombie.attack_iron_door, name: "Зомби ломится в железную дверь" }
+  - { sound: entity.zombie.attack_wooden_door, name: "Дверь трясётся" }
+  - { sound: entity.zombie.break_wooden_door, name: "Дверь выломана" }
+  - { sound: entity.zombie.converted_to_drowned, name: "Зомби превратился в утопленника" }
+  - { sound: entity.zombie.death, name: "Зомби погибает" }
+  - { sound: entity.zombie.destroy_egg, name: "Черепашье яйцо растоптано" }
+  - { sound: entity.zombie.hurt, name: "Зомби ранен" }
+  - { sound: entity.zombie.infect, name: "Зомби заражает" }
+  - { sound: entity.zombie.step, name: "Зомби шагает" }
+  - { sound: entity.zombie_horse.ambient, name: "Лошадь-зомби ревёт" }
+  - { sound: entity.zombie_horse.angry, name: "Лошадь-зомби ржёт" }
+  - { sound: entity.zombie_horse.death, name: "Лошадь-зомби погибает" }
+  - { sound: entity.zombie_horse.eat, name: "Лошадь-зомби ест" }
+  - { sound: entity.zombie_horse.hurt, name: "Лошадь-зомби ранена" }
+  - { sound: entity.zombie_nautilus.ambient, name: "Наутилус-зомби булькает" }
+  - { sound: entity.zombie_nautilus.ambient_land, name: "Наутилус-зомби булькает на суше" }
+  - { sound: entity.zombie_nautilus.dash, name: "Наутилус-зомби делает рывок" }
+  - { sound: entity.zombie_nautilus.dash_land, name: "Наутилус-зомби делает рывок на суше" }
+  - { sound: entity.zombie_nautilus.dash_ready, name: "Наутилус-зомби отдохнул" }
+  - { sound: entity.zombie_nautilus.dash_ready_land, name: "Наутилус-зомби отдохнул на суше" }
+  - { sound: entity.zombie_nautilus.death, name: "Наутилус-зомби погибает" }
+  - { sound: entity.zombie_nautilus.death_land, name: "Наутилус-зомби погибает на суше" }
+  - { sound: entity.zombie_nautilus.eat, name: "Наутилус-зомби ест" }
+  - { sound: entity.zombie_nautilus.hurt, name: "Наутилус-зомби ранен" }
+  - { sound: entity.zombie_nautilus.hurt_land, name: "Наутилус-зомби ранен на суше" }
+  - { sound: entity.zombie_nautilus.swim, name: "Наутилус-зомби плывёт" }
+  - { sound: entity.zombie_villager.ambient, name: "Крестьянин-зомби стонет" }
+  - { sound: entity.zombie_villager.converted, name: "Крестьянин-зомби кричит" }
+  - { sound: entity.zombie_villager.cure, name: "Крестьянин-зомби сопит" }
+  - { sound: entity.zombie_villager.death, name: "Крестьянин-зомби погибает" }
+  - { sound: entity.zombie_villager.hurt, name: "Крестьянин-зомби ранен" }
+  - { sound: entity.zombie_villager.step, name: "Крестьянин-зомби шагает" }
+  - { sound: entity.zombified_piglin.ambient, name: "Зомбифицированный пиглин хрюкает" }
+  - { sound: entity.zombified_piglin.angry, name: "Зомбифицированный пиглин сердито хрюкает" }
+  - { sound: entity.zombified_piglin.death, name: "Зомбифицированный пиглин погибает" }
+  - { sound: entity.zombified_piglin.hurt, name: "Зомбифицированный пиглин ранен" }
+  - { sound: event.mob_effect.bad_omen, name: "Знамение сбылось" }
+  - { sound: event.mob_effect.raid_omen, name: "Рейд приближается" }
+  - { sound: event.mob_effect.trial_omen, name: "Зловещее испытание приближается" }
+  - { sound: event.raid.horn, name: "Рёв зловещего рога" }
+  - { sound: item.armor.equip_chain, name: "Звяканье кольчуги" }
+  - { sound: item.armor.equip_copper, name: "Треньканье медной брони" }
+  - { sound: item.armor.equip_diamond, name: "Лязг алмазной брони" }
+  - { sound: item.armor.equip_elytra, name: "Шуршание элитр" }
+  - { sound: item.armor.equip_generic, name: "Снаряжение надето" }
+  - { sound: item.armor.equip_gold, name: "Звон золотой брони" }
+  - { sound: item.armor.equip_iron, name: "Бряцанье железной брони" }
+  - { sound: item.armor.equip_leather, name: "Шуршание кожаной брони" }
+  - { sound: item.armor.equip_nautilus, name: "Броня наутилуса надета" }
+  - { sound: item.armor.equip_netherite, name: "Лязг незеритовой брони" }
+  - { sound: item.armor.equip_turtle, name: "Черепаший панцирь стучит" }
+  - { sound: item.armor.equip_wolf, name: "Волчья броня надета" }
+  - { sound: item.armor.unequip_nautilus, name: "Броня наутилуса снята" }
+  - { sound: item.armor.unequip_wolf, name: "Волчья броня снята" }
+  - { sound: item.axe.scrape, name: "Скрежет топора" }
+  - { sound: item.axe.strip, name: "Обтёсывание топором" }
+  - { sound: item.axe.wax_off, name: "Воск счищен" }
+  - { sound: item.bone_meal.use, name: "Шуршание костной муки" }
+  - { sound: item.book.page_turn, name: "Страница шуршит" }
+  - { sound: item.book.put, name: "Хлопок книги" }
+  - { sound: item.bottle.empty, name: "Бутылочка опустошена" }
+  - { sound: item.bottle.fill, name: "Бутылочка наполнена" }
+  - { sound: item.bottle.fill_dragonbreath, name: "Бутылочка наполнена драконьим дыханием" }
+  - { sound: item.brush.brushing.generic, name: "Очистка" }
+  - { sound: item.brush.brushing.gravel, name: "Очистка гравия" }
+  - { sound: item.brush.brushing.gravel.complete, name: "Гравий очищен" }
+  - { sound: item.brush.brushing.sand, name: "Очистка песка" }
+  - { sound: item.brush.brushing.sand.complete, name: "Песок очищен" }
+  - { sound: item.bucket.empty, name: "Вода вылита из ведра" }
+  - { sound: item.bucket.empty_axolotl, name: "Аксолотль выпущен из ведра" }
+  - { sound: item.bucket.empty_fish, name: "Рыба выпущена из ведра" }
+  - { sound: item.bucket.empty_lava, name: "Лава вылита из ведра" }
+  - { sound: item.bucket.empty_powder_snow, name: "Рыхлый снег высыпан из ведра" }
+  - { sound: item.bucket.empty_sulfur_cube, name: "Серный куб выпущен из ведра" }
+  - { sound: item.bucket.empty_tadpole, name: "Головастик выпущен из ведра" }
+  - { sound: item.bucket.fill, name: "Ведро наполнено водой" }
+  - { sound: item.bucket.fill_axolotl, name: "Аксолотль пойман" }
+  - { sound: item.bucket.fill_fish, name: "Рыба поймана" }
+  - { sound: item.bucket.fill_lava, name: "Ведро наполнено лавой" }
+  - { sound: item.bucket.fill_powder_snow, name: "Ведро наполнено рыхлым снегом" }
+  - { sound: item.bucket.fill_sulfur_cube, name: "Серный куб пойман" }
+  - { sound: item.bucket.fill_tadpole, name: "Головастик пойман" }
+  - { sound: item.bundle.drop_contents, name: "Мешок опустошён" }
+  - { sound: item.bundle.insert, name: "Предмет добавлен" }
+  - { sound: item.bundle.insert_fail, name: "Мешок отвергает предмет" }
+  - { sound: item.bundle.remove_one, name: "Предмет извлечён" }
+  - { sound: item.chorus_fruit.teleport, name: "Плод хоруса телепортирует" }
+  - { sound: item.crop.plant, name: "Посевы размещены" }
+  - { sound: item.crossbow.hit, name: "Попадание стрелой из арбалета" }
+  - { sound: item.crossbow.loading_end, name: "Арбалет заряжен" }
+  - { sound: item.crossbow.loading_middle, name: "Арбалет в процессе зарядки" }
+  - { sound: item.crossbow.loading_start, name: "Арбалет начинает заряжаться" }
+  - { sound: item.crossbow.quick_charge_1, name: "Арбалет заряжается с быстрой перезарядкой I" }
+  - { sound: item.crossbow.quick_charge_2, name: "Арбалет заряжается с быстрой перезарядкой II" }
+  - { sound: item.crossbow.quick_charge_3, name: "Арбалет заряжается с быстрой перезарядкой III" }
+  - { sound: item.crossbow.shoot, name: "Выстрел из арбалета" }
+  - { sound: item.dye.use, name: "Краситель нанесён" }
+  - { sound: item.elytra.flying, name: "Свист ветра в полёте на элитрах" }
+  - { sound: item.firecharge.use, name: "Свист файербола" }
+  - { sound: item.flintandsteel.use, name: "Щелчок огнивом" }
+  - { sound: item.glow_ink_sac.use, name: "Светящиеся чернила нанесены" }
+  - { sound: item.goat_horn.sound.0, name: "Козий рог трубит «Размышление»" }
+  - { sound: item.goat_horn.sound.1, name: "Козий рог трубит «Воспевание»" }
+  - { sound: item.goat_horn.sound.2, name: "Козий рог трубит «Стремление»" }
+  - { sound: item.goat_horn.sound.3, name: "Козий рог трубит «Чувство»" }
+  - { sound: item.goat_horn.sound.4, name: "Козий рог трубит «Восторг»" }
+  - { sound: item.goat_horn.sound.5, name: "Козий рог трубит «Зов»" }
+  - { sound: item.goat_horn.sound.6, name: "Козий рог трубит «Тоска»" }
+  - { sound: item.goat_horn.sound.7, name: "Козий рог трубит «Мечта»" }
+  - { sound: item.golden_dandelion.unuse, name: "Золотой одуванчик возобновляет взросление" }
+  - { sound: item.golden_dandelion.use, name: "Золотой одуванчик останавливает взросление" }
+  - { sound: item.hoe.till, name: "Рыхление мотыгой" }
+  - { sound: item.honey_bottle.drink, name: "Глоток" }
+  - { sound: item.honeycomb.wax_on, name: "Воск нанесён" }
+  - { sound: item.horse_armor.unequip, name: "Конская броня снята" }
+  - { sound: item.ink_sac.use, name: "Чернила нанесены" }
+  - { sound: item.lead.break, name: "Поводок порвался" }
+  - { sound: item.lead.tied, name: "Поводок привязан" }
+  - { sound: item.lead.untied, name: "Поводок развязан" }
+  - { sound: item.llama_carpet.unequip, name: "Ковёр снят" }
+  - { sound: item.lodestone_compass.lock, name: "Намагниченный компас нацелен на магнетит" }
+  - { sound: item.mace.smash_air, name: "Булава сокрушает" }
+  - { sound: item.mace.smash_ground, name: "Булава бьёт о землю" }
+  - { sound: item.mace.smash_ground_heavy, name: "Булава мощно бьёт о землю" }
+  - { sound: item.nautilus_saddle_equip, name: "Наутилус осёдлан" }
+  - { sound: item.nautilus_saddle_underwater_equip, name: "Наутилус осёдлан под водой" }
+  - { sound: item.nether_wart.plant, name: "Незерский нарост размещён" }
+  - { sound: item.ominous_bottle.dispose, name: "Зловещая бутылочка разбивается" }
+  - { sound: item.saddle.unequip, name: "Седло снято" }
+  - { sound: item.shears.snip, name: "Ножницы щёлкают" }
+  - { sound: item.shield.block, name: "Удар по щиту" }
+  - { sound: item.shield.break, name: "Щит сломан" }
+  - { sound: item.shovel.flatten, name: "Рытьё лопатой" }
+  - { sound: item.spear.attack, name: "Копьё колет" }
+  - { sound: item.spear.hit, name: "Копьё попадает" }
+  - { sound: item.spear.lunge_1, name: "Выпад копьём с чарами «Выпад I»" }
+  - { sound: item.spear.lunge_2, name: "Выпад копьём с чарами «Выпад II»" }
+  - { sound: item.spear.lunge_3, name: "Выпад копьём с чарами «Выпад III»" }
+  - { sound: item.spear.use, name: "Копьё выставлено" }
+  - { sound: item.spear_wood.attack, name: "Деревянное копьё колет" }
+  - { sound: item.spear_wood.hit, name: "Деревянное копьё попадает" }
+  - { sound: item.spear_wood.use, name: "Деревянное копьё выставлено" }
+  - { sound: item.spyglass.stop_using, name: "Подзорная труба складывается" }
+  - { sound: item.spyglass.use, name: "Подзорная труба раскладывается" }
+  - { sound: item.totem.use, name: "Тотем активирован" }
+  - { sound: item.trident.hit, name: "Трезубец вонзается" }
+  - { sound: item.trident.hit_ground, name: "Трезубец дребезжит" }
+  - { sound: item.trident.return, name: "Трезубец возвращается" }
+  - { sound: item.trident.riptide_1, name: "Трезубец взмывает с тягуном I" }
+  - { sound: item.trident.riptide_2, name: "Трезубец взмывает с тягуном II" }
+  - { sound: item.trident.riptide_3, name: "Трезубец взмывает с тягуном III" }
+  - { sound: item.trident.throw, name: "Трезубец звенит" }
+  - { sound: item.trident.thunder, name: "Трезубец громыхает" }
+  - { sound: item.wolf_armor.break, name: "Волчья броня сломана" }
+  - { sound: item.wolf_armor.crack, name: "Волчья броня трескается" }
+  - { sound: item.wolf_armor.damage, name: "Волчья броня поглощает урон" }
+  - { sound: item.wolf_armor.repair, name: "Волчья броня починена" }
+  - { sound: music.creative, name: "Музыка: творческий режим" }
+  - { sound: music.credits, name: "Музыка: титры" }
+  - { sound: music.dragon, name: "Музыка: Эндер-дракон" }
+  - { sound: music.end, name: "Музыка: Энд" }
+  - { sound: music.game, name: "Музыка: игра" }
+  - { sound: music.menu, name: "Музыка: меню" }
+  - { sound: music.nether.basalt_deltas, name: "Музыка: Базальтовые дельты" }
+  - { sound: music.nether.crimson_forest, name: "Музыка: Багровый лес" }
+  - { sound: music.nether.nether_wastes, name: "Музыка: Пустоши Незера" }
+  - { sound: music.nether.soul_sand_valley, name: "Музыка: Долина песка душ" }
+  - { sound: music.nether.warped_forest, name: "Музыка: Искажённый лес" }
+  - { sound: music.overworld.badlands, name: "Музыка: Бесплодные земли" }
+  - { sound: music.overworld.bamboo_jungle, name: "Музыка: Бамбуковые заросли" }
+  - { sound: music.overworld.cherry_grove, name: "Музыка: Вишнёвая роща" }
+  - { sound: music.overworld.deep_dark, name: "Музыка: Тёмные подземелья" }
+  - { sound: music.overworld.desert, name: "Музыка: Пустыня" }
+  - { sound: music.overworld.dripstone_caves, name: "Музыка: Карстовые пещеры" }
+  - { sound: music.overworld.flower_forest, name: "Музыка: Цветочный лес" }
+  - { sound: music.overworld.forest, name: "Музыка: Лес" }
+  - { sound: music.overworld.frozen_peaks, name: "Музыка: Замёрзшие вершины" }
+  - { sound: music.overworld.grove, name: "Музыка: Роща" }
+  - { sound: music.overworld.jagged_peaks, name: "Музыка: Зубчатые вершины" }
+  - { sound: music.overworld.jungle, name: "Музыка: Джунгли" }
+  - { sound: music.overworld.lush_caves, name: "Музыка: Заросшие пещеры" }
+  - { sound: music.overworld.meadow, name: "Музыка: Луг" }
+  - { sound: music.overworld.old_growth_taiga, name: "Музыка: Реликтовая тайга" }
+  - { sound: music.overworld.snowy_slopes, name: "Музыка: Заснеженные склоны" }
+  - { sound: music.overworld.sparse_jungle, name: "Музыка: Редкие джунгли" }
+  - { sound: music.overworld.stony_peaks, name: "Музыка: Каменные вершины" }
+  - { sound: music.overworld.sulfur_caves, name: "Музыка: Серные пещеры" }
+  - { sound: music.overworld.swamp, name: "Музыка: Болото" }
+  - { sound: music.under_water, name: "Музыка: под водой" }
+  - { sound: music_disc.11, name: "C418 — 11" }
+  - { sound: music_disc.13, name: "C418 — 13" }
+  - { sound: music_disc.5, name: "Самуель Оберг — 5" }
+  - { sound: music_disc.blocks, name: "C418 — blocks" }
+  - { sound: music_disc.bounce, name: "fingerspit — Bounce" }
+  - { sound: music_disc.cat, name: "C418 — cat" }
+  - { sound: music_disc.chirp, name: "C418 — chirp" }
+  - { sound: music_disc.creator, name: "Лена Рейн — Creator" }
+  - { sound: music_disc.creator_music_box, name: "Лена Рейн — Creator, версия для музыкальной шкатулки" }
+  - { sound: music_disc.far, name: "C418 — far" }
+  - { sound: music_disc.lava_chicken, name: "Hyper Potions — Lava Chicken" }
+  - { sound: music_disc.mall, name: "C418 — mall" }
+  - { sound: music_disc.mellohi, name: "C418 — mellohi" }
+  - { sound: music_disc.otherside, name: "Лена Рейн — otherside" }
+  - { sound: music_disc.pigstep, name: "Лена Рейн — Pigstep" }
+  - { sound: music_disc.precipice, name: "Аарон Шероф — Precipice" }
+  - { sound: music_disc.relic, name: "Аарон Шероф — Relic" }
+  - { sound: music_disc.stal, name: "C418 — stal" }
+  - { sound: music_disc.strad, name: "C418 — strad" }
+  - { sound: music_disc.tears, name: "Эймос Родди — Tears" }
+  - { sound: music_disc.wait, name: "C418 — wait" }
+  - { sound: music_disc.ward, name: "C418 — ward" }
+  - { sound: particle.soul_escape, name: "Душа исходит" }
+  - { sound: ui.button.click, name: "Щелчок кнопки интерфейса" }
+  - { sound: ui.cartography_table.take_result, name: "Карта начерчена" }
+  - { sound: ui.hud.bubble_pop, name: "Запас воздуха убывает" }
+  - { sound: ui.loom.select_pattern, name: "Выбор узора на ткацком станке" }
+  - { sound: ui.loom.take_result, name: "Ткацкий станок использован" }
+  - { sound: ui.stonecutter.select_recipe, name: "Выбор рецепта на камнерезе" }
+  - { sound: ui.stonecutter.take_result, name: "Камнерез использован" }
+  - { sound: ui.toast.challenge_complete, name: "Испытание выполнено" }
+  - { sound: ui.toast.in, name: "Уведомление появляется" }
+  - { sound: ui.toast.out, name: "Уведомление исчезает" }
+  - { sound: weather.end_flash, name: "Рокот зарницы Энда" }
+  - { sound: weather.rain, name: "Дождь" }
+  - { sound: weather.rain.above, name: "Дождь над головой" }
+
 # Не меняйте.
 config-version: 1.0

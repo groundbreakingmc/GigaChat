@@ -14,6 +14,7 @@ import com.github.groundbreakingmc.gigachat.chat.mention.Mentions;
 import com.github.groundbreakingmc.gigachat.common.text.MessageBody;
 import com.github.groundbreakingmc.gigachat.common.text.Placeholders;
 import com.github.groundbreakingmc.gikymessage.Text;
+import net.kyori.adventure.sound.Sound;
 import net.kyori.adventure.text.Component;
 import org.bukkit.event.EventPriority;
 import org.jetbrains.annotations.NotNull;
@@ -29,6 +30,7 @@ import java.util.List;
  * @param channels         the loaded channels
  * @param delivery         how formatted messages reach players
  * @param mentions         finds {@code @name} mentions, or {@code null} when they are off
+ * @param mentionSound     the server's sound for a mention, or {@code null} for none or when mentions are off
  * @param placeholders     the placeholders of chat formats, for values sent to other servers
  * @param body             turns the message text into {@code {message}}
  * @param deletion         how deletion looks, or {@code null} when deletion is off
@@ -47,6 +49,7 @@ import java.util.List;
  */
 public record ChatSettings(@NotNull EventPriority listenerPriority, @NotNull ChannelRegistry channels,
                            @NotNull MessageDelivery delivery, @Nullable Mentions mentions,
+                           @Nullable Sound mentionSound,
                            @NotNull Placeholders<ChatView> placeholders, @NotNull MessageBody body,
                            MessageDeletion.@Nullable Settings deletion, @NotNull List<String> deleteCommand,
                            @NotNull DeleteMessages deleteMessages, @NotNull Text<Component> noChannelAccess,

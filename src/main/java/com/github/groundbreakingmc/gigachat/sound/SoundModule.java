@@ -5,6 +5,7 @@ import com.github.groundbreakingmc.gigachat.common.config.CommonMessages;
 import com.github.groundbreakingmc.gigachat.common.config.SharedConfigs;
 import com.github.groundbreakingmc.gigachat.common.config.Texts;
 import com.github.groundbreakingmc.gigachat.common.module.GigaModule;
+import com.github.groundbreakingmc.gigachat.common.placeholder.PlaceholderRegistry;
 import com.github.groundbreakingmc.gigachat.common.player.NotificationSounds;
 import com.github.groundbreakingmc.gigachat.common.player.PlayerData;
 import com.github.groundbreakingmc.gigachat.common.player.PlayerDataStore;
@@ -15,6 +16,8 @@ import com.github.groundbreakingmc.gikymessage.Text;
 import com.github.groundbreakingmc.mylib.command.CommandBinding;
 import com.github.groundbreakingmc.mylib.config.Config;
 import com.github.groundbreakingmc.mylib.utils.sound.Sounds;
+import net.kyori.adventure.key.InvalidKeyException;
+import net.kyori.adventure.key.Key;
 import net.kyori.adventure.sound.Sound;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Keyed;
@@ -25,12 +28,15 @@ import org.bukkit.command.TabExecutor;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.Plugin;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 
 /**
  * {@code /chatsound}: lets a player choose the sound of a private message, a mention and a
@@ -45,6 +51,9 @@ public final class SoundModule implements GigaModule, TabExecutor {
     private static final String FILE = "preferences.yml";
     private static final String SECTION = "sounds";
     private static final double VERSION = 1.0;
+    /** The file that holds the names of sounds, which placeholders show. */
+    private static final String PLACEHOLDERS_FILE = "placeholders.yml";
+    private static final double PLACEHOLDERS_VERSION = 1.0;
     private static final String PERMISSION = "gigachat.command.chatsound";
     private static final String OTHERS_PERMISSION = "gigachat.command.chatsound.others";
     private static final String RESET = "reset";
@@ -61,6 +70,7 @@ public final class SoundModule implements GigaModule, TabExecutor {
 
     private final Plugin plugin;
     private final PlayerDataStore players;
+    private final NotificationSounds sounds;
     private final Visibility visibility;
     private final CommandBinding command;
     private volatile Settings settings;
@@ -75,8 +85,62 @@ public final class SoundModule implements GigaModule, TabExecutor {
     public SoundModule(@NotNull GigaChat plugin) {
         this.plugin = plugin;
         this.players = plugin.players();
+        this.sounds = plugin.sounds();
         this.visibility = plugin.visibility();
         this.command = new CommandBinding(plugin);
+        this.addPlaceholders(plugin.placeholders());
+    }
+
+    /**
+     * Adds, for each kind, such as {@code pm}: {@code sound_<kind>}, the key of the sound the
+     * player hears, {@code off} if they turned it off; {@code sound_<kind>_state}: {@code own},
+     * {@code off} or {@code default}; and {@code sound_<kind>_volume}, {@code sound_<kind>_pitch}
+     * and {@code sound_<kind>_name}, its name from {@code sound-names} in placeholders.yml or its
+     * key. The server's sound counts while the module that sends the notification runs.
+     */
+    private void addPlaceholders(PlaceholderRegistry placeholders) {
+        for (final Map.Entry<String, PlayerSetting> kind : KINDS.entrySet()) {
+            final String name = "sound_" + kind.getKey();
+            final PlayerSetting setting = kind.getValue();
+            placeholders.add(this, name, player -> {
+                if (this.isOff(player, setting)) return NotificationSounds.OFF;
+                final Sound sound = this.sounds.resolve(player, setting);
+                return sound == null ? null : keyOf(sound.name());
+            });
+            placeholders.add(this, name + "_state", player -> {
+                if (this.isOff(player, setting)) return NotificationSounds.OFF;
+                return this.own(player, setting) != null ? "own" : "default";
+            });
+            placeholders.add(this, name + "_volume", player -> {
+                final Sound sound = this.sounds.resolve(player, setting);
+                return sound == null ? null : sound.volume();
+            });
+            placeholders.add(this, name + "_pitch", player -> {
+                final Sound sound = this.sounds.resolve(player, setting);
+                return sound == null ? null : sound.pitch();
+            });
+            placeholders.add(this, name + "_name", player -> {
+                final Sound sound = this.sounds.resolve(player, setting);
+                if (sound == null) return null;
+                final String key = keyOf(sound.name());
+                return this.settings.soundNames().getOrDefault(key, key);
+            });
+        }
+    }
+
+    private boolean isOff(Player player, PlayerSetting setting) {
+        return NotificationSounds.OFF.equals(this.players.get(player).get(setting));
+    }
+
+    /** The sound the player chose; {@code null} for the server's sound, for none, or for a value that no longer parses. */
+    private @Nullable Sound own(Player player, PlayerSetting setting) {
+        final String value = this.players.get(player).get(setting);
+        return value == null || value.equals(NotificationSounds.OFF) ? null : Sounds.parse(value);
+    }
+
+    /** The key as players type it: without the {@code minecraft:} namespace. */
+    private static String keyOf(Key key) {
+        return key.namespace().equals(Key.MINECRAFT_NAMESPACE) ? key.value() : key.asString();
     }
 
     @Override
@@ -87,10 +151,29 @@ public final class SoundModule implements GigaModule, TabExecutor {
     @Override
     public @NotNull Runnable load(@NotNull SharedConfigs configs) {
         final Settings loaded = Settings.load(configs.files().get(FILE, VERSION), configs);
+        this.warnUnknownSounds(loaded.soundNames().keySet());
         return () -> {
             this.settings = loaded;
             this.command.bind(loaded.command(), configs.commandCooldown().guard(this));
         };
+    }
+
+    /**
+     * Names in one line the sounds of {@code sound-names} that this server does not have, such as
+     * those of a newer version. Sounds of other namespaces, from resource packs, are not checked.
+     */
+    private void warnUnknownSounds(Set<String> named) {
+        final Set<String> known = Set.copyOf(this.soundKeys());
+        // A server without the sound registry cannot tell.
+        if (known.isEmpty()) return;
+        final List<String> unknown = named.stream()
+                .filter(key -> key.indexOf(':') < 0 && !known.contains(key))
+                .sorted()
+                .toList();
+        if (!unknown.isEmpty()) {
+            this.plugin.getLogger().warning(PLACEHOLDERS_FILE + ", 'sound-names': this server has no sounds "
+                    + String.join(", ", unknown));
+        }
     }
 
     @Override
@@ -231,7 +314,8 @@ public final class SoundModule implements GigaModule, TabExecutor {
 
     private record Settings(List<String> command, Component listHeader, Text<Line> listEntry,
                             Text<Line> set, Text<Line> off, Text<Line> reset, Text<String> unknownKind,
-                            Text<String> invalidSound, Text<String> usage, CommonMessages common) {
+                            Text<String> invalidSound, Text<String> usage, CommonMessages common,
+                            Map<String, String> soundNames) {
 
         static Settings load(Config config, SharedConfigs configs) {
             final ResolverFactory<Line> line = key -> switch (key) {
@@ -251,8 +335,23 @@ public final class SoundModule implements GigaModule, TabExecutor {
                     texts.text("sounds.unknown-kind", Texts.single("kind")),
                     texts.text("sounds.invalid-sound", Texts.single("value")),
                     texts.text("sounds.usage", Texts.single("command")),
-                    configs.common()
+                    configs.common(),
+                    soundNames(configs.files().get(PLACEHOLDERS_FILE, PLACEHOLDERS_VERSION))
             );
+        }
+
+        /** The names of sounds by key, from entries such as {@code { sound: ui.button.click, name: "Click" }}. */
+        private static Map<String, String> soundNames(Config config) {
+            final Map<String, String> names = new HashMap<>();
+            for (final Config entry : config.sectionListOr("sound-names", List.of())) {
+                final String sound = entry.findStr("sound");
+                try {
+                    names.put(keyOf(Key.key(sound.toLowerCase(Locale.ROOT))), entry.findStr("name"));
+                } catch (InvalidKeyException e) {
+                    throw entry.error("sound", "is not a sound key: " + sound);
+                }
+            }
+            return Map.copyOf(names);
         }
     }
 }

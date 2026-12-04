@@ -21,6 +21,7 @@ import com.github.groundbreakingmc.gigachat.common.module.GigaModule;
 import com.github.groundbreakingmc.gigachat.common.placeholder.PlaceholderRegistry;
 import com.github.groundbreakingmc.gigachat.common.player.PlayerData;
 import com.github.groundbreakingmc.gigachat.common.player.PlayerDataStore;
+import com.github.groundbreakingmc.gigachat.common.player.PlayerSetting;
 import com.github.groundbreakingmc.mylib.command.CommandBinding;
 import com.github.groundbreakingmc.mylib.config.Config;
 import org.bukkit.Bukkit;
@@ -170,6 +171,7 @@ public final class ChatModule implements GigaModule, Listener {
             if (loaded.deletion() != null) this.deletion.enable(loaded.deletion(), loaded.delivery());
             else this.deletion.disable();
             this.settings = loaded;
+            this.plugin.sounds().serverSound(PlayerSetting.MENTION_SOUND, loaded.mentionSound());
             this.lock.messages(loaded.lockMessages());
             this.toggleExecutor.messages(loaded.toggleMessages());
             this.mentionToggleExecutor.messages(loaded.mentionToggleMessages());
@@ -209,6 +211,7 @@ public final class ChatModule implements GigaModule, Listener {
 
     @Override
     public void disable() {
+        this.plugin.sounds().serverSound(PlayerSetting.MENTION_SOUND, null);
         this.chatListener.unregister();
         if (this.networkSubscription != null) this.networkSubscription.run();
         this.networkSubscription = null;
