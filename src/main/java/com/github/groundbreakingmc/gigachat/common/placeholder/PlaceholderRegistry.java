@@ -94,7 +94,10 @@ public final class PlaceholderRegistry {
 
     /**
      * Adds a list of a player, such as their ignored players: {@code <name>} is the whole list,
-     * joined with commas, and {@code <name>_count} its size.
+     * joined with commas, {@code <name>_count} its size, and {@code <name>_<n>} its element at
+     * {@code n}, counted from 1, empty past the end. Menus without lists of their own show a list
+     * with one slot per {@code n}; for pages, {@code n} may be counted with {@code +}, {@code -}
+     * and {@code *}, such as {@code 2*9-6} for the third slot of the second page of nine.
      *
      * @param owner the module whose data it shows
      * @param name  the name after {@code gigachat_}
@@ -104,6 +107,43 @@ public final class PlaceholderRegistry {
     public void addList(@NotNull GigaModule owner, @NotNull String name, @NotNull Function<Player, List<String>> list) {
         this.add(owner, name, player -> String.join(", ", list.apply(player)));
         this.add(owner, name + "_count", player -> list.apply(player).size());
+        this.addWithArgument(owner, name + "_", (player, argument) -> {
+            final int index = index(argument);
+            if (index < 1) return null;
+            final List<String> elements = list.apply(player);
+            return index <= elements.size() ? elements.get(index - 1) : "";
+        });
+    }
+
+    /**
+     * Counts a number written in digits joined by {@code +}, {@code -} and {@code *}, such as
+     * {@code 3} or {@code 2*9-6}; {@code *} goes first.
+     *
+     * @return the number, or -1 for anything else and for numbers past {@link Integer#MAX_VALUE}
+     */
+    private static int index(String argument) {
+        long total = 0;
+        long product = 1;
+        int sign = 1;
+        int i = 0;
+        while (true) {
+            final int start = i;
+            while (i < argument.length() && argument.charAt(i) >= '0' && argument.charAt(i) <= '9') i++;
+            if (i == start || i - start > 9) return -1;
+            product *= Long.parseLong(argument, start, i, 10);
+            if (product > Integer.MAX_VALUE) return -1;
+            if (i == argument.length()) break;
+
+            final char operator = argument.charAt(i++);
+            if (operator == '*') continue;
+            total += sign * product;
+            product = 1;
+            if (operator == '+') sign = 1;
+            else if (operator == '-') sign = -1;
+            else return -1;
+        }
+        total += sign * product;
+        return total > Integer.MAX_VALUE ? -1 : (int) Math.max(total, -1);
     }
 
     /**
