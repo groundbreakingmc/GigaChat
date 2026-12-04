@@ -137,3 +137,9 @@ GigaChat отправляет анонимную статистику в
 [bStats](https://bstats.org/plugin/bukkit/GigaChat/23871): версию сервера,
 включённые модули, тип базы данных, включена ли сеть и стоит ли
 PacketEvents. Отключается в `plugins/bStats/config.yml`.
+
+## Лицензия
+
+GigaChat распространяется по [Apache License 2.0](LICENSE). Вклад в проект
+принимается на условиях [Contributor License Agreement](CLA.md), подробности —
+в [CONTRIBUTING.md](CONTRIBUTING.md).

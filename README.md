@@ -141,3 +141,9 @@ GigaChat sends anonymous statistics to
 [bStats](https://bstats.org/plugin/bukkit/GigaChat/23871): the server version,
 which modules are on, the database type, whether the network is on and whether
 PacketEvents is installed. Turn it off in `plugins/bStats/config.yml`.
+
+## License
+
+GigaChat is licensed under the [Apache License 2.0](LICENSE). Contributions
+are accepted under the [Contributor License Agreement](CLA.md); see
+[CONTRIBUTING.md](CONTRIBUTING.md).
