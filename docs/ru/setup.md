@@ -21,7 +21,8 @@
 | Канал: символ, радиус, пауза, доступ | `channels/<канал>.yml` |
 | Вид сообщений, `/chatformat` | `formats.yml` |
 | Личные сообщения | `private-messages.yml` |
-| Фильтры, наказания, защиту от ботов | `filters.yml` |
+| Фильтры и наказания | `filters.yml` |
+| Защиту от ботов и новичков | `protection.yml` |
 | Удаление сообщений, упоминания | `chat.yml` |
 | `/chatlock`, `/clearchat`, `/chatspy` | `chat.yml` |
 | `/chatcolor` | `colors.yml` |
@@ -213,7 +214,7 @@ message: [ msg, m, w, tell, whisper, pm, t, emsg ]
 
 **Игрок не может писать сразу после входа.**
 Это защита от ботов: сначала нужно пройти блок. Настройка —
-`protection.move-before-chat` в `filters.yml`, обход —
+`move-before-chat` в `protection.yml`, обход —
 `gigachat.bypass.protection`.
 
 **«Подождите N с» на любую команду.**

@@ -22,7 +22,8 @@ something does not work.
 | A channel: symbol, range, cooldown, access | `channels/<channel>.yml` |
 | How messages look, `/chatformat` | `formats.yml` |
 | Private messages | `private-messages.yml` |
-| Filters, punishments, bot protection | `filters.yml` |
+| Filters and punishments | `filters.yml` |
+| Protection against bots and new players | `protection.yml` |
 | Message deletion, mentions | `chat.yml` |
 | `/chatlock`, `/clearchat`, `/chatspy` | `chat.yml` |
 | `/chatcolor` | `colors.yml` |
@@ -215,7 +216,7 @@ The prefixes are written in MiniMessage: turn on
 
 **A player cannot write right after joining.**
 That is the bot protection: they have to walk a block first. The setting is
-`protection.move-before-chat` in `filters.yml`; the bypass is
+`move-before-chat` in `protection.yml`; the bypass is
 `gigachat.bypass.protection`.
 
 **"Wait N s" on every command.**

@@ -31,7 +31,7 @@ class MessagesFileTest {
     private static final Pattern KEY = Pattern.compile("^ {2}([a-z-]+):");
     private static final List<String> FILES = List.of("announcements.yml", "autoreplies.yml", "broadcast.yml", "chat.yml",
             "chatgame.yml", "colors.yml", "config.yml", "emojis.yml", "filters.yml", "formats.yml", "ignore.yml",
-            "messages.yml", "placeholders.yml", "private-messages.yml", "sounds.yml", "channels/global.yml",
+            "messages.yml", "placeholders.yml", "private-messages.yml", "protection.yml", "sounds.yml", "channels/global.yml",
             "channels/local.yml");
 
     private static String file(String path) throws IOException {

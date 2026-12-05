@@ -19,7 +19,7 @@ modules:
   formats: true           # formats.yml
   sounds: true            # sounds.yml
   colors: true            # colors.yml
-  protection: true        # filters.yml, раздел protection
+  protection: true        # protection.yml
   emoji: true             # emojis.yml
   chatgame: true          # chatgame.yml
 

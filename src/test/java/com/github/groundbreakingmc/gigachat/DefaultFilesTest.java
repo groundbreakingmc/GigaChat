@@ -111,7 +111,7 @@ class DefaultFilesTest {
         final Plugin plugin = Stubs.plugin(this.folder.toFile());
         final YamlFiles files = new YamlFiles(plugin, language);
         final List<String> names = List.of("chat.yml", "private-messages.yml", "announcements.yml", "filters.yml",
-                "broadcast.yml", "ignore.yml", "colors.yml", "sounds.yml", "placeholders.yml");
+                "broadcast.yml", "protection.yml", "ignore.yml", "colors.yml", "sounds.yml", "placeholders.yml");
         for (final String name : names) {
             assertDoesNotThrow(() -> files.get(name, 1.0), name);
             assertTrue(Files.exists(this.folder.resolve(name)), name);
@@ -134,8 +134,7 @@ class DefaultFilesTest {
         final Config broadcast = files.get("broadcast.yml", 1.0);
         assertNotNull(Sounds.read(broadcast, "sound"));
         assertFalse(broadcast.strListOr("command", List.of()).isEmpty());
-        final Config filters = files.get("filters.yml", 1.0);
-        assertFalse(filters.strListOr("protection.allowed-commands", List.of()).isEmpty());
+        assertFalse(files.get("protection.yml", 1.0).strListOr("allowed-commands", List.of()).isEmpty());
         assertDoesNotThrow(() -> MessageStyles.loadGroups(files.get("colors.yml", 1.0), "group-styles"));
         for (final String name : List.of("colors.yml", "channels/local.yml")) {
             final var groups = MessageStyles.loadGroups(this.example(language + '/' + name, "group-styles"), "group-styles");

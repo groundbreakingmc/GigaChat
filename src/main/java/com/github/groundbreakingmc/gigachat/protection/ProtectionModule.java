@@ -32,9 +32,7 @@ import java.util.Set;
  */
 public final class ProtectionModule implements GigaModule, Listener {
 
-    /** The file that holds the settings, under {@value #SECTION}, beside the filters. */
-    private static final String FILE = "filters.yml";
-    private static final String SECTION = "protection";
+    private static final String FILE = "protection.yml";
     private static final double VERSION = 1.0;
 
     private final Plugin plugin;
@@ -59,13 +57,13 @@ public final class ProtectionModule implements GigaModule, Listener {
     @Override
     public @NotNull Runnable load(@NotNull SharedConfigs configs) {
         final Config config = configs.files().get(FILE, VERSION);
-        final long newbieTime = config.durationOr(SECTION + ".newbie-time", Duration.ZERO).toMillis();
+        final long newbieTime = config.durationOr("newbie-time", Duration.ZERO).toMillis();
         final Texts texts = configs.messageTexts();
         final Protection.Settings loaded = new Protection.Settings(
-                config.boolOr(SECTION + ".move-before-chat", true),
+                config.boolOr("move-before-chat", true),
                 newbieTime,
-                lower(config.strListOr(SECTION + ".blocked-commands", List.of())),
-                lower(config.strListOr(SECTION + ".allowed-commands", List.of())),
+                lower(config.strListOr("blocked-commands", List.of())),
+                lower(config.strListOr("allowed-commands", List.of())),
                 texts.component("protection.must-move"),
                 texts.text("protection.newbie", key -> key.equals("minutes")
                         ? (minutes, value) -> value.number(minutes)

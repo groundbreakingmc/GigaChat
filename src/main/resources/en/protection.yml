@@ -1,0 +1,15 @@
+# Keeps bots and brand-new players out of chat and private messages.
+# Bypass permission: gigachat.bypass.protection
+# A player must walk at least a block after joining before writing. Turning the head does not count.
+move-before-chat: true
+# How long a player must have played in total before writing, such as 30m; 0 turns it off.
+# Bypass permission for this limit alone: gigachat.bypass.newbie
+newbie-time: 0
+# Commands restricted players may not use either, without the slash; '*' blocks every command
+# except allowed-commands. Leave empty to restrict only chat.
+blocked-commands: [ msg, m, w, tell, whisper, pm, r, reply, me, say, teammsg, tm ]
+# Commands always allowed, such as login commands, when blocked-commands has '*'.
+allowed-commands: [ login, l, register, reg ]
+
+# Do not change.
+config-version: 1.0
