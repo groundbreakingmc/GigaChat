@@ -15,15 +15,13 @@ updates:
 # file of the same name, such as mentions.yml; the chat also has the channels/ folder.
 modules:
   chat: true
-  # Parts of the chat: they work only while chat is on.
-  mentions: true
-  autoreplies: true
+  mentions: true          # part of the chat: works only while chat is on
+  autoreplies: true       # part of the chat: works only while chat is on
   private-messages: true
   ignore: true
   announcements: true
   broadcast: true
-  # Deleting chat messages and broadcasts: works while chat or broadcast is on.
-  deletion: true
+  deletion: true          # of chat messages and broadcasts: works while chat or broadcast is on
   formats: true
   sounds: true
   colors: true
@@ -80,8 +78,6 @@ logs:
 
 # Links in messages become clickable for players with gigachat.chat.links; their look is
 # common.link in messages.yml.
-# Players with gigachat.color.<code> may use that & code in their messages, such as
-# gigachat.color.c for &c or gigachat.color.l for &l; gigachat.color.hex allows &#RRGGBB.
 clickable-links: true
 
 # How prefixes and suffixes from Vault or LuckPerms are written:

@@ -15,15 +15,13 @@ updates:
 # лежат в файле с тем же именем, например mentions.yml; у чата есть ещё папка channels/.
 modules:
   chat: true
-  # Части чата: работают, только пока включён chat.
-  mentions: true
-  autoreplies: true
+  mentions: true          # часть чата: работает, только пока включён chat
+  autoreplies: true       # часть чата: работает, только пока включён chat
   private-messages: true
   ignore: true
   announcements: true
   broadcast: true
-  # Удаление сообщений чата и /broadcast: работает, пока включён chat или broadcast.
-  deletion: true
+  deletion: true          # сообщений чата и /broadcast: работает, пока включён chat или broadcast
   formats: true
   sounds: true
   colors: true
@@ -80,8 +78,6 @@ logs:
 
 # Ссылки в сообщениях становятся кликабельными для игроков с gigachat.chat.links; их вид —
 # common.link в messages.yml.
-# Игроки с gigachat.color.<код> могут использовать этот &-код в сообщениях, например
-# gigachat.color.c для &c или gigachat.color.l для &l; gigachat.color.hex разрешает &#RRGGBB.
 clickable-links: true
 
 # Как записаны префиксы и суффиксы из Vault или LuckPerms:

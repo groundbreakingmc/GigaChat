@@ -144,6 +144,12 @@ group-styles:
 For a different look in one channel, add the same `group-styles` list to the
 channel's file.
 
+### Colors written in messages
+
+Players with `gigachat.color.<code>` may use that `&` code in their messages,
+such as `gigachat.color.c` for `&c` or `gigachat.color.l` for `&l`;
+`gigachat.color.hex` allows `&#RRGGBB`.
+
 ### Blocking words and allowing your own domain
 
 `filters.yml`:
