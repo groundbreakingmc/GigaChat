@@ -1,5 +1,5 @@
 # Filters check messages before they are sent. A channel lists the filters it uses under
-# 'filters' in its file, private messages in private-messages.yml and broadcasts in announcements.yml.
+# 'filters' in its file, private messages in private-messages.yml and broadcasts in broadcast.yml.
 # Messages use the GikyMessage format: https://github.com/groundbreakingmc/GikyMessage
 #
 # Settings every filter has:

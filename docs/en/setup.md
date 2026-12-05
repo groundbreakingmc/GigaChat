@@ -29,7 +29,8 @@ something does not work.
 | `/chatsound` | `sounds.yml` |
 | `/ignore` | `ignore.yml` |
 | Placeholders for menus and scoreboards | `placeholders.yml` |
-| Announcements and `/broadcast` | `announcements.yml` |
+| Announcements | `announcements.yml` |
+| `/broadcast` | `broadcast.yml` |
 | Auto-replies | `autoreplies.yml` |
 | The quiz | `chatgame.yml` |
 | Emojis | `emojis.yml` |
@@ -150,7 +151,7 @@ ads:
 ```
 
 A filter works only where it is named in a `filters` list: in a channel, in
-`private-messages.yml`, and in `announcements.yml` → `broadcast`.
+`private-messages.yml`, and in `broadcast.yml`.
 
 ### A network of servers
 
@@ -158,8 +159,7 @@ A filter works only where it is named in a `filters` list: in a channel, in
 2. On every server, in `config.yml`: `network.enable: true`, then restart.
 3. In the channel's file: `range: network`. Every server needs a file with the
    same name.
-4. For a network-wide `/broadcast`: `broadcast.network: true` in
-   `announcements.yml`.
+4. For a network-wide `/broadcast`: `network: true` in `broadcast.yml`.
 
 Every server shows a message in its own formats. By default, messages from
 other servers look the same for everyone, in the `default` format; if all

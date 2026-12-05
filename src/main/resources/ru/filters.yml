@@ -1,5 +1,5 @@
 # Фильтры проверяют сообщения перед отправкой. Канал перечисляет свои фильтры в разделе 'filters'
-# своего файла, личные сообщения — в private-messages.yml, объявления — в announcements.yml.
+# своего файла, личные сообщения — в private-messages.yml, /broadcast — в broadcast.yml.
 # Сообщения пишутся в формате GikyMessage: https://github.com/groundbreakingmc/GikyMessage
 #
 # Настройки, которые есть у каждого фильтра:

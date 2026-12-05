@@ -28,7 +28,8 @@
 | `/chatsound` | `sounds.yml` |
 | `/ignore` | `ignore.yml` |
 | Плейсхолдеры для меню и табло | `placeholders.yml` |
-| Автосообщения и `/broadcast` | `announcements.yml` |
+| Автосообщения | `announcements.yml` |
+| `/broadcast` | `broadcast.yml` |
 | Автоответы | `autoreplies.yml` |
 | Викторину | `chatgame.yml` |
 | Эмодзи | `emojis.yml` |
@@ -149,7 +150,7 @@ ads:
 ```
 
 Фильтр срабатывает только там, где он указан в списке `filters`: у канала,
-в `private-messages.yml` и в `announcements.yml` → `broadcast`.
+в `private-messages.yml` и в `broadcast.yml`.
 
 ### Сеть серверов
 
@@ -157,8 +158,7 @@ ads:
 2. На каждом сервере в `config.yml`: `network.enable: true`, затем перезапуск.
 3. В файле канала: `range: network`. Файл с тем же именем нужен на каждом
    сервере.
-4. Для `/broadcast` на всю сеть: `broadcast.network: true`
-   в `announcements.yml`.
+4. Для `/broadcast` на всю сеть: `network: true` в `broadcast.yml`.
 
 Каждый сервер показывает сообщение в своих форматах. Чужие сообщения по
 умолчанию выглядят для всех одинаково, в формате `default`; если форматы на

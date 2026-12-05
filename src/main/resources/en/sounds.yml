@@ -1,6 +1,6 @@
 # /chatsound <pm|mention|broadcast> <sound|off|reset> [player]: a player's own sound for a private
 # message, a mention or a broadcast. 'reset' goes back to the server's sound: sound in
-# private-messages.yml, mentions.sound in chat.yml or broadcast.sound in announcements.yml.
+# private-messages.yml, mentions.sound in chat.yml or sound in broadcast.yml.
 # Permissions: gigachat.command.chatsound, and .others to change another player's sounds.
 command: [ chatsound ]
 

@@ -17,9 +17,7 @@ import java.time.Duration;
 /**
  * The files every module reads: {@code config.yml}, {@code messages.yml}, {@code formats.yml} and
  * {@code filters.yml}.
- * Each module keeps its settings in a file of its own, such as {@code chat.yml}, or in a section of
- * a file it shares with related modules, such as {@code broadcast} in {@code announcements.yml}, and
- * its messages in a section of {@code messages.yml} named after its id.
+ * Each module keeps its settings in a file of its own, such as {@code chat.yml}, and its messages in a section of {@code messages.yml} named after its id.
  *
  * @param config   {@code config.yml}
  * @param messages {@code messages.yml}

@@ -61,8 +61,7 @@ public final class BroadcastModule implements GigaModule, Listener, TabExecutor 
     private static final String PERMISSION = "gigachat.command.broadcast";
     /** The module's id, the section of its messages in {@code messages.yml} and the end of its cooldown bypass permission. */
     private static final String SECTION = "broadcast";
-    /** The file that holds this module's settings, under {@value #SECTION}, beside the automatic announcements. */
-    private static final String FILE = "announcements.yml";
+    private static final String FILE = "broadcast.yml";
     private static final double VERSION = 1.0;
 
     private final Plugin plugin;
@@ -273,21 +272,21 @@ public final class BroadcastModule implements GigaModule, Listener, TabExecutor 
 
             final List<MessageCheck> checks = new ArrayList<>();
             checks.add(lock.check());
-            final long cooldown = config.durationOr(SECTION + ".cooldown", Duration.ZERO).toMillis();
+            final long cooldown = config.durationOr("cooldown", Duration.ZERO).toMillis();
             if (cooldown > 0) {
                 checks.add(new CooldownCheck(cooldown, "gigachat.bypass.cooldown." + SECTION, configs.common().cooldown(), configs.memory()));
             }
-            checks.addAll(configs.filters().select(config, SECTION + ".filters"));
+            checks.addAll(configs.filters().select(config, "filters"));
 
             return new Settings(
-                    config.strListOr(SECTION + ".command", List.of("broadcast")),
+                    config.strListOr("command", List.of("broadcast")),
                     configs.formats().select("broadcast", placeholders, plugin.getLogger()),
                     configs.formats().select(List.of("broadcast-network", "broadcast"), placeholders, plugin.getLogger()),
                     configs.config().boolOr("network.personal-formats", false),
                     configs.body(),
                     placeholders,
-                    config.boolOr(SECTION + ".network", true),
-                    Sounds.read(config, SECTION + ".sound"),
+                    config.boolOr("network", true),
+                    Sounds.read(config, "sound"),
                     new CheckChain(checks),
                     texts.text(SECTION + ".usage", Texts.single("command")),
                     configs.common()

@@ -15,26 +15,6 @@ random: true
 # Permission: gigachat.command.announcements
 toggle-command: [ announcements, automessages ]
 
-# /broadcast <message>: a message to everyone, sent by hand.
-broadcast:
-  # The first name is the command, the rest are aliases. Permission: gigachat.command.broadcast
-  # From a sender that is not a player, such as the console, {sender:name} and {sender:display_name}
-  # are its name with & and § colors; its other placeholders are empty.
-  # You can also add these, to take them over:
-  #   EssentialsX: bcast, ebc, ebcast, ebroadcast
-  #   VentureChat: vbroadcast
-  #   HuskChat: alert
-  command: [ broadcast, bc ]
-  # Minimum time between two broadcasts of one player: 500ms, 5s, 1m. 0 turns it off.
-  # Bypass permission: gigachat.bypass.cooldown.broadcast
-  cooldown: 2m
-  # Filters from filters.yml, checked in this order after the cooldown. Not applied to the console.
-  filters: [ chars, spam, words, ads ]
-  # Played to everyone: key;volume;pitch. Leave empty for no sound.
-  sound: 'ui.button.click;1.0;1.0'
-  # With the network on, send broadcasts to every server and show theirs here.
-  network: true
-
 announcements:
   - text: '&8[&6Tip&8] &7Hi, &f{viewer:name}&7! Write &f!message&7 to talk to the whole server.'
   - text: '&8[&6Tip&8] &7Use [&f/ignore chat <player>](suggest:/ignore chat , show:&7Click to type the command)&7 to stop seeing someone.'

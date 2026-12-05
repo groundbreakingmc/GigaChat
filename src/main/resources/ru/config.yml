@@ -15,7 +15,7 @@ modules:
   private-messages: true  # private-messages.yml
   ignore: true            # ignore.yml
   announcements: true     # announcements.yml
-  broadcast: true         # announcements.yml, раздел broadcast
+  broadcast: true         # broadcast.yml
   formats: true           # formats.yml
   sounds: true            # sounds.yml
   colors: true            # colors.yml

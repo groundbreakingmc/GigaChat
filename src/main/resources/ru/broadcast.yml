@@ -1,0 +1,21 @@
+# /broadcast <сообщение>: сообщение всем, отправленное вручную.
+# Первое имя — команда, остальные — её псевдонимы. Право: gigachat.command.broadcast
+# Если отправитель не игрок, например консоль, {sender:name} и {sender:display_name} —
+# его имя с цветами & и §; остальные его плейсхолдеры пусты.
+# Можно также дописать, чтобы перехватить:
+#   EssentialsX: bcast, ebc, ebcast, ebroadcast
+#   VentureChat: vbroadcast
+#   HuskChat: alert
+command: [ broadcast, bc ]
+# Минимальное время между двумя /broadcast одного игрока: 500ms, 5s, 1m. 0 — выключено.
+# Право на обход: gigachat.bypass.cooldown.broadcast
+cooldown: 2m
+# Фильтры из filters.yml, проверяются в этом порядке после кулдауна. К консоли не применяются.
+filters: [ chars, spam, words, ads ]
+# Звук для всех: ключ;громкость;высота. Оставьте пустым, чтобы звука не было.
+sound: 'ui.button.click;1.0;1.0'
+# При включённой сети отправлять /broadcast на все серверы и показывать здесь их /broadcast.
+network: false
+
+# Не меняйте.
+config-version: 1.0
