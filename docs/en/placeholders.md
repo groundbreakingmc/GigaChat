@@ -121,7 +121,7 @@ a format name from `formats.yml`; `<player>` is a player name; `<kind>` is `pm`,
 | `color_set`, `style_set`, `shadow_set` | `true` | Whether the player has the color, style or shadow set with `/chatcolor`. |
 | `color_source`, `style_source`, `shadow_source` | `group` | Where the part of `look` comes from: `own` when set with `/chatcolor`, `group` when from `group-styles`, `none` when there is none. |
 | `look_can_<values>` | `true` | Whether the player may set the values with `/chatcolor` themselves, such as `look_can_gold`, `look_can_bold` or `look_can_#ff8800`. Values separated by spaces are checked together: `%gigachat_look_can_gold bold%`. |
-| **emoji** | | |
+| **emojis** | | |
 | `emojis` | `:heart:, :star:` | The emoji codes the player may use, from `emojis.yml`; a [list](#lists). |
 | **chatgame** | | |
 | `chatgame_active` | `true` | Whether a question is waiting for its answer. The same for every player. |

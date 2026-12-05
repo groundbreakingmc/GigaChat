@@ -56,7 +56,7 @@ public record SharedConfigs(@NotNull Config config, @NotNull Config messages, @N
         final CommonMessages common = CommonMessages.load(texts);
         return new SharedConfigs(config, messages, common,
                 FormatBook.load(files), filters.load(files),
-                config.boolOr("modules.emoji", true) ? Emojis.load(files) : Emojis.NONE,
+                config.boolOr("modules.emojis", true) ? Emojis.load(files) : Emojis.NONE,
                 new MessageBody(config.boolOr("links.enable", true) ? texts.text("common.link", MessageBody.Link.PLACEHOLDERS) : null),
                 files,
                 filters.memory(),

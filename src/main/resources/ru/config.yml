@@ -23,7 +23,7 @@ modules:
   sounds: true            # sounds.yml
   colors: true            # colors.yml
   protection: true        # protection.yml
-  emoji: true             # emojis.yml
+  emojis: true            # emojis.yml
   chatgame: true          # chatgame.yml
 
 # Где хранятся данные игроков: списки игнора, слежка за ЛС. Изменения применяются после перезапуска сервера.

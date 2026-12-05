@@ -39,7 +39,7 @@ public final class EmojiModule implements GigaModule, Listener {
 
     @Override
     public @NotNull String id() {
-        return "emoji";
+        return "emojis";
     }
 
     @Override

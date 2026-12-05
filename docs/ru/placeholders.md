@@ -120,7 +120,7 @@ GigaChat отвечает на `%gigachat_<имя>%` в меню, табло, г
 | `color_set`, `style_set`, `shadow_set` | `true` | Установлен ли у игрока цвет, стиль или тень через `/chatcolor`. |
 | `color_source`, `style_source`, `shadow_source` | `group` | Откуда эта часть `look`: `own` — задана через `/chatcolor`, `group` — из `group-styles`, `none` — её нет. |
 | `look_can_<значения>` | `true` | Может ли игрок сам задать эти значения через `/chatcolor`, например `look_can_gold`, `look_can_bold` или `look_can_#ff8800`. Значения через пробел проверяются вместе: `%gigachat_look_can_gold bold%`. |
-| **emoji** | | |
+| **emojis** | | |
 | `emojis` | `:heart:, :star:` | Коды эмодзи из `emojis.yml`, которые игроку доступны; это [список](#списки). |
 | **chatgame** | | |
 | `chatgame_active` | `true` | Ждёт ли вопрос ответа. Одинаково для всех игроков. |
