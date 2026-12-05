@@ -24,14 +24,6 @@ chat:
   unlocked: '&a&lThe chat was opened by &f{name}&a.'
   # Shown above the hotbar of the mentioned player; empty for nothing. {name}: who mentioned them.
   mention-action-bar: '&e{name} &7mentioned you in chat'
-  # Hover of a deleted message for players with gigachat.delete.see. {name}: who deleted it.
-  deleted-hover: '&7Deleted by &f{name}'
-  # {command}: the command as typed.
-  delete-usage: '&7Usage: &f/{command} <message number>&7, or click the delete button of a message'
-  # {players}: how many players' chat was redrawn.
-  deleted: '&7Message deleted from the chat of &f{players}&7 players.'
-  delete-not-found: '&cNobody online has this message in their chat any more.'
-  deletion-disabled: '&cDeleting messages is turned off on this server.'
   # {channel}: the channel's display-name.
   no-channel-access: '&cYou do not have access to {channel}&c.'
   # /channel. {id}: the channel id; {channel}: its display-name; {symbol}: its symbol, empty for none.
@@ -58,6 +50,15 @@ chat:
   cleared: '&7The chat was cleared by &f{name}&7.'
   # Shown to the console. {players}: how many players' chat was cleared.
   clear-done: '&7Cleared the chat of &f{players}&7 players.'
+
+deletion:
+  # Hover of a deleted message for players with gigachat.delete.see. {name}: who deleted it.
+  hover: '&7Deleted by &f{name}'
+  # {command}: the command as typed.
+  usage: '&7Usage: &f/{command} <message number>&7, or click the delete button of a message'
+  # {players}: how many players' chat was redrawn.
+  deleted: '&7Message deleted from the chat of &f{players}&7 players.'
+  not-found: '&cNobody online has this message in their chat any more.'
 
 private-messages:
   # {command}: the command as typed.

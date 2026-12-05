@@ -100,7 +100,7 @@ public final class ChatListener implements Listener {
         event.message(line.body() != null ? line.body() : Component.text(line.text()));
         final var consoleLine = line.render(line.channel().template(line, null, false));
         event.renderer(ChatRenderer.viewerUnaware((source, displayName, message) -> consoleLine));
-        this.pending.put(event, new Pending(line, settings, settings.deletion() == null ? null : this.deletion));
+        this.pending.put(event, new Pending(line, settings, this.deletion.isEnabled() ? this.deletion : null));
     }
 
     private void deliver(AsyncChatEvent event) {

@@ -1,6 +1,7 @@
 package com.github.groundbreakingmc.gigachat.common.module;
 
 import com.github.groundbreakingmc.gigachat.common.config.SharedConfigs;
+import com.github.groundbreakingmc.mylib.config.Config;
 import org.jetbrains.annotations.NotNull;
 
 /**
@@ -31,6 +32,17 @@ public interface GigaModule {
      */
     default boolean canBeDisabled() {
         return true;
+    }
+
+    /**
+     * Tells whether the module should run, as {@code config.yml} says.
+     *
+     * @param config {@code config.yml}
+     * @return by default, {@code true} if the module cannot be disabled or its switch under
+     *         {@code modules} is on
+     */
+    default boolean wanted(@NotNull Config config) {
+        return !this.canBeDisabled() || config.boolOr("modules." + this.id(), true);
     }
 
     /**

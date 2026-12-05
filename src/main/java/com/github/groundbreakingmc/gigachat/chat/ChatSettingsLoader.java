@@ -16,10 +16,7 @@ import com.github.groundbreakingmc.gigachat.common.check.CheckChain;
 import com.github.groundbreakingmc.gigachat.common.check.CooldownCheck;
 import com.github.groundbreakingmc.gigachat.common.check.MessageCheck;
 import com.github.groundbreakingmc.gigachat.common.check.Protection;
-import com.github.groundbreakingmc.gigachat.chat.deletion.MessageDeletion;
-import com.github.groundbreakingmc.gigachat.chat.delivery.AudienceDelivery;
 import com.github.groundbreakingmc.gigachat.chat.delivery.MessageDelivery;
-import com.github.groundbreakingmc.gigachat.chat.delivery.PacketDelivery;
 import com.github.groundbreakingmc.gigachat.chat.mention.MentionNotice;
 import com.github.groundbreakingmc.gigachat.chat.mention.Mentions;
 import com.github.groundbreakingmc.gigachat.chat.recipient.RecipientSelector;
@@ -38,7 +35,6 @@ import com.github.groundbreakingmc.gikymessage.Text;
 import com.github.groundbreakingmc.mylib.config.Config;
 import com.github.groundbreakingmc.mylib.config.exception.ConfigException;
 import com.github.groundbreakingmc.mylib.utils.sound.Sounds;
-import net.kyori.adventure.text.format.TextColor;
 import org.bukkit.event.EventPriority;
 import org.bukkit.plugin.Plugin;
 import org.jetbrains.annotations.Nullable;
@@ -51,8 +47,7 @@ import java.util.Map;
 import java.util.Locale;
 
 /**
- * Reads {@code chat.yml}, {@code mentions.yml}, {@code deletion.yml} and every file in
- * {@code channels/}. Missing channel files are created from the jar.
+ * Reads {@code chat.yml}, {@code mentions.yml} and every file in {@code channels/}. Missing channel files are created from the jar.
  */
 final class ChatSettingsLoader {
 
@@ -60,8 +55,6 @@ final class ChatSettingsLoader {
     static final String FILE = "chat.yml";
     /** The settings of mentions, switched on or off as {@code mentions} in {@code config.yml}. */
     static final String MENTIONS_FILE = "mentions.yml";
-    /** The settings of message deletion, switched on or off as {@code deletion} in {@code config.yml}. */
-    private static final String DELETION_FILE = "deletion.yml";
     static final double VERSION = 1.0;
     private static final String CHANNELS_FOLDER = "channels";
     private static final List<String> DEFAULT_CHANNELS = List.of("local.yml", "global.yml");
@@ -100,7 +93,6 @@ final class ChatSettingsLoader {
     ChatSettings load(SharedConfigs configs, Config config) {
         final ChatMessages messages = ChatMessages.load(configs);
         final Config mentionsConfig = configs.files().get(MENTIONS_FILE, VERSION);
-        final Config deletionConfig = configs.files().get(DELETION_FILE, VERSION);
         final Mentions mentions = configs.config().boolOr("modules.mentions", true)
                 ? new Mentions(mentionLook(mentionsConfig), this.visibility, mentionsConfig.boolOr("require-at", true))
                 : null;
@@ -115,21 +107,11 @@ final class ChatSettingsLoader {
         return new ChatSettings(
                 this.priority(config),
                 new ChannelRegistry(this.loadChannels(messages, configs, placeholders, mentionNotice)),
-                this.delivery(config),
+                MessageDelivery.choose(this.plugin, this.formats, configs.config()),
                 mentions,
                 mentions == null ? null : Sounds.read(mentionsConfig, "sound"),
                 placeholders,
                 configs.body(),
-                this.deletion(configs, deletionConfig),
-                deletionConfig.strListOr("command", List.of("deletemessage")),
-                new ChatSettings.DeleteMessages(
-                        texts.text("chat.delete-usage", Texts.single("command")),
-                        texts.text("chat.deleted", key -> key.equals("players")
-                                ? (count, value) -> value.number(count)
-                                : null),
-                        texts.component("chat.delete-not-found"),
-                        texts.component("chat.deletion-disabled")
-                ),
                 texts.text("chat.no-channel-access", key -> key.equals("channel")
                         ? (channel, value) -> value.component(channel)
                         : null),
@@ -148,33 +130,6 @@ final class ChatSettingsLoader {
                         texts.component("chat.mentions-shown"), configs.common()),
                 configs.common()
         );
-    }
-
-    private MessageDeletion.@Nullable Settings deletion(SharedConfigs configs, Config config) {
-        if (!configs.config().boolOr("modules.deletion", true)) return null;
-        final String rawColor = config.strOr("deleted-color", "#a87b7b");
-        final TextColor color = TextColor.fromHexString(rawColor);
-        if (color == null) {
-            throw config.error("deleted-color","must be a color like #a87b7b, got '" + rawColor + "'");
-        }
-        final List<String> command = config.strListOr("command", List.of("deletemessage"));
-        if (command.isEmpty() || command.get(0).isBlank()) {
-            throw config.error("command","must name the command the delete button runs");
-        }
-        return new MessageDeletion.Settings(
-                configs.formats().deleteButtons(),
-                command.get(0).trim().toLowerCase(Locale.ROOT),
-                color,
-                configs.messageTexts().text("chat.deleted-hover", Texts.single("name"))
-        );
-    }
-
-    private MessageDelivery delivery(Config config) {
-        final boolean packetEvents = this.plugin.getServer().getPluginManager().isPluginEnabled("packetevents");
-        // PacketDelivery is only touched here, so its PacketEvents classes load only when installed.
-        return packetEvents && config.boolOr("use-packetevents", true)
-                ? new PacketDelivery(this.formats)
-                : new AudienceDelivery(this.formats);
     }
 
     private EventPriority priority(Config config) {

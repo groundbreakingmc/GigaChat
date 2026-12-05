@@ -110,8 +110,9 @@ class DefaultFilesTest {
     void theModuleFilesLoad(String language) {
         final Plugin plugin = Stubs.plugin(this.folder.toFile());
         final YamlFiles files = new YamlFiles(plugin, language);
-        final List<String> names = List.of("chat.yml", "mentions.yml", "deletion.yml", "private-messages.yml", "announcements.yml", "filters.yml",
-                "broadcast.yml", "protection.yml", "ignore.yml", "colors.yml", "sounds.yml", "placeholders.yml");
+        final List<String> names = List.of("chat.yml", "mentions.yml", "deletion.yml", "private-messages.yml",
+                "announcements.yml", "broadcast.yml", "filters.yml", "protection.yml", "ignore.yml", "colors.yml",
+                "sounds.yml", "placeholders.yml");
         for (final String name : names) {
             assertDoesNotThrow(() -> files.get(name, 1.0), name);
             assertTrue(Files.exists(this.folder.resolve(name)), name);

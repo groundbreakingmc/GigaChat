@@ -206,13 +206,14 @@ players.
 They lack `gigachat.format.<format>`, or the format was removed.
 
 **There is no delete button.**
-It needs the `gigachat.delete` permission, `deletion` on in `config.yml` → `modules`,
-and `{del}` in the format's message.
+It needs the `gigachat.delete` permission, `deletion` and `chat` or
+`broadcast` on in `config.yml` → `modules`, and `{del}` in the format's
+message.
 
 **After a message was deleted, other plugins' lines vanished from chat.**
 On an offline-mode server GigaChat redraws the chat without the deleted
 message. It brings other plugins' lines back only with PacketEvents installed
-and `use-packetevents` on in `chat.yml`.
+and `use-packetevents` on in `config.yml`.
 
 **`<red>` or other tags show instead of a prefix.**
 The prefixes are written in MiniMessage: turn on
@@ -235,7 +236,7 @@ Raise `listener-priority` in `chat.yml`, so GigaChat checks the message after
 that plugin.
 
 **Another plugin no longer sees or changes chat.**
-Turn off `use-packetevents` in `chat.yml`.
+Turn off `use-packetevents` in `config.yml`.
 
 **Another plugin's command runs instead of GigaChat's, or the other way round.**
 Names in GigaChat's configs take over commands of the same name, vanilla

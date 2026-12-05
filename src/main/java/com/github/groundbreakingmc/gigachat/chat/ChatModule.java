@@ -1,10 +1,7 @@
 package com.github.groundbreakingmc.gigachat.chat;
 
 import com.github.groundbreakingmc.gigachat.GigaChat;
-import com.github.groundbreakingmc.gigachat.chat.deletion.DeleteCommand;
-import com.github.groundbreakingmc.gigachat.chat.deletion.ForeignChatRecorder;
 import com.github.groundbreakingmc.gigachat.chat.deletion.MessageDeletion;
-import com.github.groundbreakingmc.gigachat.chat.delivery.PacketDelivery;
 import com.github.groundbreakingmc.gigachat.chat.channel.Channel;
 import com.github.groundbreakingmc.gigachat.chat.channel.ChannelCommand;
 import com.github.groundbreakingmc.gigachat.chat.clear.ClearCommand;
@@ -44,10 +41,8 @@ public final class ChatModule implements GigaModule, Listener {
     private final GigaChat plugin;
     private final ChatSettingsLoader loader;
     private final ChatListener chatListener;
-    /** Outlives reloads, so the chat histories stay; broadcasts use it too. */
+    /** Remembers chat lines while the deletion module runs. */
     private final MessageDeletion deletion;
-    private final CommandBinding deleteCommand;
-    private final DeleteCommand deleteExecutor;
     private final CommandBinding spyCommand;
     private final SpyCommand spyExecutor;
     private final CommandBinding clearCommand;
@@ -60,8 +55,6 @@ public final class ChatModule implements GigaModule, Listener {
     private final FlagToggleCommand toggleExecutor;
     private final CommandBinding mentionToggleCommand;
     private final FlagToggleCommand mentionToggleExecutor;
-    /** A {@code ForeignChatRecorder} while it records; typed loosely so PacketEvents loads only when used. */
-    private @Nullable Object recorder;
     private final NetworkService network;
     private final ChatProcessor processor;
     private @Nullable Runnable networkSubscription;
@@ -83,8 +76,6 @@ public final class ChatModule implements GigaModule, Listener {
         this.processor = new ChatProcessor(players, plugin.styles(), this.network,
                 new SpyNotifier(players, plugin.formatChoice()), this.lock, this.deletion);
         this.chatListener = new ChatListener(plugin, this.processor, this, this.deletion);
-        this.deleteCommand = new CommandBinding(plugin);
-        this.deleteExecutor = new DeleteCommand(this, this.deletion, this.network);
         this.spyCommand = new CommandBinding(plugin);
         this.spyExecutor = new SpyCommand(this, players, plugin.visibility());
         this.clearCommand = new CommandBinding(plugin);
@@ -168,8 +159,6 @@ public final class ChatModule implements GigaModule, Listener {
         final ChatSettings loaded = this.loader.load(configs, config);
 
         return () -> {
-            if (loaded.deletion() != null) this.deletion.enable(loaded.deletion(), loaded.delivery());
-            else this.deletion.disable();
             this.settings = loaded;
             this.plugin.sounds().serverSound(PlayerSetting.MENTION_SOUND, loaded.mentionSound());
             this.lock.messages(loaded.lockMessages());
@@ -177,7 +166,6 @@ public final class ChatModule implements GigaModule, Listener {
             this.mentionToggleExecutor.messages(loaded.mentionToggleMessages());
 
             this.chatListener.register(loaded.listenerPriority());
-            this.deleteCommand.bind(loaded.deleteCommand(), this.deleteExecutor);
             final CommandCooldown cooldown = configs.commandCooldown();
             this.spyCommand.bind(config.strListOr("spy.command", List.of("chatspy")),
                     cooldown.guard(this.spyExecutor));
@@ -192,7 +180,6 @@ public final class ChatModule implements GigaModule, Listener {
             this.mentionToggleCommand.bind(configs.files().get(ChatSettingsLoader.MENTIONS_FILE, ChatSettingsLoader.VERSION)
                             .strListOr("toggle-command", List.of("mentiontoggle")),
                     cooldown.guard(this.mentionToggleExecutor));
-            this.updateRecorder(loaded);
             if (this.networkSubscription == null) this.start();
         };
     }
@@ -203,9 +190,7 @@ public final class ChatModule implements GigaModule, Listener {
         this.networkSubscription = this.network.subscribe(message -> {
             final ChatSettings settings = this.settings;
             if (message instanceof NetworkMessage.Chat chat) {
-                this.processor.receive(chat, settings, settings.deletion() == null ? null : this.deletion);
-            } else if (message instanceof NetworkMessage.Delete delete && settings.deletion() != null) {
-                this.deletion.delete(this.deletion.idOf(delete.uuid()), delete.deletedBy());
+                this.processor.receive(chat, settings, this.deletion.isEnabled() ? this.deletion : null);
             }
         });
     }
@@ -216,43 +201,18 @@ public final class ChatModule implements GigaModule, Listener {
         this.chatListener.unregister();
         if (this.networkSubscription != null) this.networkSubscription.run();
         this.networkSubscription = null;
-        this.deleteCommand.unbind();
         this.spyCommand.unbind();
         this.clearCommand.unbind();
         this.channelCommand.unbind();
         this.lockCommand.unbind();
         this.toggleCommand.unbind();
         this.mentionToggleCommand.unbind();
-        this.stopRecorder();
-        this.deletion.disable();
         HandlerList.unregisterAll(this);
-    }
-
-    /**
-     * Lines of other plugins can only be seen through PacketEvents, and are only needed while
-     * deletion is on. With the server's API delivering chat, GigaChat's own lines would pass the
-     * recorder too and be remembered twice, so it records only next to the packet delivery.
-     */
-    private void updateRecorder(ChatSettings settings) {
-        final boolean wanted = settings.deletion() != null && settings.delivery() instanceof PacketDelivery;
-        if (!wanted) {
-            this.stopRecorder();
-        } else if (this.recorder == null) {
-            final ForeignChatRecorder recorder = new ForeignChatRecorder(this.deletion);
-            recorder.register();
-            this.recorder = recorder;
-        }
-    }
-
-    private void stopRecorder() {
-        if (this.recorder instanceof ForeignChatRecorder recorder) recorder.unregister();
-        this.recorder = null;
     }
 
     @EventHandler
     private void onQuit(PlayerQuitEvent event) {
         this.settings.channels().forget(event.getPlayer().getUniqueId());
         this.settings.autoReplies().forgetExpired();
-        this.deletion.forget(event.getPlayer().getUniqueId());
     }
 }

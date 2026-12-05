@@ -5,6 +5,7 @@ import com.github.groundbreakingmc.gigachat.admin.AdminModule;
 import com.github.groundbreakingmc.gigachat.announcement.AnnouncementModule;
 import com.github.groundbreakingmc.gigachat.broadcast.BroadcastModule;
 import com.github.groundbreakingmc.gigachat.chat.ChatModule;
+import com.github.groundbreakingmc.gigachat.chat.deletion.DeletionModule;
 import com.github.groundbreakingmc.gigachat.chat.deletion.MessageDeletion;
 import com.github.groundbreakingmc.gigachat.chatgame.ChatGameModule;
 import com.github.groundbreakingmc.gigachat.color.ColorModule;
@@ -129,6 +130,7 @@ public final class GigaChat extends JavaPlugin {
                 new AdminModule(this),
                 new PlaceholderModule(this),
                 new ProtectionModule(this),
+                new DeletionModule(this),
                 new ChatModule(this),
                 new PrivateMessageModule(this),
                 new IgnoreModule(this),

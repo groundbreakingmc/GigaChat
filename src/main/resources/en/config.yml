@@ -15,11 +15,12 @@ modules:
   # Parts of the chat: they work only while chat is on.
   mentions: true
   autoreplies: true
-  deletion: true
   private-messages: true
   ignore: true
   announcements: true
   broadcast: true
+  # Deleting chat messages and broadcasts: works while chat or broadcast is on.
+  deletion: true
   formats: true
   sounds: true
   colors: true
@@ -56,6 +57,11 @@ network:
   # format of this server: personal formats may need values the sender's server did not send.
   # true: everyone sees them in the format they chose; only when all servers have the same formats.
   personal-formats: false
+
+# With PacketEvents installed, encode each chat message once for everyone who sees the same
+# format, instead of once per player. Formats with viewer: or rel: placeholders are still
+# built per player. Turn off if a plugin must see or rewrite chat packets.
+use-packetevents: true
 
 # Minimum time between two uses of one GigaChat command by a player, such as 30s; 0 turns it off.
 # Times in GigaChat's files take a unit: 500ms, 5s, 1.5s, 2m. Each command counts on its own.

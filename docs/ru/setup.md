@@ -204,13 +204,13 @@ message: [ msg, m, w, tell, whisper, pm, t, emsg ]
 У него нет права `gigachat.format.<формат>`, или формат удалён.
 
 **Нет кнопки удаления.**
-Нужны право `gigachat.delete`, `deletion` в `config.yml` → `modules` и `{del}`
-в сообщении формата.
+Нужны право `gigachat.delete`, включённые `deletion` и `chat` или
+`broadcast` в `config.yml` → `modules` и `{del}` в сообщении формата.
 
 **После удаления сообщения из чата пропали строки других плагинов.**
 На сервере в offline-режиме GigaChat перерисовывает чат без удалённого
 сообщения. Чужие строки он возвращает только с установленным PacketEvents
-и включённым `use-packetevents` в `chat.yml`.
+и включённым `use-packetevents` в `config.yml`.
 
 **Вместо префикса видно `<red>` или другие теги.**
 Префиксы записаны в MiniMessage: включите
@@ -234,7 +234,7 @@ message: [ msg, m, w, tell, whisper, pm, t, emsg ]
 позже этого плагина.
 
 **Другой плагин перестал видеть или менять чат.**
-Выключите `use-packetevents` в `chat.yml`.
+Выключите `use-packetevents` в `config.yml`.
 
 **Работает команда другого плагина, а не GigaChat, или наоборот.**
 Имена из конфигов GigaChat забирают одноимённые команды, в том числе

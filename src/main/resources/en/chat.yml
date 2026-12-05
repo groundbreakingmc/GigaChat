@@ -4,11 +4,6 @@
 # GigaChat always sends the message last (MONITOR), so a later cancel still stops it.
 listener-priority: HIGH
 
-# With PacketEvents installed, encode each chat message once for everyone who sees the same
-# format, instead of once per player. Formats with viewer: or rel: placeholders are still
-# built per player. Turn off if a plugin must see or rewrite chat packets.
-use-packetevents: true
-
 # /channel [channel]: choose where messages without a channel symbol go; without an argument,
 # list the channels. Permission: gigachat.command.channel
 # You can also add these, to take them over:

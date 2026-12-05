@@ -51,7 +51,7 @@ public final class ModuleManager {
         final Map<GigaModule, Runnable> loaded = new LinkedHashMap<>();
         final List<String> failed = new ArrayList<>();
         for (final GigaModule module : this.modules) {
-            if (!this.wanted(module, configs)) continue;
+            if (!module.wanted(configs.config())) continue;
             try {
                 loaded.put(module, module.load(configs));
             } catch (RuntimeException e) {
@@ -84,10 +84,6 @@ public final class ModuleManager {
             }
         }
         return failed;
-    }
-
-    private boolean wanted(GigaModule module, SharedConfigs configs) {
-        return !module.canBeDisabled() || configs.config().boolOr("modules." + module.id(), true);
     }
 
     /**

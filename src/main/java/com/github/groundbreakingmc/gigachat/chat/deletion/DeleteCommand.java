@@ -1,7 +1,5 @@
 package com.github.groundbreakingmc.gigachat.chat.deletion;
 
-import com.github.groundbreakingmc.gigachat.chat.ChatModule;
-import com.github.groundbreakingmc.gigachat.chat.ChatSettings;
 import com.github.groundbreakingmc.gigachat.common.network.NetworkMessage;
 import com.github.groundbreakingmc.gigachat.common.network.NetworkService;
 import org.bukkit.command.Command;
@@ -16,20 +14,20 @@ import java.util.UUID;
  * {@code /deletemessage <id>}: deletes a chat message or a broadcast. Moderators normally click
  * the delete button in front of a message, which runs this command with the message's id.
  */
-public final class DeleteCommand implements TabExecutor {
+final class DeleteCommand implements TabExecutor {
 
-    private final ChatModule module;
+    private final DeletionModule module;
     private final MessageDeletion deletion;
     private final NetworkService network;
 
     /**
      * Creates the command.
      *
-     * @param module   the chat module, for its current settings
+     * @param module   the deletion module, for its current settings
      * @param deletion the chat histories
      * @param network  the other servers, which delete the message too
      */
-    public DeleteCommand(@NotNull ChatModule module, @NotNull MessageDeletion deletion,
+    DeleteCommand(@NotNull DeletionModule module, @NotNull MessageDeletion deletion,
                          @NotNull NetworkService network) {
         this.module = module;
         this.deletion = deletion;
@@ -39,14 +37,9 @@ public final class DeleteCommand implements TabExecutor {
     @Override
     public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command,
                              @NotNull String label, @NotNull String @NotNull [] args) {
-        final ChatSettings settings = this.module.settings();
-        final ChatSettings.DeleteMessages messages = settings.deleteMessages();
+        final DeletionModule.Settings settings = this.module.settings();
         if (!sender.hasPermission(MessageDeletion.DELETE_PERMISSION)) {
             sender.sendMessage(settings.common().noPermission());
-            return true;
-        }
-        if (settings.deletion() == null) {
-            sender.sendMessage(messages.disabled());
             return true;
         }
 
@@ -54,11 +47,11 @@ public final class DeleteCommand implements TabExecutor {
         try {
             id = args.length == 1 ? Integer.parseInt(args[0]) : -1;
         } catch (NumberFormatException e) {
-            sender.sendMessage(messages.usage().render(label));
+            sender.sendMessage(settings.usage().render(label));
             return true;
         }
         if (id <= 0) {
-            sender.sendMessage(messages.usage().render(label));
+            sender.sendMessage(settings.usage().render(label));
             return true;
         }
 
@@ -66,7 +59,7 @@ public final class DeleteCommand implements TabExecutor {
         final int redrawn = this.deletion.delete(id, sender.getName());
         // Other servers know the message by its network id; they delete it even if nobody here saw it.
         if (uuid != null) this.network.publish(new NetworkMessage.Delete(uuid, sender.getName()));
-        sender.sendMessage(uuid == null && redrawn == 0 ? messages.notFound() : messages.deleted().render((long) redrawn));
+        sender.sendMessage(uuid == null && redrawn == 0 ? settings.notFound() : settings.deleted().render((long) redrawn));
         return true;
     }
 
