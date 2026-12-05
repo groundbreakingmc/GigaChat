@@ -36,7 +36,7 @@ import java.util.concurrent.atomic.AtomicInteger;
  *
  * <p>Chat messages and broadcasts can be deleted alike; they share one numbering. Lives as long
  * as the plugin, so a reload keeps the histories. The chat module turns deletion on and off, as
- * {@code chat.yml} says; while it is off, nothing is remembered.
+ * {@code config.yml} says; while it is off, nothing is remembered.
  */
 public final class MessageDeletion {
 

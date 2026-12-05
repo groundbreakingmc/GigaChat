@@ -54,7 +54,7 @@ import java.util.UUID;
 
 /**
  * {@code /broadcast <message>}: a message to everyone on the server in a format of its own.
- * Moderators can delete it like a chat message, while deletion is on in {@code chat.yml}.
+ * Moderators can delete it like a chat message, while deletion is on.
  */
 public final class BroadcastModule implements GigaModule, Listener, TabExecutor {
 

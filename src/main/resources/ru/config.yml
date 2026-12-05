@@ -12,9 +12,10 @@ updates:
 # лежат в файле с тем же именем, например mentions.yml; у чата есть ещё папка channels/.
 modules:
   chat: true
+  # Части чата: работают, только пока включён chat.
   mentions: true
-  deletion: true
   autoreplies: true
+  deletion: true
   private-messages: true
   ignore: true
   announcements: true

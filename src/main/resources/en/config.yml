@@ -12,9 +12,10 @@ updates:
 # file of the same name, such as mentions.yml; the chat also has the channels/ folder.
 modules:
   chat: true
+  # Parts of the chat: they work only while chat is on.
   mentions: true
-  deletion: true
   autoreplies: true
+  deletion: true
   private-messages: true
   ignore: true
   announcements: true
