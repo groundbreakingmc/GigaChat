@@ -30,8 +30,9 @@ class MessagesFileTest {
     private static final Pattern SECTION = Pattern.compile("^([a-z-]+):\\s*$");
     private static final Pattern KEY = Pattern.compile("^ {2}([a-z-]+):");
     private static final List<String> FILES = List.of("announcements.yml", "autoreplies.yml", "chat.yml",
-            "chatgame.yml", "config.yml", "emojis.yml", "filters.yml", "formats.yml", "messages.yml",
-            "placeholders.yml", "preferences.yml", "private-messages.yml", "channels/global.yml", "channels/local.yml");
+            "chatgame.yml", "colors.yml", "config.yml", "emojis.yml", "filters.yml", "formats.yml", "ignore.yml",
+            "messages.yml", "placeholders.yml", "private-messages.yml", "sounds.yml", "channels/global.yml",
+            "channels/local.yml");
 
     private static String file(String path) throws IOException {
         try (final InputStream in = MessagesFileTest.class.getClassLoader().getResourceAsStream(path)) {

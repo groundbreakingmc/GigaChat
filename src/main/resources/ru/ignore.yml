@@ -1,0 +1,13 @@
+# /ignore chat <игрок>: не видеть игрока в чате; /ignore private <игрок>: не получать от него
+# личные сообщения; /ignore list: кого вы игнорируете. Та же команда ещё раз снимает игнор.
+
+# Первое имя — команда, остальные — её псевдонимы.
+# Права: gigachat.command.ignore.chat, .private и .list
+# Можно также дописать, чтобы перехватить:
+#   EssentialsX: eignore
+#   Carbon: block
+#   VentureChat: vignore
+command: [ ignore ]
+
+# Не меняйте.
+config-version: 1.0

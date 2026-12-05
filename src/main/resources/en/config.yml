@@ -13,12 +13,12 @@ updates:
 modules:
   chat: true              # chat.yml and the channels/ folder
   private-messages: true  # private-messages.yml
-  ignore: true            # preferences.yml, section ignore
+  ignore: true            # ignore.yml
   announcements: true     # announcements.yml
   broadcast: true         # announcements.yml, section broadcast
   formats: true           # formats.yml
-  sounds: true            # preferences.yml, section sounds
-  colors: true            # preferences.yml, section colors
+  sounds: true            # sounds.yml
+  colors: true            # colors.yml
   protection: true        # filters.yml, section protection
   emoji: true             # emojis.yml
   chatgame: true          # chatgame.yml

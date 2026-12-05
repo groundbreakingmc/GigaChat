@@ -19,8 +19,7 @@ import org.jetbrains.annotations.NotNull;
  */
 public final class IgnoreModule implements GigaModule {
 
-    /** The file that holds the settings, in its {@code ignore} section, beside the other personal settings. */
-    private static final String FILE = "preferences.yml";
+    private static final String FILE = "ignore.yml";
     private static final double VERSION = 1.0;
 
     private final Plugin plugin;

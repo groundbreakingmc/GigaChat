@@ -10,7 +10,7 @@ import net.kyori.adventure.text.Component;
 import java.util.List;
 
 /**
- * The ignore module's settings, from {@code preferences.yml} and the {@code ignore} section of
+ * The ignore module's settings, from {@code ignore.yml} and the {@code ignore} section of
  * {@code messages.yml}. Immutable.
  *
  * @param command                the command name followed by its aliases
@@ -21,7 +21,7 @@ record IgnoreSettings(List<String> command, boolean privateMessagesEnabled, Mess
     static IgnoreSettings load(Config config, SharedConfigs configs) {
         final Texts texts = configs.messageTexts();
         return new IgnoreSettings(
-                config.strListOr("ignore.command", List.of("ignore")),
+                config.strListOr("command", List.of("ignore")),
                 configs.config().boolOr("modules.private-messages", true),
                 new Messages(
                         texts.text("ignore.usage", Texts.single("command")),

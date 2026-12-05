@@ -35,7 +35,7 @@ import java.util.Set;
  * @param network     {@code true} if messages also go to every server of the network
  * @param checks      what a message must pass, in order
  * @param afterSend   what happens once a message is sent
- * @param groupStyles the group styles for {@code {color}} in this channel, or {@code null} for those of preferences.yml
+ * @param groupStyles the group styles for {@code {color}} in this channel, or {@code null} for those of colors.yml
  */
 public record Channel(@NotNull String id,
                       @NotNull Component displayName,

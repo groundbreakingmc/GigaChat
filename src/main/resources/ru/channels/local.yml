@@ -30,9 +30,9 @@ filters: [ chars, caps, spam, words, ads ]
 # Заменять коды эмодзи из emojis.yml, например :heart:, после фильтров.
 emoji: true
 
-# Вид {color} в этом канале в зависимости от прав, как colors.group-styles в preferences.yml: действует
+# Вид {color} в этом канале в зависимости от прав, как group-styles в colors.yml: действует
 # первая подходящая запись, и всё, что игрок не задал через /chatcolor, берётся из неё.
-# Без этого списка используется colors.group-styles из preferences.yml.
+# Без этого списка используется group-styles из colors.yml.
 # group-styles:
 #   - permission: group.vip
 #     color: 'gold'

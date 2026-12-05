@@ -109,13 +109,13 @@ a format name from `formats.yml`; `<player>` is a player name; `<kind>` is `pm`,
 | `format_description_<format>` | `§7Only the name and the message` | The `description` of the format. |
 | **sounds** | | |
 | `sound_<kind>` | `block.note_block.pling` | The key of the sound the player hears: the one chosen with `/chatsound`, or the server's if they did not choose one. Such as `%gigachat_sound_pm%`. If they turned the sound off, it shows `off`. |
-| `sound_<kind>_state` | `own` | Where the sound comes from: `own` when chosen with `/chatsound`, `off` when turned off, `default` when it is the server's sound from `preferences.yml`. |
+| `sound_<kind>_state` | `own` | Where the sound comes from: `own` when chosen with `/chatsound`, `off` when turned off, `default` when it is the server's sound. |
 | `sound_<kind>_volume` | `1.0` | Volume of the sound the player hears. If the sound is off, it is empty. |
 | `sound_<kind>_pitch` | `1.2` | Pitch of the sound the player hears. If the sound is off, it is empty. |
 | `sound_<kind>_name` | `Note Block - Pling` | Name of the sound the player hears, from `sound-names` in `placeholders.yml`; if it has no name there, its key. If the sound is off, it is empty. |
 | **colors** | | |
 | `color`, `style`, `shadow` | `gold`, `bold italic`, `$#000000:80` | The parts of the look the player set with `/chatcolor`, written the way `/chatcolor` takes them. Empty when the part is not set. |
-| `look` | `gold bold $#000000:80` | The look the player's messages actually get: the parts they set, the rest from `group-styles` in `preferences.yml`. |
+| `look` | `gold bold $#000000:80` | The look the player's messages actually get: the parts they set, the rest from `group-styles` in `colors.yml`. |
 | `<part>_legacy` | `&6&l` | `color`, `style`, `shadow` or `look` in `&` codes, such as `%gigachat_look_legacy%`, for plugins that read only them. `&` codes cannot hold a shadow or a gradient: the shadow is left out, and a gradient keeps its first color. |
 | `<part>_mm` | `<gold><bold>` | `color`, `style`, `shadow` or `look` in MiniMessage tags, such as `%gigachat_look_mm%`. |
 | `color_set`, `style_set`, `shadow_set` | `true` | Whether the player has the color, style or shadow set with `/chatcolor`. |

@@ -123,7 +123,7 @@ public final class MessageStyles implements Listener {
     }
 
     /**
-     * Returns the group style of preferences.yml that applies to a player.
+     * Returns the group style of colors.yml that applies to a player.
      *
      * @param player the player
      * @return the first that applies, or {@code null} for none
@@ -134,7 +134,7 @@ public final class MessageStyles implements Listener {
 
     /**
      * Returns the parts of the look a player's messages get: their own, and for the parts they did
-     * not set, those of the first group style of preferences.yml that applies to them.
+     * not set, those of the first group style of colors.yml that applies to them.
      *
      * @param player the player
      * @return the look; {@link Look#NONE} for none
@@ -150,7 +150,7 @@ public final class MessageStyles implements Listener {
     }
 
     /**
-     * Returns the look of a player's messages, with the group styles of preferences.yml.
+     * Returns the look of a player's messages, with the group styles of colors.yml.
      *
      * @param player the player
      * @return the look as {@code style:} reads it; empty for none
@@ -163,7 +163,7 @@ public final class MessageStyles implements Listener {
      * Returns the look of a player's messages.
      *
      * @param player the player
-     * @param groups the group styles to use, such as a channel's; {@code null} for those of preferences.yml
+     * @param groups the group styles to use, such as a channel's; {@code null} for those of colors.yml
      * @return the look as {@code style:} reads it; empty for none
      */
     public @NotNull String of(@NotNull Player player, @Nullable List<GroupStyle> groups) {
@@ -185,7 +185,7 @@ public final class MessageStyles implements Listener {
     }
 
     /**
-     * Replaces the group styles of preferences.yml and forgets the cached looks.
+     * Replaces the group styles of colors.yml and forgets the cached looks.
      *
      * @param groups the styles, the first that applies wins
      */

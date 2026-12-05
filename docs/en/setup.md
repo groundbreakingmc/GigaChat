@@ -25,7 +25,9 @@ something does not work.
 | Filters, punishments, bot protection | `filters.yml` |
 | Message deletion, mentions | `chat.yml` |
 | `/chatlock`, `/clearchat`, `/chatspy` | `chat.yml` |
-| `/chatcolor`, `/chatsound`, `/ignore` | `preferences.yml` |
+| `/chatcolor` | `colors.yml` |
+| `/chatsound` | `sounds.yml` |
+| `/ignore` | `ignore.yml` |
 | Placeholders for menus and scoreboards | `placeholders.yml` |
 | Announcements and `/broadcast` | `announcements.yml` |
 | Auto-replies | `autoreplies.yml` |
@@ -121,7 +123,7 @@ permission: `/chatformat short <player>`.
 
 ### Message colors by group
 
-`preferences.yml` → `colors.group-styles`. The first matching entry applies;
+`colors.yml` → `group-styles`. The first matching entry applies;
 whatever a player set with `/chatcolor` stays theirs.
 
 ```yaml

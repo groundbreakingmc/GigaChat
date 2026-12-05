@@ -30,9 +30,9 @@ filters: [ chars, caps, spam, words, ads ]
 # Replace emoji codes from emojis.yml, such as :heart:, after the filters.
 emoji: true
 
-# The look of {color} by permission in this channel, as colors.group-styles of preferences.yml: the
+# The look of {color} by permission in this channel, as group-styles of colors.yml: the
 # first entry that applies wins, and each part a player did not set with /chatcolor comes from it.
-# Without this list, colors.group-styles of preferences.yml is used.
+# Without this list, group-styles of colors.yml is used.
 # group-styles:
 #   - permission: group.vip
 #     color: 'gold'

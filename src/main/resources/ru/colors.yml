@@ -1,0 +1,35 @@
+# /chatcolor: вид сообщений игрока, который форматы применяют как [{message}](style:{color}).
+# Вид состоит из трёх частей, каждая хранится отдельно:
+#   color:  gold, &6, #ff8800, &#ff8800 или градиент из цветов через -: #ff5555-#5555ff
+#   style:  bold, italic, underlined, strikethrough, obfuscated или &l &o &n &m &k
+#   shadow: $#000000, $000000, $#000000:80 с прозрачностью или градиент из точек через -:
+#           $#000000-#333333. Тени видны на 1.21.4 и новее.
+#
+# /chatcolor                                   показывает ваш вид
+# /chatcolor <токены...> [игрок]               дополняет ваш вид: цвет или тень заменяют заданные,
+#                                              оформление добавляется к заданному: /chatcolor gold,
+#                                              затем /chatcolor bold дают gold bold
+# /chatcolor reset [игрок]                     сбрасывает весь ваш вид
+# /chatcolor reset <части...> [игрок]          сбрасывает только их: color, style, shadow или одно
+#                                              оформление: /chatcolor reset bold
+#
+# Права: gigachat.command.chatcolor (всем), и .others, чтобы задавать вид другого игрока любыми
+# значениями. Для своего вида каждому значению нужно право (по умолчанию у операторов;
+# gigachat.chatcolor.* даёт все): gigachat.chatcolor.color.<название> (и для &0-&f),
+# gigachat.chatcolor.hex, gigachat.chatcolor.gradient (из любых цветов),
+# gigachat.chatcolor.style.<оформление>, gigachat.chatcolor.shadow и gigachat.chatcolor.shadow-gradient.
+command: [ chatcolor ]
+# Вид игроков по правам; действует первая подходящая запись. Части, заданные игроком, заменяют
+# части записи: игрок, задавший только цвет, сохраняет стиль и тень из записи.
+# LuckPerms даёт участникам группы право group.<группа>. Например:
+# group-styles:
+#   - permission: group.admin
+#     color: 'red'
+#     style: 'bold'
+#     shadow: '$#000000:80'
+#   - permission: group.vip
+#     color: '#ffaa00-#ffff55'
+group-styles: [ ]
+
+# Не меняйте.
+config-version: 1.0

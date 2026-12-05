@@ -47,9 +47,7 @@ import java.util.Set;
  */
 public final class SoundModule implements GigaModule, TabExecutor {
 
-    /** The file that holds the settings, under {@value #SECTION}, beside the other personal settings. */
-    private static final String FILE = "preferences.yml";
-    private static final String SECTION = "sounds";
+    private static final String FILE = "sounds.yml";
     private static final double VERSION = 1.0;
     /** The file that holds the names of sounds, which placeholders show. */
     private static final String PLACEHOLDERS_FILE = "placeholders.yml";
@@ -326,7 +324,7 @@ public final class SoundModule implements GigaModule, TabExecutor {
             };
             final Texts texts = configs.messageTexts();
             return new Settings(
-                    config.strListOr(SECTION + ".command", List.of("chatsound")),
+                    config.strListOr("command", List.of("chatsound")),
                     texts.component("sounds.list-header"),
                     texts.text("sounds.list-entry", line),
                     texts.text("sounds.set", line),

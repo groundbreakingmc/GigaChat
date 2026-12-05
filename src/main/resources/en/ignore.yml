@@ -1,0 +1,13 @@
+# /ignore chat <player>: stop seeing a player in chat; /ignore private <player>: stop getting their
+# private messages; /ignore list: whom you ignore. The same command again stops ignoring.
+
+# The first name is the command, the rest are aliases.
+# Permissions: gigachat.command.ignore.chat, .private and .list
+# You can also add these, to take them over:
+#   EssentialsX: eignore
+#   Carbon: block
+#   VentureChat: vignore
+command: [ ignore ]
+
+# Do not change.
+config-version: 1.0

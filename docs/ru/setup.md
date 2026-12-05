@@ -24,7 +24,9 @@
 | Фильтры, наказания, защиту от ботов | `filters.yml` |
 | Удаление сообщений, упоминания | `chat.yml` |
 | `/chatlock`, `/clearchat`, `/chatspy` | `chat.yml` |
-| `/chatcolor`, `/chatsound`, `/ignore` | `preferences.yml` |
+| `/chatcolor` | `colors.yml` |
+| `/chatsound` | `sounds.yml` |
+| `/ignore` | `ignore.yml` |
 | Плейсхолдеры для меню и табло | `placeholders.yml` |
 | Автосообщения и `/broadcast` | `announcements.yml` |
 | Автоответы | `autoreplies.yml` |
@@ -120,7 +122,7 @@ formats:
 
 ### Цвет сообщений по группам
 
-`preferences.yml` → `colors.group-styles`. Действует первая подходящая запись;
+`colors.yml` → `group-styles`. Действует первая подходящая запись;
 то, что игрок задал сам через `/chatcolor`, остаётся его.
 
 ```yaml

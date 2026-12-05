@@ -101,7 +101,7 @@ public final class YamlFiles {
     /**
      * Returns a file of the plugin folder, read on first use in this reload.
      *
-     * @param name    the path inside the plugin folder, such as {@code preferences.yml}
+     * @param name    the path inside the plugin folder, such as {@code colors.yml}
      * @param version the version the jar's file has; every module that reads the file expects the same
      * @return the loaded file
      * @throws ConfigException if the file is not valid YAML

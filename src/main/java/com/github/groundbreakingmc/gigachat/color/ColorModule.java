@@ -49,13 +49,11 @@ import java.util.function.Function;
  *
  * <p>A player setting their own look needs the permission of each value, listed in
  * {@link StyleTokens}; the console and players setting another's look do not. Parts a player did
- * not set come from {@code colors.group-styles} in preferences.yml, or from their channel's in chat.
+ * not set come from {@code group-styles} in colors.yml, or from their channel's in chat.
  */
 public final class ColorModule implements GigaModule, TabExecutor {
 
-    /** The file that holds the settings, under {@value #SECTION}, beside the other personal settings. */
-    private static final String FILE = "preferences.yml";
-    private static final String SECTION = "colors";
+    private static final String FILE = "colors.yml";
     private static final double VERSION = 1.0;
     private static final String PERMISSION = "gigachat.command.chatcolor";
     private static final String OTHERS_PERMISSION = "gigachat.command.chatcolor.others";
@@ -407,8 +405,8 @@ public final class ColorModule implements GigaModule, TabExecutor {
         static Settings load(Config config, SharedConfigs configs) {
             final Texts texts = configs.messageTexts();
             return new Settings(
-                    config.strListOr(SECTION + ".command", List.of("chatcolor")),
-                    Objects.requireNonNullElse(MessageStyles.loadGroups(config, SECTION + ".group-styles"), List.of()),
+                    config.strListOr("command", List.of("chatcolor")),
+                    Objects.requireNonNullElse(MessageStyles.loadGroups(config, "group-styles"), List.of()),
                     texts.text("colors.current", Line.PLACEHOLDERS),
                     texts.text("colors.none", Line.PLACEHOLDERS),
                     texts.text("colors.part", Line.PLACEHOLDERS),

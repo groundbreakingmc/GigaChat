@@ -111,7 +111,7 @@ class DefaultFilesTest {
         final Plugin plugin = Stubs.plugin(this.folder.toFile());
         final YamlFiles files = new YamlFiles(plugin, language);
         final List<String> names = List.of("chat.yml", "private-messages.yml", "announcements.yml", "filters.yml",
-                "preferences.yml", "placeholders.yml");
+                "ignore.yml", "colors.yml", "sounds.yml", "placeholders.yml");
         for (final String name : names) {
             assertDoesNotThrow(() -> files.get(name, 1.0), name);
             assertTrue(Files.exists(this.folder.resolve(name)), name);
@@ -136,14 +136,13 @@ class DefaultFilesTest {
         assertFalse(announcements.strListOr("broadcast.command", List.of()).isEmpty());
         final Config filters = files.get("filters.yml", 1.0);
         assertFalse(filters.strListOr("protection.allowed-commands", List.of()).isEmpty());
-        final Config preferences = files.get("preferences.yml", 1.0);
-        assertDoesNotThrow(() -> MessageStyles.loadGroups(preferences, "colors.group-styles"));
-        for (final String name : List.of("preferences.yml", "channels/local.yml")) {
+        assertDoesNotThrow(() -> MessageStyles.loadGroups(files.get("colors.yml", 1.0), "group-styles"));
+        for (final String name : List.of("colors.yml", "channels/local.yml")) {
             final var groups = MessageStyles.loadGroups(this.example(language + '/' + name, "group-styles"), "group-styles");
             assertFalse(Objects.requireNonNull(groups).isEmpty(), name);
         }
-        for (final String section : List.of("ignore", "sounds", "colors")) {
-            assertFalse(preferences.strListOr(section + ".command", List.of()).isEmpty(), section);
+        for (final String name : List.of("ignore.yml", "sounds.yml", "colors.yml")) {
+            assertFalse(files.get(name, 1.0).strListOr("command", List.of()).isEmpty(), name);
         }
     }
 
