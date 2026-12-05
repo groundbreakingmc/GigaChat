@@ -1,0 +1,16 @@
+# Deleting messages. A moderator with gigachat.delete gets a button where a chat or broadcast
+# format of formats.yml writes {del}, in the look of its delete-button; clicking it, or
+# /deletemessage <id>, removes the message from the chat of everyone who saw it.
+# Players simply stop seeing it; players with gigachat.delete.see keep it, painted in
+# deleted-color, with who deleted it on hover.
+# The client cannot delete messages of an offline-mode server, so GigaChat redraws the chat:
+# it remembers the last 100 lines of each player and sends them again without the message.
+# With PacketEvents and use-packetevents in chat.yml, lines of other plugins are remembered and redrawn too;
+# without, only GigaChat's chat messages come back.
+# You can also add these, to take them over:
+#   VentureChat: removemessage
+command: [ deletemessage ]
+deleted-color: '#a87b7b'
+
+# Do not change.
+config-version: 1.0

@@ -23,7 +23,8 @@
 | Личные сообщения | `private-messages.yml` |
 | Фильтры и наказания | `filters.yml` |
 | Защиту от ботов и новичков | `protection.yml` |
-| Удаление сообщений, упоминания | `chat.yml` |
+| Упоминания | `mentions.yml` |
+| Удаление сообщений | `deletion.yml` |
 | `/chatlock`, `/clearchat`, `/chatspy` | `chat.yml` |
 | `/chatcolor` | `colors.yml` |
 | `/chatsound` | `sounds.yml` |
@@ -200,7 +201,7 @@ message: [ msg, m, w, tell, whisper, pm, t, emsg ]
 У него нет права `gigachat.format.<формат>`, или формат удалён.
 
 **Нет кнопки удаления.**
-Нужны право `gigachat.delete`, `deletion.enable` в `chat.yml` и `{del}`
+Нужны право `gigachat.delete`, `deletion` в `config.yml` → `modules` и `{del}`
 в сообщении формата.
 
 **После удаления сообщения из чата пропали строки других плагинов.**

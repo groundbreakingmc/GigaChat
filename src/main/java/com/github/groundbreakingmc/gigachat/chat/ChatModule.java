@@ -189,7 +189,8 @@ public final class ChatModule implements GigaModule, Listener {
                     cooldown.guard(this.lock));
             this.toggleCommand.bind(config.strListOr("toggle-command", List.of("chattoggle")),
                     cooldown.guard(this.toggleExecutor));
-            this.mentionToggleCommand.bind(config.strListOr("mentions.toggle-command", List.of("mentiontoggle")),
+            this.mentionToggleCommand.bind(configs.files().get(ChatSettingsLoader.MENTIONS_FILE, ChatSettingsLoader.VERSION)
+                            .strListOr("toggle-command", List.of("mentiontoggle")),
                     cooldown.guard(this.mentionToggleExecutor));
             this.updateRecorder(loaded);
             if (this.networkSubscription == null) this.start();

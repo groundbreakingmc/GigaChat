@@ -30,7 +30,7 @@ import java.util.regex.PatternSyntaxException;
  */
 public final class AutoReplies {
 
-    /** No replies, while {@code autoreplies.yml} has none. */
+    /** No replies, while auto-replies are off in {@code config.yml} or {@code autoreplies.yml} has none. */
     public static final AutoReplies NONE = new AutoReplies(List.of());
 
     private static final String FILE = "autoreplies.yml";
@@ -66,7 +66,6 @@ public final class AutoReplies {
     public static @NotNull AutoReplies load(@NotNull YamlFiles files, @NotNull Logger logger,
                                             @NotNull Integrations integrations, boolean miniMessagePrefixes) {
         final Config config = files.get(FILE, VERSION);
-        if (!config.boolOr("enable", true)) return NONE;
         final Placeholders<Player> placeholders = Placeholders.<Player>builder(integrations, miniMessagePrefixes)
                 .sender(player -> player)
                 .build();

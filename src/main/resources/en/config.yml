@@ -12,6 +12,9 @@ updates:
 # Changes apply on /gigachat reload. Next to each module: where its settings are.
 modules:
   chat: true              # chat.yml and the channels/ folder
+  mentions: true          # mentions.yml
+  deletion: true          # deletion.yml
+  autoreplies: true       # autoreplies.yml
   private-messages: true  # private-messages.yml
   ignore: true            # ignore.yml
   announcements: true     # announcements.yml

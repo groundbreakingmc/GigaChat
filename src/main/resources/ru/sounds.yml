@@ -1,6 +1,6 @@
 # /chatsound <pm|mention|broadcast> <звук|off|reset> [игрок]: собственный звук игрока для личного
 # сообщения, упоминания или объявления. 'reset' возвращает звук сервера: sound в
-# private-messages.yml, mentions.sound в chat.yml или sound в broadcast.yml.
+# private-messages.yml, sound в mentions.yml или sound в broadcast.yml.
 # Права: gigachat.command.chatsound, и .others, чтобы менять звуки другого игрока.
 command: [ chatsound ]
 

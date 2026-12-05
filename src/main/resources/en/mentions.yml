@@ -1,0 +1,18 @@
+# @name in a message highlights the player and notifies them.
+# false: a player's name alone mentions them too, as in "hi Steve". The highlight shows @ in
+# front only where it was written.
+require-at: true
+# The look of @name: tokens as /chatcolor takes them, separated by spaces, such as yellow,
+# gold bold, &e or yellow $#000000:80 with a shadow.
+color: 'yellow'
+# Played to the mentioned player: key;volume;pitch. Leave empty for no sound.
+sound: 'entity.experience_orb.pickup;1.0;1.0'
+# /mentiontoggle: a player turns the sound and the action bar of their mentions off or on.
+# Permission: gigachat.command.mentiontoggle
+# You can also add these, to take them over:
+#   ChatManager: togglementions
+#   ChatChat: togglemention, toggleping
+toggle-command: [ mentiontoggle ]
+
+# Do not change.
+config-version: 1.0

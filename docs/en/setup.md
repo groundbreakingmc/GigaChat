@@ -24,7 +24,8 @@ something does not work.
 | Private messages | `private-messages.yml` |
 | Filters and punishments | `filters.yml` |
 | Protection against bots and new players | `protection.yml` |
-| Message deletion, mentions | `chat.yml` |
+| Mentions | `mentions.yml` |
+| Message deletion | `deletion.yml` |
 | `/chatlock`, `/clearchat`, `/chatspy` | `chat.yml` |
 | `/chatcolor` | `colors.yml` |
 | `/chatsound` | `sounds.yml` |
@@ -202,7 +203,7 @@ players.
 They lack `gigachat.format.<format>`, or the format was removed.
 
 **There is no delete button.**
-It needs the `gigachat.delete` permission, `deletion.enable` in `chat.yml`,
+It needs the `gigachat.delete` permission, `deletion` on in `config.yml` → `modules`,
 and `{del}` in the format's message.
 
 **After a message was deleted, other plugins' lines vanished from chat.**

@@ -10,9 +10,6 @@
 #                 всех при 'to: everyone'
 #   reply         ответ; плейсхолдеры автора: {sender:name}, {sender:prefix}, ...
 
-# false: ни на одно сообщение не отвечать.
-enable: true
-
 replies:
   - match: '\b(?:ip|address|айпи|адрес)\b'
     to: sender

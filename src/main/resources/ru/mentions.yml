@@ -1,0 +1,18 @@
+# @ник в сообщении — упоминание: игрок подсвечивается и получает уведомление.
+# false: упоминанием считается и просто ник игрока, как в «привет Steve». Подсветка показывает @
+# перед ником только там, где его написали.
+require-at: true
+# Вид @ника: токены в том виде, как их принимает /chatcolor, через пробел, например yellow,
+# gold bold, &e или yellow $#000000:80 с тенью.
+color: 'yellow'
+# Звук для упомянутого игрока: ключ;громкость;высота. Оставьте пустым, чтобы звука не было.
+sound: 'entity.experience_orb.pickup;1.0;1.0'
+# /mentiontoggle: игрок выключает или включает звук и сообщение над хотбаром при упоминаниях.
+# Право: gigachat.command.mentiontoggle
+# Можно также дописать, чтобы перехватить:
+#   ChatManager: togglementions
+#   ChatChat: togglemention, toggleping
+toggle-command: [ mentiontoggle ]
+
+# Не меняйте.
+config-version: 1.0

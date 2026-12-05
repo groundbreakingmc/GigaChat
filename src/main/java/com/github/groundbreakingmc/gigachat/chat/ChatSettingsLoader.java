@@ -51,13 +51,17 @@ import java.util.Map;
 import java.util.Locale;
 
 /**
- * Reads {@code chat.yml} and every file in {@code channels/}. Missing channel files are created
- * from the jar.
+ * Reads {@code chat.yml}, {@code mentions.yml}, {@code deletion.yml} and every file in
+ * {@code channels/}. Missing channel files are created from the jar.
  */
 final class ChatSettingsLoader {
 
     /** The chat module's settings file. */
     static final String FILE = "chat.yml";
+    /** The settings of mentions, switched on or off as {@code mentions} in {@code config.yml}. */
+    static final String MENTIONS_FILE = "mentions.yml";
+    /** The settings of message deletion, switched on or off as {@code deletion} in {@code config.yml}. */
+    private static final String DELETION_FILE = "deletion.yml";
     static final double VERSION = 1.0;
     private static final String CHANNELS_FOLDER = "channels";
     private static final List<String> DEFAULT_CHANNELS = List.of("local.yml", "global.yml");
@@ -95,8 +99,10 @@ final class ChatSettingsLoader {
      */
     ChatSettings load(SharedConfigs configs, Config config) {
         final ChatMessages messages = ChatMessages.load(configs);
-        final Mentions mentions = config.boolOr("mentions.enable", true)
-                ? new Mentions(mentionLook(config), this.visibility, config.boolOr("mentions.require-at", true))
+        final Config mentionsConfig = configs.files().get(MENTIONS_FILE, VERSION);
+        final Config deletionConfig = configs.files().get(DELETION_FILE, VERSION);
+        final Mentions mentions = configs.config().boolOr("modules.mentions", true)
+                ? new Mentions(mentionLook(mentionsConfig), this.visibility, mentionsConfig.boolOr("require-at", true))
                 : null;
         final AfterSendAction mentionNotice = mentions == null ? null : new MentionNotice(
                 configs.messages().strOr("chat.mention-action-bar", "").isEmpty()
@@ -111,11 +117,11 @@ final class ChatSettingsLoader {
                 new ChannelRegistry(this.loadChannels(messages, configs, placeholders, mentionNotice)),
                 this.delivery(config),
                 mentions,
-                mentions == null ? null : Sounds.read(config, "mentions.sound"),
+                mentions == null ? null : Sounds.read(mentionsConfig, "sound"),
                 placeholders,
                 configs.body(),
-                this.deletion(configs, config),
-                config.strListOr("deletion.command", List.of("deletemessage")),
+                this.deletion(configs, deletionConfig),
+                deletionConfig.strListOr("command", List.of("deletemessage")),
                 new ChatSettings.DeleteMessages(
                         texts.text("chat.delete-usage", Texts.single("command")),
                         texts.text("chat.deleted", key -> key.equals("players")
@@ -127,8 +133,10 @@ final class ChatSettingsLoader {
                 texts.text("chat.no-channel-access", key -> key.equals("channel")
                         ? (channel, value) -> value.component(channel)
                         : null),
-                AutoReplies.load(configs.files(), this.plugin.getLogger(), this.integrations,
-                        configs.config().boolOr("placeholders.minimessage-prefixes", false)),
+                configs.config().boolOr("modules.autoreplies", true)
+                        ? AutoReplies.load(configs.files(), this.plugin.getLogger(), this.integrations,
+                                configs.config().boolOr("placeholders.minimessage-prefixes", false))
+                        : AutoReplies.NONE,
                 configs.common().emptyMessage(),
                 SpyCommand.Messages.load(configs),
                 ClearCommand.Messages.load(configs),
@@ -143,15 +151,15 @@ final class ChatSettingsLoader {
     }
 
     private MessageDeletion.@Nullable Settings deletion(SharedConfigs configs, Config config) {
-        if (!config.boolOr("deletion.enable", true)) return null;
-        final String rawColor = config.strOr("deletion.deleted-color", "#a87b7b");
+        if (!configs.config().boolOr("modules.deletion", true)) return null;
+        final String rawColor = config.strOr("deleted-color", "#a87b7b");
         final TextColor color = TextColor.fromHexString(rawColor);
         if (color == null) {
-            throw config.error("deletion.deleted-color","must be a color like #a87b7b, got '" + rawColor + "'");
+            throw config.error("deleted-color","must be a color like #a87b7b, got '" + rawColor + "'");
         }
-        final List<String> command = config.strListOr("deletion.command", List.of("deletemessage"));
+        final List<String> command = config.strListOr("command", List.of("deletemessage"));
         if (command.isEmpty() || command.get(0).isBlank()) {
-            throw config.error("deletion.command","must name the command the delete button runs");
+            throw config.error("command","must name the command the delete button runs");
         }
         return new MessageDeletion.Settings(
                 configs.formats().deleteButtons(),
@@ -234,11 +242,11 @@ final class ChatSettingsLoader {
         );
     }
 
-    /** A mention as shown, such as {@code @name}, in the style of {@code mentions.color}. */
+    /** A mention as shown, such as {@code @name}, in the style of {@code color} in {@code mentions.yml}. */
     private static Text<String> mentionLook(Config config) {
-        final String typed = config.strOr("mentions.color", "yellow");
+        final String typed = config.strOr("color", "yellow");
         final String style = MessageStyles.parse(typed);
-        if (style == null) throw config.error("mentions.color", "'" + typed + "' is not a style");
+        if (style == null) throw config.error("color", "'" + typed + "' is not a style");
         return Text.of("[{name}](style:\"" + style + "\")", Texts.single("name"));
     }
 

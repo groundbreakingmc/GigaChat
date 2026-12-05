@@ -110,7 +110,7 @@ class DefaultFilesTest {
     void theModuleFilesLoad(String language) {
         final Plugin plugin = Stubs.plugin(this.folder.toFile());
         final YamlFiles files = new YamlFiles(plugin, language);
-        final List<String> names = List.of("chat.yml", "private-messages.yml", "announcements.yml", "filters.yml",
+        final List<String> names = List.of("chat.yml", "mentions.yml", "deletion.yml", "private-messages.yml", "announcements.yml", "filters.yml",
                 "broadcast.yml", "protection.yml", "ignore.yml", "colors.yml", "sounds.yml", "placeholders.yml");
         for (final String name : names) {
             assertDoesNotThrow(() -> files.get(name, 1.0), name);
@@ -123,10 +123,11 @@ class DefaultFilesTest {
             }
         }
 
-        final Config chat = files.get("chat.yml", 1.0);
-        assertNotNull(MessageStyles.parse(chat.strOr("mentions.color", "")));
-        assertNotNull(Sounds.read(chat, "mentions.sound"));
-        assertFalse(chat.strListOr("mentions.toggle-command", List.of()).isEmpty());
+        final Config mentions = files.get("mentions.yml", 1.0);
+        assertNotNull(MessageStyles.parse(mentions.strOr("color", "")));
+        assertNotNull(Sounds.read(mentions, "sound"));
+        assertFalse(mentions.strListOr("toggle-command", List.of()).isEmpty());
+        assertFalse(files.get("deletion.yml", 1.0).strListOr("command", List.of()).isEmpty());
         final Config privateMessages = files.get("private-messages.yml", 1.0);
         assertNotNull(Sounds.read(privateMessages, "sound"));
         final SharedConfigs configs = SharedConfigs.load(this.installed(language), new FilterLoader(plugin, null));

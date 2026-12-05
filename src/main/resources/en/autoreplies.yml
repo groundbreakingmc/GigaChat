@@ -10,9 +10,6 @@
 #                 everyone with 'to: everyone'
 #   reply         the answer; placeholders of the author: {sender:name}, {sender:prefix}, ...
 
-# false: no message is answered.
-enable: true
-
 replies:
   - match: '\b(?:ip|address|айпи|адрес)\b'
     to: sender
