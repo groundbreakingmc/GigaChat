@@ -8,23 +8,23 @@ updates:
   # Также скачивать её, чтобы установить при следующем перезапуске. Если false, скачать можно через /gigachat update.
   auto-download: false
 
-# Включение и выключение модулей целиком. Выключенный модуль не регистрирует слушатели и команды.
-# Изменения применяются по /gigachat reload. Рядом с каждым модулем — где лежат его настройки.
+# Включение и выключение функций; изменения применяются по /gigachat reload. Настройки каждой
+# лежат в файле с тем же именем, например mentions.yml; у чата есть ещё папка channels/.
 modules:
-  chat: true              # chat.yml и папка channels/
-  mentions: true          # mentions.yml
-  deletion: true          # deletion.yml
-  autoreplies: true       # autoreplies.yml
-  private-messages: true  # private-messages.yml
-  ignore: true            # ignore.yml
-  announcements: true     # announcements.yml
-  broadcast: true         # broadcast.yml
-  formats: true           # formats.yml
-  sounds: true            # sounds.yml
-  colors: true            # colors.yml
-  protection: true        # protection.yml
-  emojis: true            # emojis.yml
-  chatgame: true          # chatgame.yml
+  chat: true
+  mentions: true
+  deletion: true
+  autoreplies: true
+  private-messages: true
+  ignore: true
+  announcements: true
+  broadcast: true
+  formats: true
+  sounds: true
+  colors: true
+  protection: true
+  emojis: true
+  chatgame: true
 
 # Где хранятся данные игроков: списки игнора, слежка за ЛС. Изменения применяются после перезапуска сервера.
 storage:

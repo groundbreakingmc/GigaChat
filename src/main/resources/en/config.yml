@@ -8,23 +8,23 @@ updates:
   # Also download it, to install on the next restart. If false, /gigachat update downloads it.
   auto-download: false
 
-# Switch whole modules on or off. A switched-off module registers no listeners or commands.
-# Changes apply on /gigachat reload. Next to each module: where its settings are.
+# Switch features on or off; changes apply on /gigachat reload. The settings of each are in the
+# file of the same name, such as mentions.yml; the chat also has the channels/ folder.
 modules:
-  chat: true              # chat.yml and the channels/ folder
-  mentions: true          # mentions.yml
-  deletion: true          # deletion.yml
-  autoreplies: true       # autoreplies.yml
-  private-messages: true  # private-messages.yml
-  ignore: true            # ignore.yml
-  announcements: true     # announcements.yml
-  broadcast: true         # broadcast.yml
-  formats: true           # formats.yml
-  sounds: true            # sounds.yml
-  colors: true            # colors.yml
-  protection: true        # protection.yml
-  emojis: true            # emojis.yml
-  chatgame: true          # chatgame.yml
+  chat: true
+  mentions: true
+  deletion: true
+  autoreplies: true
+  private-messages: true
+  ignore: true
+  announcements: true
+  broadcast: true
+  formats: true
+  sounds: true
+  colors: true
+  protection: true
+  emojis: true
+  chatgame: true
 
 # Where player data is saved: ignore lists, social spy. Changes apply after a server restart.
 storage:

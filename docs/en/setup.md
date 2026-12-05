@@ -15,6 +15,9 @@ something does not work.
 
 ## Where things are
 
+Each module in `config.yml` → `modules` keeps its settings in the file of the
+same name, such as `mentions.yml`.
+
 | I want to set up | File |
 |---|---|
 | Turning a module on or off | `config.yml` → `modules` |
