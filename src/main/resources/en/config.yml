@@ -1,3 +1,6 @@
+# Every file is explained by its comments; how they fit together and ready recipes:
+# https://github.com/groundbreakingmc/GigaChat/blob/main/docs/en/setup.md
+
 # The language of the files GigaChat creates, and of the settings it adds to them on an update:
 # en or ru. Changing it does not translate the files that already exist.
 language: en
@@ -79,14 +82,12 @@ logs:
 # common.link in messages.yml.
 # Players with gigachat.color.<code> may use that & code in their messages, such as
 # gigachat.color.c for &c or gigachat.color.l for &l; gigachat.color.hex allows &#RRGGBB.
-links:
-  enable: true
+clickable-links: true
 
-placeholders:
-  # How prefixes and suffixes from Vault or LuckPerms are written:
-  # false: with & codes, &#RRGGBB for hex colors; true: in MiniMessage, <red>, <#ff5555>.
-  # Formats themselves always use GikyMessage; this only changes prefix and suffix values.
-  minimessage-prefixes: false
+# How prefixes and suffixes from Vault or LuckPerms are written:
+# false: with & codes, &#RRGGBB for hex colors; true: in MiniMessage, <red>, <#ff5555>.
+# Formats themselves always use GikyMessage; this only changes prefix and suffix values.
+minimessage-prefixes: false
 
 # Do not change.
 config-version: 1.0

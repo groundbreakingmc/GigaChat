@@ -56,7 +56,7 @@ record PrivateMessageSettings(List<String> messageCommand,
         final Logger logger = plugin.getLogger();
         final Texts texts = configs.messageTexts();
         final Placeholders<PrivateMessage> placeholders = PrivateMessage.placeholders(integrations,
-                configs.config().boolOr("placeholders.minimessage-prefixes", false));
+                configs.config().boolOr("minimessage-prefixes", false));
 
         final List<MessageCheck> checks = new ArrayList<>();
         checks.add(lock.check());

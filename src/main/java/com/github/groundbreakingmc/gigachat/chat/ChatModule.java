@@ -167,9 +167,9 @@ public final class ChatModule implements GigaModule, Listener {
 
             this.chatListener.register(loaded.listenerPriority());
             final CommandCooldown cooldown = configs.commandCooldown();
-            this.spyCommand.bind(config.strListOr("spy.command", List.of("chatspy")),
+            this.spyCommand.bind(config.strListOr("spy-command", List.of("chatspy")),
                     cooldown.guard(this.spyExecutor));
-            this.clearCommand.bind(config.strListOr("clear.command", List.of("clearchat")),
+            this.clearCommand.bind(config.strListOr("clear-command", List.of("clearchat")),
                     cooldown.guard(this.clearExecutor));
             this.channelCommand.bind(config.strListOr("channel-command", List.of("channel")),
                     cooldown.guard(this.channelExecutor));

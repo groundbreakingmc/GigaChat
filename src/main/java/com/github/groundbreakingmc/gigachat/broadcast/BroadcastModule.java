@@ -258,7 +258,7 @@ public final class BroadcastModule implements GigaModule, Listener, TabExecutor 
             final Config config = configs.files().get(FILE, VERSION);
             final Texts texts = configs.messageTexts();
             final Placeholders<Broadcast> placeholders = Placeholders.<Broadcast>builder(integrations,
-                            configs.config().boolOr("placeholders.minimessage-prefixes", false))
+                            configs.config().boolOr("minimessage-prefixes", false))
                     .sender(Broadcast::sender, Broadcast::values)
                     .own("color", (broadcast, value) -> value.text(broadcast.style()))
                     .own("message", (broadcast, value) -> {

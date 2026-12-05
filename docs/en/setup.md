@@ -217,7 +217,7 @@ and `use-packetevents` on in `config.yml`.
 
 **`<red>` or other tags show instead of a prefix.**
 The prefixes are written in MiniMessage: turn on
-`placeholders.minimessage-prefixes` in `config.yml`.
+`minimessage-prefixes` in `config.yml`.
 
 **A player cannot write right after joining.**
 That is the bot protection: they have to walk a block first. The setting is

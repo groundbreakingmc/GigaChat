@@ -40,7 +40,7 @@ record AnnouncementSettings(long intervalMillis, boolean random, List<String> to
 
         // The player of an announcement is the one who receives it.
         final Placeholders<Player> placeholders = Placeholders.<Player>builder(integrations,
-                config.boolOr("placeholders.minimessage-prefixes", false)).viewer(player -> player).build();
+                config.boolOr("minimessage-prefixes", false)).viewer(player -> player).build();
 
         final List<Announcement> announcements = new ArrayList<>();
         for (final Config entry : file.sectionListOr("announcements", List.of())) {

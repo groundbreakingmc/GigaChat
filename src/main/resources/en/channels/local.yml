@@ -40,10 +40,13 @@ emoji: true
 #     shadow: '$#000000:80'
 
 # Which messages of formats.yml this channel uses; each player sees them in the format they chose.
-# A format without the named message uses the one in brackets instead.
-format: chat               # (chat)
-spy-format: chat-spy       # (chat-spy): for players who spy on the channel
-network-format: chat-network  # (format above, then chat): for messages from other servers
+# A format that lacks the named message uses another: network-format falls back to format, and
+# format and spy-format to chat and chat-spy.
+format: chat
+# For players who spy on the channel.
+spy-format: chat-spy
+# For messages from other servers.
+network-format: chat-network
 
 # Tell the sender when no other player received the message.
 no-one-heard:

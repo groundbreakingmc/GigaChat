@@ -1,3 +1,6 @@
+# Каждый файл объяснён своими комментариями; как они связаны, и готовые рецепты:
+# https://github.com/groundbreakingmc/GigaChat/blob/main/docs/ru/setup.md
+
 # Язык файлов, которые создаёт GigaChat, и настроек, которые он добавляет в них при обновлении:
 # en или ru. Смена языка не переводит уже существующие файлы.
 language: ru
@@ -79,14 +82,12 @@ logs:
 # common.link в messages.yml.
 # Игроки с gigachat.color.<код> могут использовать этот &-код в сообщениях, например
 # gigachat.color.c для &c или gigachat.color.l для &l; gigachat.color.hex разрешает &#RRGGBB.
-links:
-  enable: true
+clickable-links: true
 
-placeholders:
-  # Как записаны префиксы и суффиксы из Vault или LuckPerms:
-  # false: &-кодами, &#RRGGBB для hex-цветов; true: в MiniMessage, <red>, <#ff5555>.
-  # Сами форматы всегда используют GikyMessage; это влияет только на значения префиксов и суффиксов.
-  minimessage-prefixes: false
+# Как записаны префиксы и суффиксы из Vault или LuckPerms:
+# false: &-кодами, &#RRGGBB для hex-цветов; true: в MiniMessage, <red>, <#ff5555>.
+# Сами форматы всегда используют GikyMessage; это влияет только на значения префиксов и суффиксов.
+minimessage-prefixes: false
 
 # Не меняйте.
 config-version: 1.0

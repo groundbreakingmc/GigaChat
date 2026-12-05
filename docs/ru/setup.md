@@ -214,7 +214,7 @@ message: [ msg, m, w, tell, whisper, pm, t, emsg ]
 
 **Вместо префикса видно `<red>` или другие теги.**
 Префиксы записаны в MiniMessage: включите
-`placeholders.minimessage-prefixes` в `config.yml`.
+`minimessage-prefixes` в `config.yml`.
 
 **Игрок не может писать сразу после входа.**
 Это защита от ботов: сначала нужно пройти блок. Настройка —

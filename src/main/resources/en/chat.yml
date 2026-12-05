@@ -16,6 +16,7 @@ channel-command: [ channel, ch ]
 # You can also add these, to take them over:
 #   DeluxeChat: gtoggle, globaltoggle
 toggle-command: [ chattoggle, togglechat ]
+
 # /chatlock: closes the public chat, private messages and /broadcast for every player until used
 # again or the server restarts. The console can still broadcast.
 # Permission: gigachat.command.chatlock; players with gigachat.bypass.chatlock can still write.
@@ -26,20 +27,18 @@ lock-command: [ chatlock, disablechat ]
 
 # /chatspy <channel> [player]: get a channel's messages one would not receive, such as a local
 # chat far away. Permissions: gigachat.command.chatspy, and .others to switch it for another player.
-spy:
-  # You can also add these, to take them over:
-  #   ChatControl, Carbon: spy
-  #   VentureChat: spy, vspy
-  #   HuskChat: localspy
-  command: [ chatspy ]
+# You can also add these, to take them over:
+#   ChatControl, Carbon: spy
+#   VentureChat: spy, vspy
+#   HuskChat: localspy
+spy-command: [ chatspy ]
 
 # /clearchat: pushes everyone's chat away with blank lines and says who cleared it.
 # Permission: gigachat.command.clearchat; players with gigachat.bypass.clearchat keep their chat.
-clear:
-  # You can also add these, to take them over:
-  #   Carbon: chatclear
-  #   VentureChat: vclearchat
-  command: [ clearchat, cc ]
+# You can also add these, to take them over:
+#   Carbon: chatclear
+#   VentureChat: vclearchat
+clear-command: [ clearchat, cc ]
 
 # Do not change.
 config-version: 1.0

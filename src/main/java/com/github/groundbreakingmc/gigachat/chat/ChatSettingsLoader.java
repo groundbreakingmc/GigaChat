@@ -102,7 +102,7 @@ final class ChatSettingsLoader {
                         : configs.messageTexts().text("chat.mention-action-bar", Texts.single("name")),
                 this.sounds, this.players);
         final Placeholders<ChatView> placeholders = ChatView.placeholders(this.integrations,
-                configs.config().boolOr("placeholders.minimessage-prefixes", false));
+                configs.config().boolOr("minimessage-prefixes", false));
         final Texts texts = configs.messageTexts();
         return new ChatSettings(
                 this.priority(config),
@@ -117,7 +117,7 @@ final class ChatSettingsLoader {
                         : null),
                 configs.config().boolOr("modules.autoreplies", true)
                         ? AutoReplies.load(configs.files(), this.plugin.getLogger(), this.integrations,
-                                configs.config().boolOr("placeholders.minimessage-prefixes", false))
+                                configs.config().boolOr("minimessage-prefixes", false))
                         : AutoReplies.NONE,
                 configs.common().emptyMessage(),
                 SpyCommand.Messages.load(configs),

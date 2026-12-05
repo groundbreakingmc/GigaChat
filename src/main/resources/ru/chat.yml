@@ -16,6 +16,7 @@ channel-command: [ channel, ch ]
 # Можно также дописать, чтобы перехватить:
 #   DeluxeChat: gtoggle, globaltoggle
 toggle-command: [ chattoggle, togglechat ]
+
 # /chatlock: закрывает общий чат, личные сообщения и /broadcast для всех игроков до повторного
 # использования или перезапуска сервера. Консоль по-прежнему может делать объявления.
 # Право: gigachat.command.chatlock; игроки с gigachat.bypass.chatlock по-прежнему могут писать.
@@ -26,20 +27,18 @@ lock-command: [ chatlock, disablechat ]
 
 # /chatspy <канал> [игрок]: слежка за каналом — получать сообщения канала, которые иначе не дошли бы,
 # например из далёкого локального чата. Права: gigachat.command.chatspy и .others, чтобы переключать её другому игроку.
-spy:
-  # Можно также дописать, чтобы перехватить:
-  #   ChatControl, Carbon: spy
-  #   VentureChat: spy, vspy
-  #   HuskChat: localspy
-  command: [ chatspy ]
+# Можно также дописать, чтобы перехватить:
+#   ChatControl, Carbon: spy
+#   VentureChat: spy, vspy
+#   HuskChat: localspy
+spy-command: [ chatspy ]
 
 # /clearchat: сдвигает чат всех игроков пустыми строками и сообщает, кто его очистил.
 # Право: gigachat.command.clearchat; у игроков с gigachat.bypass.clearchat чат сохраняется.
-clear:
-  # Можно также дописать, чтобы перехватить:
-  #   Carbon: chatclear
-  #   VentureChat: vclearchat
-  command: [ clearchat, cc ]
+# Можно также дописать, чтобы перехватить:
+#   Carbon: chatclear
+#   VentureChat: vclearchat
+clear-command: [ clearchat, cc ]
 
 # Не меняйте.
 config-version: 1.0
