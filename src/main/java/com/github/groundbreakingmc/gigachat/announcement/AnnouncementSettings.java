@@ -3,6 +3,7 @@ package com.github.groundbreakingmc.gigachat.announcement;
 import com.github.groundbreakingmc.gigachat.common.config.CommonMessages;
 import com.github.groundbreakingmc.gigachat.common.config.SharedConfigs;
 import com.github.groundbreakingmc.gigachat.common.config.Texts;
+import com.github.groundbreakingmc.gigachat.common.delivery.MessageDelivery;
 import com.github.groundbreakingmc.gigachat.common.text.Integrations;
 import com.github.groundbreakingmc.gigachat.common.text.Placeholders;
 import com.github.groundbreakingmc.gikymessage.Text;
@@ -24,10 +25,11 @@ import java.util.List;
  * @param random          {@code true} to go through the list in a random order
  * @param toggleCommand   the command name followed by its aliases
  * @param announcements   the list
+ * @param delivery        how announcements reach players
  */
 record AnnouncementSettings(long intervalMillis, boolean random, List<String> toggleCommand,
                             List<Announcement> announcements, Component turnedOn, Component turnedOff,
-                            CommonMessages common) {
+                            CommonMessages common, MessageDelivery delivery) {
 
     private static final String FILE = "announcements.yml";
     private static final double VERSION = 1.0;
@@ -62,7 +64,8 @@ record AnnouncementSettings(long intervalMillis, boolean random, List<String> to
                 List.copyOf(announcements),
                 messages.component("announcements.turned-on"),
                 messages.component("announcements.turned-off"),
-                configs.common()
+                configs.common(),
+                configs.delivery()
         );
     }
 }

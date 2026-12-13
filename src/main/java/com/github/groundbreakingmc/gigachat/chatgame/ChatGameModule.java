@@ -2,8 +2,10 @@ package com.github.groundbreakingmc.gigachat.chatgame;
 
 import com.github.groundbreakingmc.gigachat.common.schedule.AnnouncementTimes;
 import com.github.groundbreakingmc.gigachat.GigaChat;
+import com.github.groundbreakingmc.gigachat.chat.deletion.MessageDeletion;
 import com.github.groundbreakingmc.gigachat.common.config.SharedConfigs;
 import com.github.groundbreakingmc.gigachat.common.config.Texts;
+import com.github.groundbreakingmc.gigachat.common.delivery.MessageDelivery;
 import com.github.groundbreakingmc.gigachat.common.module.GigaModule;
 import com.github.groundbreakingmc.gigachat.common.placeholder.PlaceholderRegistry;
 import com.github.groundbreakingmc.gikymessage.ResolverFactory;
@@ -52,6 +54,7 @@ public final class ChatGameModule implements GigaModule, Listener {
     private final Plugin plugin;
     private final PluginScheduler scheduler;
     private final AnnouncementTimes times;
+    private final MessageDeletion deletion;
     private final AtomicReference<Round> round = new AtomicReference<>();
     /** When the timer next asks for a round, in epoch milliseconds; 0 while it is stopped. */
     private volatile long nextRound;
@@ -74,6 +77,7 @@ public final class ChatGameModule implements GigaModule, Listener {
         this.plugin = plugin;
         this.scheduler = plugin.scheduler();
         this.times = plugin.announcementTimes();
+        this.deletion = plugin.deletion();
         this.addPlaceholders(plugin.placeholders());
     }
 
@@ -189,10 +193,10 @@ public final class ChatGameModule implements GigaModule, Listener {
         this.scheduler.asyncLater(() -> {
             // Only this round expires; a newer one or a won one is left alone.
             if (this.round.compareAndSet(round, null)) {
-                this.announce(settings.expired().render(round), settings.expiredSound());
+                this.announce(settings, settings.expired().render(round), settings.expiredSound());
             }
         }, settings.timeLimitMillis(), TimeUnit.MILLISECONDS);
-        this.announce(settings.asked().render(round), settings.questionSound());
+        this.announce(settings, settings.asked().render(round), settings.questionSound());
     }
 
     /** A random index other than the last one, when there is a choice. */
@@ -204,10 +208,15 @@ public final class ChatGameModule implements GigaModule, Listener {
     }
 
     /** Tells everyone, the console included. */
-    private void announce(Component message, @Nullable Sound sound) {
-        Bukkit.getServer().sendMessage(message);
-        if (sound == null) return;
-        for (final Player player : Bukkit.getOnlinePlayers()) player.playSound(sound);
+    private void announce(Settings settings, Component message, @Nullable Sound sound) {
+        try (final MessageDelivery.Batch batch = settings.delivery().batch()) {
+            for (final Player player : Bukkit.getOnlinePlayers()) {
+                batch.send(player, message);
+                this.deletion.record(player, message);
+                if (sound != null) player.playSound(sound);
+            }
+        }
+        Bukkit.getConsoleSender().sendMessage(message);
     }
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
@@ -222,7 +231,7 @@ public final class ChatGameModule implements GigaModule, Listener {
         final String name = event.getPlayer().getName();
         this.lastWinner = name;
         final Settings settings = this.settings;
-        this.announce(settings.won().render(round.withWinner(name)), settings.wonSound());
+        this.announce(settings, settings.won().render(round.withWinner(name)), settings.wonSound());
         final Reward reward = settings.reward();
         if (reward == null) return;
         this.scheduler.global(() -> {
@@ -274,7 +283,7 @@ public final class ChatGameModule implements GigaModule, Listener {
     private record Settings(long intervalMillis, long timeLimitMillis, long announcementGap, int minPlayers,
                             List<Question> questions, List<Reward> rewards, int totalWeight,
                             @Nullable Sound questionSound, @Nullable Sound wonSound, @Nullable Sound expiredSound,
-                            Text<Round> asked, Text<Round> won, Text<Round> expired) {
+                            Text<Round> asked, Text<Round> won, Text<Round> expired, MessageDelivery delivery) {
 
         /** One reward chosen by weight, or {@code null} when there are none. */
         @Nullable Reward reward() {
@@ -307,7 +316,8 @@ public final class ChatGameModule implements GigaModule, Listener {
                     Sounds.read(config, "sounds.expired"),
                     texts.text("chatgame.question", Round.PLACEHOLDERS),
                     texts.text("chatgame.won", Round.PLACEHOLDERS),
-                    texts.text("chatgame.expired", Round.PLACEHOLDERS));
+                    texts.text("chatgame.expired", Round.PLACEHOLDERS),
+                    configs.delivery());
         }
 
         private static List<Question> questions(Config config) {

@@ -2,6 +2,7 @@ package com.github.groundbreakingmc.gigachat.announcement;
 
 import com.github.groundbreakingmc.gigachat.common.schedule.AnnouncementTimes;
 import com.github.groundbreakingmc.gigachat.GigaChat;
+import com.github.groundbreakingmc.gigachat.chat.deletion.MessageDeletion;
 import com.github.groundbreakingmc.gigachat.common.config.SharedConfigs;
 import com.github.groundbreakingmc.gigachat.common.module.GigaModule;
 import com.github.groundbreakingmc.gigachat.common.placeholder.PlaceholderRegistry;
@@ -24,6 +25,7 @@ public final class AnnouncementModule implements GigaModule {
 
     private final Plugin plugin;
     private final PlayerDataStore players;
+    private final MessageDeletion deletion;
     private final Integrations integrations;
     private final PluginScheduler scheduler;
     private final AnnouncementTimes times;
@@ -40,6 +42,7 @@ public final class AnnouncementModule implements GigaModule {
     public AnnouncementModule(@NotNull GigaChat plugin) {
         this.plugin = plugin;
         this.players = plugin.players();
+        this.deletion = plugin.deletion();
         this.integrations = plugin.integrations();
         this.scheduler = plugin.scheduler();
         this.times = plugin.announcementTimes();
@@ -83,7 +86,7 @@ public final class AnnouncementModule implements GigaModule {
 
             // A new timer starts the list from the beginning with the new interval.
             if (this.timer != null) this.timer.cancel();
-            final Announcer announcer = new Announcer(loaded, this.players);
+            final Announcer announcer = new Announcer(loaded, this.players, this.deletion);
             final boolean any = !loaded.announcements().isEmpty();
             this.times.planned(any ? System.currentTimeMillis() + loaded.intervalMillis() : 0);
             this.timer = this.scheduler.asyncTimer(task -> {
