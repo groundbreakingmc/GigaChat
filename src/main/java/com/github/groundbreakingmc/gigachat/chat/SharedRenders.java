@@ -37,7 +37,9 @@ public final class SharedRenders {
             final Component rendered = this.byFormat.get(format);
             if (rendered != null) return rendered;
         }
-        final Component rendered = format.text().render(new ChatView(line, null));
+        // Compacted once for everyone who gets it: formats leave empty parents and repeated styles,
+        // and a flat tree makes a smaller packet and is cheaper to serialize.
+        final Component rendered = format.text().render(new ChatView(line, null)).compact();
         synchronized (this.byFormat) {
             final Component first = this.byFormat.putIfAbsent(format, rendered);
             return first != null ? first : rendered;
