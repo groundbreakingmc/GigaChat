@@ -4,8 +4,6 @@ import com.github.groundbreakingmc.gikymessage.Text;
 import net.kyori.adventure.text.Component;
 import org.jetbrains.annotations.NotNull;
 
-import java.util.Locale;
-
 /**
  * Messages several modules share, from the {@code common} section of {@code messages.yml}.
  *
@@ -32,10 +30,21 @@ public record CommonMessages(@NotNull Component noPermission,
                 texts.component("common.no-permission"),
                 texts.component("common.player-only"),
                 texts.text("common.cooldown", key -> key.equals("seconds")
-                        ? (remaining, value) -> value.text(String.format(Locale.ROOT, "%.1f", remaining / 1000.0))
+                        ? (remaining, value) -> value.text(seconds(remaining))
                         : null),
                 texts.text("common.player-not-found", Texts.single("name")),
                 texts.component("common.empty-message")
         );
+    }
+
+    /**
+     * Writes milliseconds as seconds with one decimal, rounded half up: {@code 1450} is {@code 1.5}.
+     *
+     * <p>Counted in whole tenths rather than with {@code String.format}: every message a cooldown stops
+     * renders this, and the formatter was a tenth of the plugin's time under spam.
+     */
+    private static @NotNull String seconds(long millis) {
+        final long tenths = (millis + 50) / 100;
+        return tenths / 10 + "." + tenths % 10;
     }
 }
