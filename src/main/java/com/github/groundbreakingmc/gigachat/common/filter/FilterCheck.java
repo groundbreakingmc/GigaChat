@@ -22,6 +22,7 @@ public final class FilterCheck implements MessageCheck {
 
     private final String id;
     private final Filter filter;
+    private final String bypassPermission;
     private final @Nullable Component notice;
     private final @Nullable Sound sound;
     private final Map<Integer, List<String>> punishments;
@@ -47,6 +48,7 @@ public final class FilterCheck implements MessageCheck {
                        long violationWindowMillis, @NotNull PluginScheduler scheduler) {
         this.id = id;
         this.filter = filter;
+        this.bypassPermission = "gigachat.bypass.filter." + id;
         this.notice = notice;
         this.sound = sound;
         this.punishments = Map.copyOf(punishments);
@@ -57,7 +59,7 @@ public final class FilterCheck implements MessageCheck {
 
     @Override
     public @NotNull CheckResult check(@NotNull Player sender, @NotNull String text) {
-        if (sender.hasPermission("gigachat.bypass.filter." + this.id)) return CheckResult.PASS;
+        if (sender.hasPermission(this.bypassPermission)) return CheckResult.PASS;
 
         final Verdict verdict = this.filter.check(sender, text);
         if (verdict instanceof Verdict.Pass) return CheckResult.PASS;
