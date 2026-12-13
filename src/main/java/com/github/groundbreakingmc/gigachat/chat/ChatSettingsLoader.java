@@ -16,7 +16,6 @@ import com.github.groundbreakingmc.gigachat.common.check.CheckChain;
 import com.github.groundbreakingmc.gigachat.common.check.CooldownCheck;
 import com.github.groundbreakingmc.gigachat.common.check.MessageCheck;
 import com.github.groundbreakingmc.gigachat.common.check.Protection;
-import com.github.groundbreakingmc.gigachat.chat.delivery.MessageDelivery;
 import com.github.groundbreakingmc.gigachat.chat.mention.MentionNotice;
 import com.github.groundbreakingmc.gigachat.chat.mention.Mentions;
 import com.github.groundbreakingmc.gigachat.chat.recipient.RecipientSelector;
@@ -24,7 +23,6 @@ import com.github.groundbreakingmc.gigachat.common.config.SharedConfigs;
 import com.github.groundbreakingmc.gigachat.common.player.NotificationSounds;
 import com.github.groundbreakingmc.gigachat.common.player.Visibility;
 import com.github.groundbreakingmc.gigachat.common.config.Texts;
-import com.github.groundbreakingmc.gigachat.common.format.FormatChoice;
 import com.github.groundbreakingmc.gigachat.common.player.MessageStyles;
 import com.github.groundbreakingmc.gigachat.common.player.PlayerDataStore;
 import com.github.groundbreakingmc.gigachat.common.log.MessageLog;
@@ -66,7 +64,6 @@ final class ChatSettingsLoader {
     private final Visibility visibility;
     private final NetworkService network;
     private final MessageLog log;
-    private final FormatChoice formats;
     private final NotificationSounds sounds;
     private final Protection protection;
     private final PlayerDataStore players;
@@ -75,7 +72,6 @@ final class ChatSettingsLoader {
         this.plugin = plugin;
         this.protection = plugin.protection();
         this.players = plugin.players();
-        this.formats = plugin.formatChoice();
         this.sounds = plugin.sounds();
         this.integrations = plugin.integrations();
         this.visibility = plugin.visibility();
@@ -107,7 +103,7 @@ final class ChatSettingsLoader {
         return new ChatSettings(
                 this.priority(config),
                 new ChannelRegistry(this.loadChannels(messages, configs, placeholders, mentionNotice)),
-                MessageDelivery.choose(this.plugin, this.formats, configs.config()),
+                configs.delivery(),
                 mentions,
                 mentions == null ? null : Sounds.read(mentionsConfig, "sound"),
                 placeholders,

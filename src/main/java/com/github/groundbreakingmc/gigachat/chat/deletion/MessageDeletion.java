@@ -6,7 +6,7 @@ import net.kyori.adventure.text.JoinConfiguration;
 import net.kyori.adventure.text.event.ClickEvent;
 import net.kyori.adventure.text.event.HoverEvent;
 import net.kyori.adventure.text.format.TextColor;
-import com.github.groundbreakingmc.gigachat.chat.delivery.MessageDelivery;
+import com.github.groundbreakingmc.gigachat.common.delivery.MessageDelivery;
 import com.github.groundbreakingmc.gigachat.common.format.FormatBook;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
@@ -77,7 +77,7 @@ public final class MessageDeletion {
      * Turns deletion on, or applies new settings.
      *
      * @param settings how deletion looks
-     * @param delivery sends deletable lines and redrawn chat
+     * @param delivery sends redrawn chat
      */
     public void enable(@NotNull Settings settings, @NotNull MessageDelivery delivery) {
         this.active = new Active(settings, delivery);
@@ -140,25 +140,6 @@ public final class MessageDeletion {
     }
 
     /**
-     * Sends a line that is not a chat message, such as a broadcast, so that it can be deleted like
-     * one, and remembers it for redraws. While deletion is off, the line is simply sent.
-     *
-     * @param player    the recipient
-     * @param messageId the line's number, from {@link #nextId()}
-     * @param shown     what the player sees, with the delete button if they get one
-     * @param content   the line without the button
-     */
-    public void send(@NotNull Player player, int messageId, @NotNull Component shown, @NotNull Component content) {
-        final Active active = this.active;
-        if (active == null) {
-            player.sendMessage(shown);
-            return;
-        }
-        active.delivery().sendUnrecorded(player, shown);
-        this.record(player, messageId, shown, content);
-    }
-
-    /**
      * Links a message's number here to its id across the network, while deletion is on.
      *
      * @param messageId the number here
@@ -209,6 +190,17 @@ public final class MessageDeletion {
         // once deletion was turned off.
         if (!player.isOnline() || this.active == null) return;
         this.history(player.getUniqueId()).add(HistoryEntry.component(messageId, shown, content));
+    }
+
+    /**
+     * Remembers a line GigaChat sent that cannot be deleted, such as an announcement, so a redraw
+     * shows it again.
+     *
+     * @param player the recipient
+     * @param line   the line as the player saw it
+     */
+    public void record(@NotNull Player player, @NotNull Component line) {
+        this.record(player, HistoryEntry.FOREIGN, line, line);
     }
 
     /**
@@ -302,7 +294,7 @@ public final class MessageDeletion {
 
     private void flush(Player player, List<Component> run, MessageDelivery delivery) {
         if (run.isEmpty()) return;
-        delivery.sendUnrecorded(player, Component.join(JoinConfiguration.newlines(), run));
+        delivery.send(player, Component.join(JoinConfiguration.newlines(), run));
     }
 
     /**

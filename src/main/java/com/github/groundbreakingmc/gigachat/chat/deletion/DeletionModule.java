@@ -1,11 +1,11 @@
 package com.github.groundbreakingmc.gigachat.chat.deletion;
 
 import com.github.groundbreakingmc.gigachat.GigaChat;
-import com.github.groundbreakingmc.gigachat.chat.delivery.MessageDelivery;
-import com.github.groundbreakingmc.gigachat.chat.delivery.PacketDelivery;
 import com.github.groundbreakingmc.gigachat.common.config.CommonMessages;
 import com.github.groundbreakingmc.gigachat.common.config.SharedConfigs;
 import com.github.groundbreakingmc.gigachat.common.config.Texts;
+import com.github.groundbreakingmc.gigachat.common.delivery.MessageDelivery;
+import com.github.groundbreakingmc.gigachat.common.delivery.PacketDelivery;
 import com.github.groundbreakingmc.gigachat.common.module.GigaModule;
 import com.github.groundbreakingmc.gigachat.common.network.NetworkMessage;
 import com.github.groundbreakingmc.gigachat.common.network.NetworkService;
@@ -84,8 +84,7 @@ public final class DeletionModule implements GigaModule, Listener {
     @Override
     public @NotNull Runnable load(@NotNull SharedConfigs configs) {
         final Settings loaded = Settings.load(configs.files().get(FILE, VERSION), configs);
-        final MessageDelivery delivery = MessageDelivery.choose(this.plugin, this.plugin.formatChoice(),
-                configs.config());
+        final MessageDelivery delivery = configs.delivery();
         return () -> {
             this.settings = loaded;
             this.deletion.enable(loaded.deletion(), delivery);

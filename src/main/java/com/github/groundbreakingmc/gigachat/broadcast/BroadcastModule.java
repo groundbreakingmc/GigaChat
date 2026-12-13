@@ -10,6 +10,7 @@ import com.github.groundbreakingmc.gigachat.common.check.MessageCheck;
 import com.github.groundbreakingmc.gigachat.common.config.CommonMessages;
 import com.github.groundbreakingmc.gigachat.common.config.SharedConfigs;
 import com.github.groundbreakingmc.gigachat.common.config.Texts;
+import com.github.groundbreakingmc.gigachat.common.delivery.MessageDelivery;
 import com.github.groundbreakingmc.gigachat.common.format.FormatChoice;
 import com.github.groundbreakingmc.gigachat.common.format.FormatSelector;
 import com.github.groundbreakingmc.gigachat.common.module.GigaModule;
@@ -197,15 +198,18 @@ public final class BroadcastModule implements GigaModule, Listener, TabExecutor 
         final Map<Template<Broadcast>, Component> rendered = new IdentityHashMap<>(4);
         // By format name: formats that share a template may still have delete buttons of their own.
         final Map<String, Component> withButton = new HashMap<>(2);
-        for (final Player recipient : Bukkit.getOnlinePlayers()) {
-            final String formatName = this.formats.of(recipient);
-            final Template<Broadcast> format = this.template(settings, broadcast, formatName);
-            final Component content = rendered.computeIfAbsent(format, template -> template.text().render(broadcast));
-            final Component shown = !this.deletion.showsButton(recipient) ? content
-                    : withButton.computeIfAbsent(formatName, name -> format.text().render(
-                    broadcast.withDeleteButton(this.deletion.button(name, id))));
-            this.deletion.send(recipient, id, shown, content);
-            this.sounds.play(recipient, PlayerSetting.BROADCAST_SOUND);
+        try (final MessageDelivery.Batch batch = settings.delivery().batch()) {
+            for (final Player recipient : Bukkit.getOnlinePlayers()) {
+                final String formatName = this.formats.of(recipient);
+                final Template<Broadcast> format = this.template(settings, broadcast, formatName);
+                final Component content = rendered.computeIfAbsent(format, template -> template.text().render(broadcast));
+                final Component shown = !this.deletion.showsButton(recipient) ? content
+                        : withButton.computeIfAbsent(formatName, name -> format.text().render(
+                        broadcast.withDeleteButton(this.deletion.button(name, id))));
+                batch.send(recipient, shown);
+                this.deletion.record(recipient, id, shown, content);
+                this.sounds.play(recipient, PlayerSetting.BROADCAST_SOUND);
+            }
         }
         Bukkit.getConsoleSender().sendMessage(this.template(settings, broadcast, null).text().render(broadcast));
     }
@@ -252,7 +256,7 @@ public final class BroadcastModule implements GigaModule, Listener, TabExecutor 
     private record Settings(List<String> command, FormatSelector<Broadcast> format,
                             FormatSelector<Broadcast> networkFormat, boolean personalNetworkFormats, MessageBody body,
                             Placeholders<Broadcast> placeholders, boolean network, @Nullable Sound sound,
-                            CheckChain checks, Text<String> usage, CommonMessages common) {
+                            CheckChain checks, Text<String> usage, CommonMessages common, MessageDelivery delivery) {
 
         static Settings load(SharedConfigs configs, Integrations integrations, Plugin plugin, ChatLock lock) {
             final Config config = configs.files().get(FILE, VERSION);
@@ -289,7 +293,8 @@ public final class BroadcastModule implements GigaModule, Listener, TabExecutor 
                     Sounds.read(config, "sound"),
                     new CheckChain(checks),
                     texts.text(SECTION + ".usage", Texts.single("command")),
-                    configs.common()
+                    configs.common(),
+                    configs.delivery()
             );
         }
     }

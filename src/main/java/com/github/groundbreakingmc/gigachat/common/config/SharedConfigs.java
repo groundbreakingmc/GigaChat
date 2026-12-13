@@ -2,6 +2,7 @@ package com.github.groundbreakingmc.gigachat.common.config;
 
 import com.github.groundbreakingmc.gigachat.common.check.CheckMemory;
 import com.github.groundbreakingmc.gigachat.common.command.CommandCooldown;
+import com.github.groundbreakingmc.gigachat.common.delivery.MessageDelivery;
 import com.github.groundbreakingmc.gigachat.common.emoji.Emojis;
 import com.github.groundbreakingmc.gigachat.common.filter.FilterLoader;
 import com.github.groundbreakingmc.gigachat.common.format.FormatBook;
@@ -30,11 +31,12 @@ import java.time.Duration;
  * @param memory   what checks such as cooldowns remember about players, kept across reloads
  * @param commandCooldown limits how often a player may run each GigaChat command; modules
  *                        {@linkplain CommandCooldown#guard guard} their executors with it
+ * @param delivery how chat lines reach players, chosen by {@code use-packetevents}
  */
 public record SharedConfigs(@NotNull Config config, @NotNull Config messages, @NotNull CommonMessages common,
                             @NotNull FormatBook formats, @NotNull Filters filters, @NotNull Emojis emojis,
                             @NotNull MessageBody body, @NotNull YamlFiles files, @NotNull CheckMemory memory,
-                            @NotNull CommandCooldown commandCooldown) {
+                            @NotNull CommandCooldown commandCooldown, @NotNull MessageDelivery delivery) {
 
     private static final double CONFIG_VERSION = 1.0;
     private static final double MESSAGES_VERSION = 1.0;
@@ -60,7 +62,8 @@ public record SharedConfigs(@NotNull Config config, @NotNull Config messages, @N
                 new MessageBody(config.boolOr("clickable-links", true) ? texts.text("common.link", MessageBody.Link.PLACEHOLDERS) : null),
                 files,
                 filters.memory(),
-                new CommandCooldown(config.durationOr("command-cooldown", Duration.ZERO), common.cooldown()));
+                new CommandCooldown(config.durationOr("command-cooldown", Duration.ZERO), common.cooldown()),
+                MessageDelivery.choose(plugin, config));
     }
 
     /**

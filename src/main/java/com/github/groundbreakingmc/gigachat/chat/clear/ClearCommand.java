@@ -5,6 +5,7 @@ import com.github.groundbreakingmc.gigachat.chat.deletion.MessageDeletion;
 import com.github.groundbreakingmc.gigachat.common.config.CommonMessages;
 import com.github.groundbreakingmc.gigachat.common.config.SharedConfigs;
 import com.github.groundbreakingmc.gigachat.common.config.Texts;
+import com.github.groundbreakingmc.gigachat.common.delivery.MessageDelivery;
 import com.github.groundbreakingmc.gikymessage.Text;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;
@@ -52,13 +53,16 @@ public final class ClearCommand implements TabExecutor {
 
         final Component notice = messages.cleared().render(sender.getName());
         long cleared = 0;
-        for (final Player player : Bukkit.getOnlinePlayers()) {
-            if (!player.hasPermission(BYPASS_PERMISSION)) {
-                this.deletion.forget(player.getUniqueId());
-                this.module.settings().delivery().sendUnrecorded(player, BLANK);
-                cleared++;
+        try (final MessageDelivery.Batch batch = this.module.settings().delivery().batch()) {
+            for (final Player player : Bukkit.getOnlinePlayers()) {
+                if (!player.hasPermission(BYPASS_PERMISSION)) {
+                    this.deletion.forget(player.getUniqueId());
+                    batch.send(player, BLANK);
+                    cleared++;
+                }
+                batch.send(player, notice);
+                this.deletion.record(player, notice);
             }
-            player.sendMessage(notice);
         }
         if (!(sender instanceof Player)) sender.sendMessage(messages.done().render(cleared));
         return true;

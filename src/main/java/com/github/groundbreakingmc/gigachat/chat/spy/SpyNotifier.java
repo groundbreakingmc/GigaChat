@@ -3,7 +3,7 @@ package com.github.groundbreakingmc.gigachat.chat.spy;
 import com.github.groundbreakingmc.gigachat.chat.ChatLine;
 import com.github.groundbreakingmc.gigachat.chat.ChatView;
 import com.github.groundbreakingmc.gigachat.chat.deletion.MessageDeletion;
-import com.github.groundbreakingmc.gigachat.chat.delivery.MessageDelivery;
+import com.github.groundbreakingmc.gigachat.common.delivery.MessageDelivery;
 import com.github.groundbreakingmc.gigachat.common.format.FormatChoice;
 import com.github.groundbreakingmc.gigachat.common.player.PlayerData;
 import com.github.groundbreakingmc.gigachat.common.player.PlayerDataStore;
@@ -48,10 +48,10 @@ public final class SpyNotifier {
      *
      * @param line       the message
      * @param recipients who already received it
-     * @param delivery   how messages reach players
+     * @param batch      the batch the message goes to its recipients in, so spies share its packets
      * @param deletion   remembers what each spy saw, so a deletion reaches them too; or {@code null}
      */
-    public void notify(@NotNull ChatLine line, @NotNull List<Player> recipients, @NotNull MessageDelivery delivery,
+    public void notify(@NotNull ChatLine line, @NotNull List<Player> recipients, @NotNull MessageDelivery.Batch batch,
                        @Nullable MessageDeletion deletion) {
         Set<Player> received = null;
         for (final Player spy : Bukkit.getOnlinePlayers()) {
@@ -67,7 +67,7 @@ public final class SpyNotifier {
             final Component message = format.viewerDependent()
                     ? format.text().render(new ChatView(line, spy))
                     : line.render(format);
-            delivery.sendUnrecorded(spy, message);
+            batch.send(spy, message);
             if (deletion != null) deletion.record(spy, line.id(), message, message);
         }
     }

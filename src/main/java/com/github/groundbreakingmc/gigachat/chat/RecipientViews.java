@@ -1,7 +1,5 @@
-package com.github.groundbreakingmc.gigachat.chat.delivery;
+package com.github.groundbreakingmc.gigachat.chat;
 
-import com.github.groundbreakingmc.gigachat.chat.ChatLine;
-import com.github.groundbreakingmc.gigachat.chat.ChatView;
 import com.github.groundbreakingmc.gigachat.chat.deletion.MessageDeletion;
 import com.github.groundbreakingmc.gigachat.common.format.FormatChoice;
 import com.github.groundbreakingmc.gigachat.common.text.Template;
@@ -16,7 +14,7 @@ import java.util.Map;
  * What each recipient of one message sees, rendered as few times as possible: once per format
  * the recipients chose, shared with the console line, once more per format with the delete button
  * in place of {@code {del}} for moderators, and per recipient only for viewer-dependent formats.
- * Identical views are the same instance, so a delivery can encode each once.
+ * Identical views are the same instance, so a delivery batch encodes each once.
  */
 final class RecipientViews {
 

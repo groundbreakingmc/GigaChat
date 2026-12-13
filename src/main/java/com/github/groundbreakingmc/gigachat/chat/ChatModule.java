@@ -74,7 +74,7 @@ public final class ChatModule implements GigaModule, Listener {
         this.loader = new ChatSettingsLoader(plugin);
         final PlayerDataStore players = plugin.players();
         this.processor = new ChatProcessor(players, plugin.styles(), this.network,
-                new SpyNotifier(players, plugin.formatChoice()), this.lock, this.deletion);
+                new SpyNotifier(players, plugin.formatChoice()), this.lock, this.deletion, plugin.formatChoice());
         this.chatListener = new ChatListener(plugin, this.processor, this, this.deletion);
         this.spyCommand = new CommandBinding(plugin);
         this.spyExecutor = new SpyCommand(this, players, plugin.visibility());

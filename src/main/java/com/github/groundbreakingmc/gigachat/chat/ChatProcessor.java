@@ -8,6 +8,8 @@ import com.github.groundbreakingmc.gigachat.chat.deletion.MessageDeletion;
 import com.github.groundbreakingmc.gigachat.chat.mention.Mentions;
 import com.github.groundbreakingmc.gigachat.chat.spy.SpyNotifier;
 import com.github.groundbreakingmc.gigachat.common.check.ChatLock;
+import com.github.groundbreakingmc.gigachat.common.delivery.MessageDelivery;
+import com.github.groundbreakingmc.gigachat.common.format.FormatChoice;
 import com.github.groundbreakingmc.gigachat.common.network.NetworkMessage;
 import com.github.groundbreakingmc.gigachat.common.network.NetworkService;
 import com.github.groundbreakingmc.gigachat.common.network.RemoteSender;
@@ -43,6 +45,7 @@ public final class ChatProcessor {
     private final SpyNotifier spies;
     private final ChatLock lock;
     private final MessageDeletion deletion;
+    private final FormatChoice formats;
 
     /**
      * Creates a processor.
@@ -53,9 +56,11 @@ public final class ChatProcessor {
      * @param spies   shows messages to players who spy on their channel
      * @param lock     closes the chat for everyone without the bypass permission
      * @param deletion numbers the messages, whether deletion is on or not
+     * @param formats  which format each recipient sees messages in
      */
     public ChatProcessor(@NotNull PlayerDataStore players, @NotNull MessageStyles styles, @NotNull NetworkService network, @NotNull SpyNotifier spies,
-                         @NotNull ChatLock lock, @NotNull MessageDeletion deletion) {
+                         @NotNull ChatLock lock, @NotNull MessageDeletion deletion, @NotNull FormatChoice formats) {
+        this.formats = formats;
         this.lock = lock;
         this.deletion = deletion;
         this.players = players;
@@ -170,8 +175,15 @@ public final class ChatProcessor {
     private void deliver(ChatLine line, List<Player> selected, ChatSettings settings, @Nullable MessageDeletion deletion) {
         final List<Player> recipients = this.hearing(line, selected);
         if (deletion != null) deletion.remember(line.id(), line.uuid());
-        settings.delivery().deliver(line, recipients, deletion);
-        this.spies.notify(line, recipients, settings.delivery(), deletion);
+        try (final MessageDelivery.Batch batch = settings.delivery().batch()) {
+            final RecipientViews views = new RecipientViews(line, this.formats, deletion);
+            for (final Player recipient : recipients) {
+                final RecipientViews.View view = views.of(recipient);
+                batch.send(recipient, view.shown());
+                views.sent(recipient, view);
+            }
+            this.spies.notify(line, recipients, batch, deletion);
+        }
         for (final AfterSendAction action : line.channel().afterSend()) {
             action.afterSend(line, recipients);
         }
