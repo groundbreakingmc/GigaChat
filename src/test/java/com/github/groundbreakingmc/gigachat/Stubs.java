@@ -45,12 +45,17 @@ public final class Stubs {
                 });
     }
 
-    /** A plugin whose folder is the given one and whose jar resources come from the main resources. */
+    /**
+     * A plugin whose folder is the given one, whose jar resources come from the main resources and
+     * whose server has no other plugins.
+     */
     public static Plugin plugin(File dataFolder) {
         final Logger logger = Logger.getLogger("GigaChat-test");
+        final Server server = bareServer();
         return (Plugin) Proxy.newProxyInstance(Stubs.class.getClassLoader(), new Class<?>[]{Plugin.class},
                 (proxy, method, args) -> switch (method.getName()) {
                     case "getDataFolder" -> dataFolder;
+                    case "getServer" -> server;
                     case "getResource" -> Stubs.class.getClassLoader().getResourceAsStream((String) args[0]);
                     case "getLogger" -> logger;
                     case "getName" -> "GigaChat";
@@ -72,9 +77,14 @@ public final class Stubs {
 
     /** Integrations without Vault, LuckPerms or PlaceholderAPI, as on a bare server. */
     public static Integrations noIntegrations() {
-        final PluginManager plugins = stub(PluginManager.class, method -> null);
-        final Server server = stub(Server.class, method -> method.equals("getPluginManager") ? plugins : null);
+        final Server server = bareServer();
         return Integrations.detect(stub(Plugin.class, method -> method.equals("getServer") ? server : null));
+    }
+
+    /** A server whose plugin manager knows no plugins. */
+    private static Server bareServer() {
+        final PluginManager plugins = stub(PluginManager.class, method -> null);
+        return stub(Server.class, method -> method.equals("getPluginManager") ? plugins : null);
     }
 
     /** An object whose methods return what {@code answer} gives for their name, or a zero value. */
