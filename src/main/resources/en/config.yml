@@ -64,6 +64,13 @@ network:
 # built per player. Turn off if a plugin must see or rewrite chat packets.
 use-packetevents: true
 
+# Only with use-packetevents. The server compresses a packet for each player separately, while
+# GigaChat compresses a message once for everyone who sees it the same way. Works on Paper 1.20.5+
+# and its forks while compression is on (network-compression-threshold in server.properties is not
+# -1), for players on the server's version. The threshold is the server's. Turn off if players get
+# disconnected with a packet compression error.
+compress-once: true
+
 # Minimum time between two uses of one GigaChat command by a player, such as 30s; 0 turns it off.
 # Times in GigaChat's files take a unit: 500ms, 5s, 1.5s, 2m. Each command counts on its own.
 # /msg, /reply and /broadcast have cooldowns of their own in their files, and /deletemessage has

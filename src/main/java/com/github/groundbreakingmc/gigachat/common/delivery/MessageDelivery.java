@@ -17,8 +17,11 @@ public interface MessageDelivery {
     /**
      * Chooses how messages reach players: through PacketEvents when it is installed and
      * {@code use-packetevents} in {@code config.yml} is on, otherwise through the server's API.
+     * With PacketEvents, {@code compress-once} chooses whether each packet is compressed once for
+     * everyone.
      *
-     * @param plugin the plugin, to see whether PacketEvents is installed
+     * @param plugin the plugin, whose server tells whether PacketEvents is installed and how
+     *               packets are compressed
      * @param config {@code config.yml}
      * @return a new delivery
      */
@@ -26,7 +29,7 @@ public interface MessageDelivery {
         final boolean packetEvents = plugin.getServer().getPluginManager().isPluginEnabled("packetevents");
         // PacketDelivery is only touched here, so its PacketEvents classes load only when installed.
         return packetEvents && config.boolOr("use-packetevents", true)
-                ? new PacketDelivery()
+                ? new PacketDelivery(plugin.getServer(), config.boolOr("compress-once", true))
                 : new AudienceDelivery();
     }
 

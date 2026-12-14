@@ -244,6 +244,9 @@ that plugin.
 **Another plugin no longer sees or changes chat.**
 Turn off `use-packetevents` in `config.yml`.
 
+**Players get disconnected with a packet compression error.**
+Turn off `compress-once` in `config.yml`.
+
 **Another plugin's command runs instead of GigaChat's, or the other way round.**
 Names in GigaChat's configs take over commands of the same name, vanilla
 `/msg` included. Remove a name from the list to give it back.
