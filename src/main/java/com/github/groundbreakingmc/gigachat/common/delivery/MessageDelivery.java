@@ -66,8 +66,8 @@ public interface MessageDelivery {
     interface Batch extends AutoCloseable {
 
         /**
-         * Sends a component to a player. The same component instance sent again in this batch
-         * reuses its packet.
+         * Sends a component to a player, at the latest when the batch is closed. The same
+         * component instance sent again in this batch reuses its packet.
          *
          * @param player  the recipient
          * @param message the component
@@ -75,7 +75,7 @@ public interface MessageDelivery {
         void send(@NotNull Player player, @NotNull Component message);
 
         /**
-         * Frees the packets of this batch.
+         * Writes the packets that are still waiting and frees them.
          */
         @Override
         void close();
