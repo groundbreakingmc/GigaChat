@@ -3,7 +3,9 @@ package com.github.groundbreakingmc.gigachat.chat;
 import com.github.groundbreakingmc.gigachat.chat.deletion.MessageDeletion;
 import io.papermc.paper.chat.ChatRenderer;
 import io.papermc.paper.event.player.AsyncChatEvent;
+import net.kyori.adventure.chat.SignedMessage;
 import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.logger.slf4j.ComponentLogger;
 import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
@@ -14,6 +16,8 @@ import org.bukkit.plugin.Plugin;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
+import java.time.Duration;
+import java.time.Instant;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -21,13 +25,19 @@ import java.util.concurrent.ConcurrentHashMap;
  * Takes over Paper's chat.
  *
  * <p>The event is not cancelled, so logging and bridge plugins still see every message that was
- * sent. Instead, players are removed from its viewers and GigaChat delivers the message itself;
- * the console stays a viewer and gets the message in the default format.
+ * sent. Instead, players are removed from its viewers and GigaChat delivers the message itself.
+ * The console stays a viewer until {@link EventPriority#MONITOR}, so a plugin can still hide a
+ * message from it; then GigaChat takes the console out and writes its line to the server log.
  *
  * <p>Checks run at the configured priority. Delivery waits for {@link EventPriority#MONITOR}, so a
  * plugin that cancels the event after GigaChat's checks still stops the message.
  */
 public final class ChatListener implements Listener {
+
+    /** The logger the server writes chat with. */
+    private static final ComponentLogger CHAT_LOG = ComponentLogger.logger("net.minecraft.server.MinecraftServer");
+    /** How long the server trusts a signed message. */
+    private static final Duration TRUSTED_FOR = Duration.ofMinutes(5);
 
     private final Plugin plugin;
     private final ChatProcessor processor;
@@ -100,16 +110,40 @@ public final class ChatListener implements Listener {
         event.message(line.body() != null ? line.body() : Component.text(line.text()));
         final var consoleLine = line.render(line.channel().template(line, null, false));
         event.renderer(ChatRenderer.viewerUnaware((source, displayName, message) -> consoleLine));
-        this.pending.put(event, new Pending(line, settings, this.deletion.isEnabled() ? this.deletion : null));
+        this.pending.put(event, new Pending(line, settings,
+                this.deletion.isEnabled() ? this.deletion : null, consoleLine));
     }
 
     private void deliver(AsyncChatEvent event) {
         final Pending pending = this.pending.remove(event);
-        if (pending != null && !event.isCancelled()) {
-            this.processor.send(pending.line(), pending.settings(), pending.deletion());
+        if (pending == null || event.isCancelled()) return;
+
+        this.processor.send(pending.line(), pending.settings(), pending.deletion());
+        if (event.viewers().remove(Bukkit.getConsoleSender())) {
+            log(pending.consoleLine(), event.signedMessage());
         }
     }
 
-    private record Pending(ChatLine line, ChatSettings settings, @Nullable MessageDeletion deletion) {
+    /**
+     * Writes a chat line to the server log the way the server writes chat: the same logger, message
+     * and arguments, so log settings and filters treat both lines alike. The server would turn the
+     * line into its own component and back before writing it.
+     *
+     * @param line    the line the console gets
+     * @param message the message as the player sent it; unless it is signed and recent, the line is
+     *                marked {@code [Not Secure]}
+     */
+    private static void log(Component line, SignedMessage message) {
+        final boolean trusted = message.signature() != null
+                && !Instant.now().isAfter(message.timestamp().plus(TRUSTED_FOR));
+        if (trusted) {
+            CHAT_LOG.info("{}", line);
+        } else {
+            CHAT_LOG.info("[{}] {}", "Not Secure", line);
+        }
+    }
+
+    private record Pending(ChatLine line, ChatSettings settings, @Nullable MessageDeletion deletion,
+                           Component consoleLine) {
     }
 }
