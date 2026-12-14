@@ -4,6 +4,10 @@
 # GigaChat always sends the message last (MONITOR), so a later cancel still stops it.
 listener-priority: HIGH
 
+# Remove [Not Secure] from chat lines in the console and the server log. The server adds it to
+# messages the player's client did not sign.
+hide-not-secure: true
+
 # /channel [channel]: choose where messages without a channel symbol go; without an argument,
 # list the channels. Permission: gigachat.command.channel
 # You can also add these, to take them over:

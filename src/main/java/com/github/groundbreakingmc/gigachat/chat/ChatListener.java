@@ -120,7 +120,8 @@ public final class ChatListener implements Listener {
 
         this.processor.send(pending.line(), pending.settings(), pending.deletion());
         if (event.viewers().remove(Bukkit.getConsoleSender())) {
-            log(pending.consoleLine(), event.signedMessage());
+            final boolean notSecure = !pending.settings().hideNotSecure() && !trusted(event.signedMessage());
+            log(pending.consoleLine(), notSecure);
         }
     }
 
@@ -129,18 +130,20 @@ public final class ChatListener implements Listener {
      * and arguments, so log settings and filters treat both lines alike. The server would turn the
      * line into its own component and back before writing it.
      *
-     * @param line    the line the console gets
-     * @param message the message as the player sent it; unless it is signed and recent, the line is
-     *                marked {@code [Not Secure]}
+     * @param line      the line the console gets
+     * @param notSecure whether to mark the line {@code [Not Secure]}
      */
-    private static void log(Component line, SignedMessage message) {
-        final boolean trusted = message.signature() != null
-                && !Instant.now().isAfter(message.timestamp().plus(TRUSTED_FOR));
-        if (trusted) {
-            CHAT_LOG.info("{}", line);
-        } else {
+    private static void log(Component line, boolean notSecure) {
+        if (notSecure) {
             CHAT_LOG.info("[{}] {}", "Not Secure", line);
+        } else {
+            CHAT_LOG.info("{}", line);
         }
+    }
+
+    /** Tells whether the server trusts a message: it is signed and at most five minutes old. */
+    private static boolean trusted(SignedMessage message) {
+        return message.signature() != null && !Instant.now().isAfter(message.timestamp().plus(TRUSTED_FOR));
     }
 
     private record Pending(ChatLine line, ChatSettings settings, @Nullable MessageDeletion deletion,

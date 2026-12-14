@@ -25,6 +25,7 @@ import org.jetbrains.annotations.Nullable;
  * one step, so a message is always handled with one consistent set.
  *
  * @param listenerPriority the priority at which chat messages are checked
+ * @param hideNotSecure    whether chat lines in the console go without {@code [Not Secure]}
  * @param channels         the loaded channels
  * @param delivery         how formatted messages reach players
  * @param mentions         finds {@code @name} mentions, or {@code null} when they are off
@@ -42,8 +43,9 @@ import org.jetbrains.annotations.Nullable;
  * @param mentionToggleMessages replies of {@code /mentiontoggle}
  * @param common           the messages several modules share
  */
-public record ChatSettings(@NotNull EventPriority listenerPriority, @NotNull ChannelRegistry channels,
-                           @NotNull MessageDelivery delivery, @Nullable Mentions mentions,
+public record ChatSettings(@NotNull EventPriority listenerPriority, boolean hideNotSecure,
+                           @NotNull ChannelRegistry channels, @NotNull MessageDelivery delivery,
+                           @Nullable Mentions mentions,
                            @Nullable Sound mentionSound,
                            @NotNull Placeholders<ChatView> placeholders, @NotNull MessageBody body,
                            @NotNull Text<Component> noChannelAccess,

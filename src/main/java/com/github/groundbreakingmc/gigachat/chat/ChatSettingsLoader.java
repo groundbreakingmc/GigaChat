@@ -102,6 +102,7 @@ final class ChatSettingsLoader {
         final Texts texts = configs.messageTexts();
         return new ChatSettings(
                 this.priority(config),
+                config.boolOr("hide-not-secure", true),
                 new ChannelRegistry(this.loadChannels(messages, configs, placeholders, mentionNotice)),
                 configs.delivery(),
                 mentions,
